@@ -314,46 +314,22 @@ footer{border-top:1px solid var(--line);margin-top:54px;padding:22px 0 8px;color
       <div class="kick">NKUST · NATIONAL KAOHSIUNG UNIVERSITY OF SCIENCE AND TECHNOLOGY</div>
       <h1>高科<span class="y">品牌</span><br/>挑戰賽<span class="p">!</span></h1>
       <div class="en">BRAND CHALLENGE <span>— 30 BRANDS · 5 STAGES IN A ROW · HOW FAST ARE YOUR EYES?</span></div>
-      <p class="lede">30 個真實品牌（20 個汽車品牌＋10 個常見品牌：IKEA、Apple、星巴克、Nike 等）、<b>五個階段連續闖關、一次玩完</b>：品牌快手 → 品牌記憶配對 → 看 Logo 猜品牌 → 色彩猜品牌 → 局部 Logo 猜品牌，每階段結束自動進入下一階段。全部完成後會拿到一組包含<b>總時間與各階段成績</b>的成績代碼，交給管理者就能進名次排序比快慢。每一梯次有專屬的<b>玩家 QR Code</b>與<b>後台 QR Code</b>：玩家掃玩家 QR 進場，進度與成績會即時送到這一梯次的後台；老師掃後台 QR、輸入管理密碼，就能即時看到這一梯次各玩家的進度與名次。每梯次有效 <b>2 小時</b>，滿 2 小時自動換新梯次並更新 QR Code；成績依梯次分開存入試算表、個別存檔，不匯總在一起。</p>
+      <p class="lede">30 個真實品牌（20 個汽車品牌＋10 個常見品牌：IKEA、Apple、星巴克、Nike 等）、<b>五個階段連續闖關、一次玩完</b>：品牌快手 → 品牌記憶配對 → 看 Logo 猜品牌 → 色彩猜品牌 → 局部 Logo 猜品牌，每階段結束自動進入下一階段。全部完成後會拿到一組包含<b>總時間與各階段成績</b>的成績代碼，交給管理者就能進名次排序比快慢。每一梯次有專屬的<b>玩家 QR Code</b>：玩家掃玩家 QR 進場，進度與成績會即時送到這一梯次的後台；老師點頁面上方的<b>「管理者後台」</b>、輸入管理密碼，就能即時看到這一梯次各玩家的進度與名次。每梯次有效 <b>2 小時</b>，滿 2 小時自動換新梯次並更新 QR Code；成績依梯次分開存入試算表、個別存檔，不匯總在一起。</p>
       <div class="strip">
         <span>品牌 <b>30</b> 個</span><span>連續闖關 <b>5</b> 階段</span><span>品牌快手 <b>5</b> 關</span><span>快手點錯罰 <b>+1</b> 秒</span>
       </div>
-      <div class="session-banner">
-        <div>
-          <div class="sb-k">目前梯次 · CURRENT SESSION</div>
-          <div class="sb-id js-session-id">—</div>
-        </div>
-        <div class="sb-sub" id="sessionBannerText">本頁開啟時已自動建立這個梯次，有效 2 小時；滿 2 小時自動換新梯次，玩家與後台 QR Code 同步更新，不需重新整理頁面。</div>
-        <div class="sb-clock"><span>開始時間：<span class="js-session-time">—</span></span><span class="js-session-remaining">剩餘約 120 分鐘</span></div>
-      </div>
     </div>
 
-    <div class="sec-title"><span class="no">QR</span><h2>本梯次 QR Code（玩家＋後台）</h2><p>玩家掃左邊進場，老師掃右邊進後台；換梯次就換一組</p></div>
+    <div class="sec-title"><span class="no">QR</span><h2>本梯次玩家 QR Code</h2><p>玩家掃描進場；換梯次就換一組。老師請點上方「管理者後台」查看資料</p></div>
     <div class="panel">
-      <div class="session-info">
-        <span class="sid js-session-id">—</span>
-        <span class="stime">梯次開始：<span class="js-session-time">—</span> · <span class="js-session-remaining">剩餘約 120 分鐘</span><br/>每梯次有效 2 小時，滿 2 小時自動換新梯次並更新 QR Code；也可按「開啟新梯次」提前換。每梯次成績分開存檔。</span>
-      </div>
-      <div class="qrgrid3">
+      <div class="qrgrid">
         <div class="qrtext">
-          <div style="font-size:13px;font-weight:800;color:var(--muted);margin-bottom:7px;letter-spacing:.08em">玩家入口網址（自動產生，含梯次編號）</div>
-          <div class="entry-url" id="entryUrlHome" style="margin-top:0">—</div>
-          <div style="font-size:13px;font-weight:800;color:var(--pink);margin:14px 0 7px;letter-spacing:.08em">後台入口網址（老師用，含梯次編號）</div>
-          <div class="entry-url" id="entryUrlAdminQR" style="margin-top:0;color:var(--pink)">—</div>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
-            <button class="btn btn-ghost sm" data-newsession="1">🔄 開啟新梯次（換新 QR）</button>
-          </div>
-          <p class="hint">把<b style="color:var(--ink)">玩家 QR Code</b>投影出來，讓這一梯次的玩家在同一時段一起掃描進場；玩家開始、完成每階段、全部完成或中途離開時，進度都會自動送到這一梯次的後台。<b style="color:var(--pink)">後台 QR Code</b>請老師自己掃描（不要投影給玩家），掃描後直接進後台登入畫面並鎖定這一梯次，輸入管理密碼即可即時看這一梯次的進度與名次。試算表依梯次分工作表儲存，不匯總在一起。</p>
+          <p class="hint">把<b style="color:var(--ink)">玩家 QR Code</b>投影出來，讓這一梯次的玩家在同一時段一起掃描進場；玩家開始、完成每階段、全部完成或中途離開時，進度都會自動送到這一梯次的後台。老師要看資料時，點頁面上方的<b style="color:var(--pink)">「管理者後台」</b>，輸入管理密碼即可即時看這一梯次的進度與名次。試算表依梯次分工作表儲存，不匯總在一起。</p>
         </div>
         <div class="qrcard">
           <div class="qrlabel">玩家 QR Code<span>投影給這一梯次玩家掃描進場</span></div>
           <div class="qrbox" id="qrBoxHome"><div class="empty">QR Code 載入中…</div></div>
           <button class="btn btn-ghost sm" data-qrdown="Home">下載玩家 QR 圖片</button>
-        </div>
-        <div class="qrcard">
-          <div class="qrlabel admin">後台 QR Code<span>老師掃描後登入看這一梯次即時進度</span></div>
-          <div class="qrbox" id="qrBoxAdminQR"><div class="empty">QR Code 載入中…</div></div>
-          <button class="btn btn-ghost sm" data-qrdown="AdminQR">下載後台 QR 圖片</button>
         </div>
       </div>
     </div>
@@ -405,12 +381,6 @@ footer{border-top:1px solid var(--line);margin-top:54px;padding:22px 0 8px;color
       </article>
     </div>
 
-    <div class="sec-title"><span class="no">HOW</span><h2>成績怎麼彙整？</h2></div>
-    <div class="panel">
-      <p style="margin:0;line-height:2;color:var(--muted);font-size:15px">
-        1️⃣ 管理者投影本梯次 QR Code，玩家在同一時段掃描進場 → 2️⃣ 玩家輸入暱稱，點任一張玩法說明卡就直接開始，依序連續玩完五個階段 → 3️⃣ 全部完成後畫面會顯示總時間與各階段成績，並產生一組帶有<b style="color:var(--yellow)">梯次編號</b>的成績代碼，玩家把代碼交給管理者 → 4️⃣ 老師掃描本梯次的<b style="color:var(--pink)">後台 QR Code</b>、輸入管理密碼，就能即時看到這一梯次各玩家的挑戰進度、總時間與名次排序（每 5 秒自動更新）；成績依梯次分開存入試算表、不匯總。成績代碼也可貼進後台彙整，做各階段平均時間等分析與 CSV 匯出。
-      </p>
-    </div>
   </section>
 
   <!-- ============ GAME ============ -->
@@ -464,7 +434,8 @@ footer{border-top:1px solid var(--line);margin-top:54px;padding:22px 0 8px;color
     <div class="panel" id="livePanel" style="margin-bottom:20px;border-color:var(--pink)">
       <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:baseline">
         <h3 style="margin:0;font-size:20px;font-weight:900">📡 即時進度</h3>
-        <span style="font-size:13.5px;color:var(--muted)" id="liveSessionLabel">—</span>
+        <span id="liveSessionInfo" style="display:none"><span style="font-size:13.5px;color:var(--muted)" id="liveSessionLabel">—</span>
+        <span class="js-session-remaining" style="font-size:13.5px">剩餘約 120 分鐘</span></span>
       </div>
       <p class="hint" style="margin-top:8px">輸入管理密碼登入後，讀取這一梯次在試算表中的即時紀錄（依梯次分開、不匯總），每 5 秒自動更新：各玩家挑戰中第幾階段／已完成／已離開、各階段秒數、總時間與依總時間的名次排序。</p>
       <div class="live-login">
@@ -472,9 +443,19 @@ footer{border-top:1px solid var(--line);margin-top:54px;padding:22px 0 8px;color
         <button class="btn btn-p" id="btnLiveLogin">登入看即時進度</button>
         <button class="btn btn-ghost" id="btnLiveRefresh" style="display:none">↻ 立即更新</button>
         <button class="btn btn-ghost" id="btnLiveLogout" style="display:none">登出</button>
+        <button class="btn btn-ghost" id="btnNewSessionLive" style="display:none">🔄 開啟新梯次（換新 QR）</button>
       </div>
       <p class="hint" id="liveMsg"></p>
       <div id="liveBody" style="margin-top:14px"><div class="empty-note">尚未登入。輸入管理密碼後，這裡會即時顯示這一梯次各玩家的進度與名次。</div></div>
+    </div>
+
+    <div id="howPanel" style="display:none">
+    <div class="sec-title"><span class="no">HOW</span><h2>成績怎麼彙整？</h2></div>
+    <div class="panel">
+      <p style="margin:0;line-height:2;color:var(--muted);font-size:15px">
+        1️⃣ 管理者投影本梯次 QR Code，玩家在同一時段掃描進場 → 2️⃣ 玩家輸入暱稱，點任一張玩法說明卡就直接開始，依序連續玩完五個階段 → 3️⃣ 全部完成後畫面會顯示總時間與各階段成績，並產生一組帶有<b style="color:var(--yellow)">梯次編號</b>的成績代碼，玩家把代碼交給管理者 → 4️⃣ 老師點頁面上方的<b style="color:var(--pink)">「管理者後台」</b>、輸入管理密碼，就能即時看到這一梯次各玩家的挑戰進度、總時間與名次排序（每 5 秒自動更新）；成績依梯次分開存入試算表、不匯總。成績代碼也可貼進後台彙整，做各階段平均時間等分析與 CSV 匯出。
+      </p>
+    </div>
     </div>
 
     <div class="panel">
@@ -630,7 +611,7 @@ $("#navAdmin").addEventListener("click", function(){ if(typeof leaveRun==="funct
 /* ================= session (梯次) =================
    QR Code 的用途：讓同一梯次的玩家在同一時段掃描同一個 QR Code 進場。
    - 每個梯次有效 2 小時，從梯次建立（開啟頁面產生新梯次、或按「開啟新梯次」）
-     起算；滿 2 小時老師頁自動換新梯次：新編號、玩家 QR 與後台 QR 同步更新、
+     起算；滿 2 小時老師頁自動換新梯次：新編號、玩家 QR 同步更新、
      首頁梯次資訊更新，不需重新整理頁面。剩餘 10 分鐘內以醒目顏色提示。
    - 玩家以 ?s=梯次編號 進入後，該梯次固定在玩家頁面不自動輪替；即使老師端
      已換新梯次，玩家進行中的遊戲與成績仍送回原梯次。
@@ -656,7 +637,7 @@ function paramFromUrl(name){
   return null;
 }
 var ENTRY_SESSION = paramFromUrl("s");          // 玩家 QR Code 帶入的梯次（?s=…）
-var ADMIN_ENTRY_SESSION = paramFromUrl("admin");// 後台 QR Code 帶入並鎖定的梯次（?admin=…）
+var ADMIN_ENTRY_SESSION = paramFromUrl("admin");// 後台連結帶入並鎖定的梯次（?admin=…，舊連結相容）
 var CURRENT_SESSION = ENTRY_SESSION || ADMIN_ENTRY_SESSION || genSessionId();
 var SESSION_DURATION_MS = 2 * 60 * 60 * 1000;  // 每梯次有效 2 小時
 var SESSION_WARN_MS = 10 * 60 * 1000;          // 剩餘 10 分鐘內醒目提示
@@ -788,16 +769,6 @@ function updateSessionDisplays(){
   document.querySelectorAll("[data-newsession]").forEach(function(b){
     b.style.display = isSessionLocked() ? "none" : "";
   });
-  var bt = $("#sessionBannerText");
-  if(bt){
-    bt.innerHTML = ADMIN_ENTRY_SESSION
-      ? "你已由後台 QR Code 進入，後台鎖定這一梯次：登入後只會看到這一梯次玩家的即時進度與名次，不會與其他梯次匯總；即使滿 2 小時老師端已換新梯次，這裡仍維持看這一梯次，不自動跳到新梯次。"
-      : ENTRY_SESSION
-      ? "你已由玩家 QR Code 加入這一梯次，本頁固定這個梯次。你的進度與成績會即時送到這一梯次的後台，成績代碼也會標上這個梯次編號；即使老師端已換新梯次，你進行中的遊戲與成績仍送回這一梯次。"
-      : "本頁開啟時已自動建立這個梯次，有效 2 小時。把玩家 QR Code 投影給這一時段的玩家掃描進場，老師自己掃後台 QR Code 登入看即時進度；滿 2 小時自動換新梯次（玩家與後台 QR 同步更新，不需重新整理），每梯次成績分開存檔。";
-  }
-  var ph = $("#entryUrlHome"); if(ph) ph.textContent = currentEntryUrl();
-  var pa = $("#entryUrlAdminQR"); if(pa) pa.textContent = currentAdminUrl();
   var pd = $("#entryUrlAdmin"); if(pd) pd.textContent = currentEntryUrl();
   if(typeof updateLiveSessionLabel==="function") updateLiveSessionLabel();
   renderAllQR();
@@ -865,7 +836,7 @@ window.addEventListener("focus", updateSessionClock);
    - 在 muse.ai 上開啟：使用公開連結常數 PUBLIC_BASE_URL。
    - 匯出成單一 HTML 放到管理者自己的主機（非 muse.ai 網域）：
      使用目前頁面網址，去掉既有的 ?s= 與 ?admin= 參數後，
-     再加上 ?s=梯次編號（玩家 QR）／?admin=梯次編號（後台 QR）。
+     再加上 ?s=梯次編號（玩家 QR）。前台不再顯示後台 QR，老師由上方「管理者後台」進入；?admin=梯次編號舊連結仍可直接進後台。
    首頁與後台開啟即自動顯示 QR Code，換梯次時自動更新。 */
 var PUBLIC_BASE_URL = "https://muse.ai/s/gao-ke-pin-pai-tiao-zhan-sai-dd5f4cc6-wxk6xygxextxd2xsy/AZgass2B0M78jQPZlfw5AKHlWTMpeJ8ID91CLevzXkg";
 function baseUrl(){
@@ -893,13 +864,13 @@ function makeQR(which, entry){
   if(typeof QRCode === "undefined"){ box.innerHTML = '<div class="empty">QR 元件載入失敗<br/>請檢查網路後重新整理</div>'; return; }
   new QRCode(box, { text:entry, width:200, height:200, correctLevel: QRCode.CorrectLevel.M });
 }
-function renderAllQR(){ makeQR("Home", currentEntryUrl()); makeQR("AdminQR", currentAdminUrl()); makeQR("Admin", currentEntryUrl()); }
+function renderAllQR(){ makeQR("Home", currentEntryUrl()); makeQR("Admin", currentEntryUrl()); }
 function downQR(which){
   var box = $("#qrBox"+which);
   var img = box.querySelector("img"), cv = box.querySelector("canvas");
   var src = img ? img.src : (cv ? cv.toDataURL("image/png") : null);
   if(!src){ toast("QR Code 尚未載入完成，請稍候再試"); return; }
-  var a=document.createElement("a"); a.href=src; a.download="nkust-brand-challenge-"+(which==="AdminQR"?"admin-qr-":"qr-")+CURRENT_SESSION+".png"; a.click();
+  var a=document.createElement("a"); a.href=src; a.download="nkust-brand-challenge-qr-"+CURRENT_SESSION+".png"; a.click();
 }
 document.querySelectorAll("[data-qrdown]").forEach(function(b){ b.addEventListener("click", function(){ downQR(b.getAttribute("data-qrdown")); }); });
 updateSessionDisplays();
@@ -1736,7 +1707,7 @@ function renderAdmin(){
   });
 }
 /* ================= 即時進度（登入後讀取本梯次 rows，每 5 秒更新） =================
-   梯次來源：後台 QR Code 的 ?admin= 指定的梯次（鎖定，只看這一梯次）；
+   梯次來源：後台連結 ?admin= 指定的梯次（鎖定，只看這一梯次）；
    沒有 ?admin= 時讀取目前頁面梯次，開啟新梯次後自動切換。
    管理密碼只留在記憶體，不儲存。 */
 var LIVE = { key: "", loggedIn: false, timer: null, fetching: false };
@@ -1745,7 +1716,7 @@ function updateLiveSessionLabel(){
   var el = $("#liveSessionLabel");
   if(!el) return;
   el.innerHTML = ADMIN_ENTRY_SESSION
-    ? '鎖定梯次：<b style="color:var(--yellow)">' + esc(ADMIN_ENTRY_SESSION) + '</b>（由後台 QR Code 進入，只看這一梯次，不與其他梯次匯總；滿 2 小時也不自動跳到新梯次）'
+    ? '鎖定梯次：<b style="color:var(--yellow)">' + esc(ADMIN_ENTRY_SESSION) + '</b>（由後台連結進入，只看這一梯次，不與其他梯次匯總；滿 2 小時也不自動跳到新梯次）'
     : '目前梯次：<b style="color:var(--yellow)">' + esc(CURRENT_SESSION) + '</b>（跟隨目前梯次；滿 2 小時自動換新梯次後，自動切換讀取新梯次）';
 }
 function liveMsg(t){ var el = $("#liveMsg"); if(el) el.textContent = t; }
@@ -1754,7 +1725,11 @@ function setLiveButtons(){
   if(r) r.style.display = LIVE.loggedIn ? "" : "none";
   if(o) o.style.display = LIVE.loggedIn ? "" : "none";
   if(l) l.textContent = LIVE.loggedIn ? "重新登入" : "登入看即時進度";
+  var hp = $("#howPanel"); if(hp) hp.style.display = LIVE.loggedIn ? "" : "none";
+  var si = $("#liveSessionInfo"); if(si) si.style.display = LIVE.loggedIn ? "" : "none";
+  var ns = $("#btnNewSessionLive"); if(ns) ns.style.display = (LIVE.loggedIn && !isSessionLocked()) ? "" : "none";
 }
+var _nsb = $("#btnNewSessionLive"); if(_nsb) _nsb.addEventListener("click", function(){ renewSession(false); });
 function startLivePolling(){
   if(LIVE.timer || !LIVE.loggedIn) return;
   LIVE.timer = setInterval(function(){ fetchLive(false); }, 5000);
@@ -1981,7 +1956,7 @@ $("#btnLiveLogout").addEventListener("click", function(){
 updateLiveSessionLabel();
 
 renderAdmin();
-/* 後台 QR Code（?admin=梯次）進場：直接進後台登入畫面，鎖定該梯次 */
+/* 後台連結（?admin=梯次，舊連結相容）進場：直接進後台登入畫面，鎖定該梯次 */
 if(ADMIN_ENTRY_SESSION){
   showView("admin");
   toast("已進入後台，請輸入管理密碼看這一梯次即時進度");

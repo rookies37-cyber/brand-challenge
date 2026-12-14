@@ -363,6 +363,18 @@ tr.unfinished td{opacity:.62}
 .lvtable th{color:var(--muted);font-size:12.5px;letter-spacing:.08em}
 
 /* ---------- admin ---------- */
+.admin-zones-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 6px}
+.admin-zones-bar .zone-chip{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--pink);color:var(--pink);background:rgba(255,56,96,.10);border-radius:999px;padding:8px 16px;font-weight:900;font-size:14px;min-height:44px}
+.admin-zones-bar .zone-chip small{color:var(--muted);font-weight:700;font-size:12px}
+.admin-zones-bar .sp{flex:1}
+.admin-zones-bar .adv-hint{color:var(--muted);font-size:13px;font-weight:700}
+#btnToggleAdvanced{border-color:var(--cyan);color:var(--cyan)}
+#btnToggleAdvanced:hover:not(:disabled){background:rgba(34,211,238,.12);color:var(--cyan)}
+.zone-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:28px 0 14px}
+.zone-head h3{font-size:21px;font-weight:900;margin:0}
+.zone-head .no{font-family:"Archivo Black",sans-serif;color:var(--pink);font-size:13px;letter-spacing:.06em}
+.zone-head.adv .no{color:var(--cyan)}
+.zone-head p{color:var(--muted);margin:0;font-size:13.5px}
 textarea.paste{width:100%;min-height:110px;background:var(--bg2);border:1.5px solid var(--line);border-radius:12px;color:var(--ink);padding:12px 14px;font-size:14px;line-height:1.6;resize:vertical}
 textarea.paste:focus{outline:2px solid var(--pink)}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
@@ -536,8 +548,17 @@ footer{border-top:1px solid var(--line);margin-top:54px;padding:22px 0 8px;color
 
   <!-- ============ ADMIN ============ -->
   <section class="view" id="view-admin">
-    <div class="sec-title" style="margin-top:30px"><span class="no">ADMIN</span><h2>管理者後台</h2><p>貼上玩家交回的成績代碼，立即看名次排序與分析；可單看一梯次，也可合併全部梯次</p></div>
+    <div class="sec-title" style="margin-top:30px"><span class="no">ADMIN</span><h2>管理者後台</h2><p>登入後預設顯示即時進度區；成績代碼彙整、貼上代碼、本梯次 QR Code 等進階內容收在進階區，需要時再開啟</p></div>
 
+    <div class="admin-zones-bar">
+      <span class="zone-chip">📡 即時進度區<small>預設顯示</small></span>
+      <span class="sp"></span>
+      <span class="adv-hint" id="advancedHint">登入後可開啟進階區</span>
+      <button class="btn btn-ghost" id="btnToggleAdvanced" aria-expanded="false" aria-controls="advancedZone" disabled>顯示進階區 ▾</button>
+    </div>
+
+    <div class="zone-head"><span class="no">LIVE</span><h3>即時進度區</h3><p>目前梯次資訊、即時進度與 Rank 視覺化、梯次總覽視覺化（梯次切換／前三名／優缺點分析）</p></div>
+    <div id="liveZone">
     <div class="panel" id="livePanel" style="margin-bottom:20px;border-color:var(--pink)">
       <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:baseline">
         <h3 style="margin:0;font-size:20px;font-weight:900">📡 即時進度</h3>
@@ -572,16 +593,13 @@ footer{border-top:1px solid var(--line);margin-top:54px;padding:22px 0 8px;color
       <div id="ovBody"><div class="empty-note">梯次清單載入中…</div></div>
     </div>
 
-    <div id="howPanel" style="display:none">
-    <div class="sec-title"><span class="no">HOW</span><h2>成績怎麼彙整？</h2></div>
-    <div class="panel">
-      <p style="margin:0;line-height:2;color:var(--muted);font-size:15px">
-        1️⃣ 管理者投影本梯次 QR Code，玩家在同一時段掃描進場 → 2️⃣ 玩家輸入暱稱，點任一張玩法說明卡就直接開始，依序連續玩完五個階段 → 3️⃣ 全部完成後畫面會顯示總時間與各階段成績，並產生一組帶有<b style="color:var(--yellow)">梯次編號</b>的成績代碼，玩家把代碼交給管理者 → 4️⃣ 老師點頁面上方的<b style="color:var(--pink)">「管理者後台」</b>、輸入管理密碼，就能即時看到這一梯次各玩家的挑戰進度、總時間與名次排序（每 5 秒自動更新）；登入後的<b style="color:var(--cyan)">「梯次總覽」</b>可切換試算表中任一梯次（或全部合併），看各梯次前三名表現與全體使用者優缺點項目分析；成績依梯次分開存入試算表、不匯總。成績代碼也可貼進後台彙整，做各階段平均時間等分析與 CSV 匯出。
-      </p>
-    </div>
-    </div>
+    </div><!-- /liveZone -->
+
+    <div id="advancedZone" style="display:none">
+    <div class="zone-head adv"><span class="no">ADVANCED</span><h3>進階區</h3><p>梯次總覽（成績代碼彙整）、貼上成績代碼、本梯次 QR Code、「成績怎麼彙整」說明與 CSV 匯出；不需要時按上方「隱藏進階區」收合</p></div>
 
     <div class="panel">
+      <h3 style="margin:0 0 14px;font-size:20px;font-weight:900">🗂 梯次總覽（成績代碼彙整）</h3>
       <label for="codePaste" style="font-size:13px;font-weight:800;color:var(--muted);display:block;margin-bottom:7px;letter-spacing:.08em">貼上成績代碼（一組一行，可一次貼多組；代碼內含梯次編號，會自動分梯次歸檔）</label>
       <textarea class="paste" id="codePaste" placeholder="NK2-…（把玩家交回的代碼貼在這裡）"></textarea>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
@@ -615,6 +633,16 @@ footer{border-top:1px solid var(--line);margin-top:54px;padding:22px 0 8px;color
         <div class="qrbox" id="qrBoxAdmin"><div class="empty">QR Code 載入中…</div></div>
       </div>
     </div>
+
+    <div id="howPanel">
+    <div class="sec-title"><span class="no">HOW</span><h2>成績怎麼彙整？</h2></div>
+    <div class="panel">
+      <p style="margin:0;line-height:2;color:var(--muted);font-size:15px">
+        1️⃣ 管理者投影本梯次 QR Code，玩家在同一時段掃描進場 → 2️⃣ 玩家輸入暱稱，點任一張玩法說明卡就直接開始，依序連續玩完五個階段 → 3️⃣ 全部完成後畫面會顯示總時間與各階段成績，並產生一組帶有<b style="color:var(--yellow)">梯次編號</b>的成績代碼，玩家把代碼交給管理者 → 4️⃣ 老師點頁面上方的<b style="color:var(--pink)">「管理者後台」</b>、輸入管理密碼，就能即時看到這一梯次各玩家的挑戰進度、總時間與名次排序（每 5 秒自動更新）；登入後的<b style="color:var(--cyan)">「梯次總覽」</b>可切換試算表中任一梯次（或全部合併），看各梯次前三名表現與全體使用者優缺點項目分析；成績依梯次分開存入試算表、不匯總。成績代碼也可貼進後台進階區彙整，做各階段平均時間等分析與 CSV 匯出。
+      </p>
+    </div>
+    </div>
+    </div><!-- /advancedZone -->
   </section>
 
   <footer>
@@ -1848,12 +1876,37 @@ function updateLiveSessionLabel(){
     : '目前梯次：<b style="color:var(--yellow)">' + esc(CURRENT_SESSION) + '</b>（跟隨目前梯次；滿 2 小時自動換新梯次後，自動切換讀取新梯次）';
 }
 function liveMsg(t){ var el = $("#liveMsg"); if(el) el.textContent = t; }
+/* 後台分區：即時進度區預設顯示；進階區（成績代碼彙整／貼上代碼／
+   本梯次 QR Code／彙整說明／CSV 匯出）預設隱藏，登入後按上方
+   「顯示進階區」才展開，再按收合。未登入時兩區都不顯示資料：
+   即時資料與梯次總覽視覺化登入後才載入，進階區未登入不可開啟，
+   登出時自動收合。 */
+var ADVANCED_OPEN = false;
+function applyAdminZones(){
+  var az = $("#advancedZone"), btn = $("#btnToggleAdvanced"), hint = $("#advancedHint");
+  var show = LIVE.loggedIn && ADVANCED_OPEN;
+  if(az) az.style.display = show ? "" : "none";
+  if(btn){
+    btn.disabled = !LIVE.loggedIn;
+    btn.setAttribute("aria-expanded", show ? "true" : "false");
+    btn.textContent = show ? "隱藏進階區 ▴" : "顯示進階區 ▾";
+  }
+  if(hint) hint.style.display = LIVE.loggedIn ? "none" : "";
+}
+var _tab = $("#btnToggleAdvanced");
+if(_tab) _tab.addEventListener("click", function(){
+  if(!LIVE.loggedIn) return;
+  ADVANCED_OPEN = !ADVANCED_OPEN;
+  applyAdminZones();
+  if(ADVANCED_OPEN){ renderAdmin(); renderAllQR(); }
+});
 function setLiveButtons(){
   var r = $("#btnLiveRefresh"), o = $("#btnLiveLogout"), l = $("#btnLiveLogin");
   if(r) r.style.display = LIVE.loggedIn ? "" : "none";
   if(o) o.style.display = LIVE.loggedIn ? "" : "none";
   if(l) l.textContent = LIVE.loggedIn ? "重新登入" : "登入看即時進度";
-  var hp = $("#howPanel"); if(hp) hp.style.display = LIVE.loggedIn ? "" : "none";
+  if(!LIVE.loggedIn) ADVANCED_OPEN = false;
+  applyAdminZones();
   var si = $("#liveSessionInfo"); if(si) si.style.display = LIVE.loggedIn ? "" : "none";
   var ns = $("#btnNewSessionLive"); if(ns) ns.style.display = (LIVE.loggedIn && !isSessionLocked()) ? "" : "none";
   /* 梯次總覽只在登入後顯示；登出／密碼失效時隱藏並清除已載入資料 */
@@ -2504,6 +2557,7 @@ $("#btnLiveLogout").addEventListener("click", function(){
   $("#liveBody").innerHTML = '<div class="empty-note">尚未登入。輸入管理密碼後，這裡會即時顯示這一梯次各玩家的進度與名次。</div>';
 });
 updateLiveSessionLabel();
+applyAdminZones();
 
 renderAdmin();
 /* 後台連結（?admin=梯次，舊連結相容）進場：直接進後台登入畫面，鎖定該梯次 */

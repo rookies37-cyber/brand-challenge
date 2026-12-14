@@ -158,6 +158,11 @@ table.data.live-table .stage-times{min-width:96px;font-size:12px}
 .session-banner .sb-id{font-family:"Archivo",sans-serif;font-weight:800;font-size:clamp(20px,4.6vw,28px);color:var(--yellow);letter-spacing:.04em;line-height:1.15}
 .session-banner .sb-sub{color:var(--muted);font-size:13.5px;line-height:1.65;flex:1;min-width:220px}
 .session-banner .sb-sub b{color:var(--ink)}
+.session-banner.warn{border-color:var(--pink);background:linear-gradient(120deg,rgba(255,56,96,.16),rgba(255,138,61,.10))}
+.sb-clock{display:flex;flex-direction:column;gap:2px;font-size:13px;color:var(--muted);font-weight:700}
+.sb-clock .js-session-remaining{font-size:16.5px}
+.js-session-remaining{font-weight:800;color:var(--cyan)}
+.js-session-remaining.warn{color:var(--pink)}
 .session-info{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
 .session-info .sid{background:var(--bg2);border:1.5px dashed var(--yellow);border-radius:12px;padding:10px 16px;font-family:"Archivo",sans-serif;font-weight:800;font-size:18px;color:var(--yellow);letter-spacing:.04em}
 .session-info .stime{font-size:13px;color:var(--muted);font-weight:700;line-height:1.6}
@@ -309,7 +314,7 @@ footer{border-top:1px solid var(--line);margin-top:54px;padding:22px 0 8px;color
       <div class="kick">NKUST · NATIONAL KAOHSIUNG UNIVERSITY OF SCIENCE AND TECHNOLOGY</div>
       <h1>高科<span class="y">品牌</span><br/>挑戰賽<span class="p">!</span></h1>
       <div class="en">BRAND CHALLENGE <span>— 30 BRANDS · 5 STAGES IN A ROW · HOW FAST ARE YOUR EYES?</span></div>
-      <p class="lede">30 個真實品牌（20 個汽車品牌＋10 個常見品牌：IKEA、Apple、星巴克、Nike 等）、<b>五個階段連續闖關、一次玩完</b>：品牌快手 → 品牌記憶配對 → 看 Logo 猜品牌 → 色彩猜品牌 → 局部 Logo 猜品牌，每階段結束自動進入下一階段。全部完成後會拿到一組包含<b>總時間與各階段成績</b>的成績代碼，交給管理者就能進名次排序比快慢。每一梯次有專屬的<b>玩家 QR Code</b>與<b>後台 QR Code</b>：玩家掃玩家 QR 進場，進度與成績會即時送到這一梯次的後台；老師掃後台 QR、輸入管理密碼，就能即時看到這一梯次各玩家的進度與名次。成績依梯次分開存入試算表，不匯總在一起。</p>
+      <p class="lede">30 個真實品牌（20 個汽車品牌＋10 個常見品牌：IKEA、Apple、星巴克、Nike 等）、<b>五個階段連續闖關、一次玩完</b>：品牌快手 → 品牌記憶配對 → 看 Logo 猜品牌 → 色彩猜品牌 → 局部 Logo 猜品牌，每階段結束自動進入下一階段。全部完成後會拿到一組包含<b>總時間與各階段成績</b>的成績代碼，交給管理者就能進名次排序比快慢。每一梯次有專屬的<b>玩家 QR Code</b>與<b>後台 QR Code</b>：玩家掃玩家 QR 進場，進度與成績會即時送到這一梯次的後台；老師掃後台 QR、輸入管理密碼，就能即時看到這一梯次各玩家的進度與名次。每梯次有效 <b>2 小時</b>，滿 2 小時自動換新梯次並更新 QR Code；成績依梯次分開存入試算表、個別存檔，不匯總在一起。</p>
       <div class="strip">
         <span>品牌 <b>30</b> 個</span><span>連續闖關 <b>5</b> 階段</span><span>品牌快手 <b>5</b> 關</span><span>快手點錯罰 <b>+1</b> 秒</span>
       </div>
@@ -318,7 +323,8 @@ footer{border-top:1px solid var(--line);margin-top:54px;padding:22px 0 8px;color
           <div class="sb-k">目前梯次 · CURRENT SESSION</div>
           <div class="sb-id js-session-id">—</div>
         </div>
-        <div class="sb-sub" id="sessionBannerText">本頁開啟時已自動建立這個梯次。玩家掃描本梯次 QR Code 進場後，成績代碼會帶著這個梯次編號；下次重新開啟頁面，就會自動換成新的梯次。</div>
+        <div class="sb-sub" id="sessionBannerText">本頁開啟時已自動建立這個梯次，有效 2 小時；滿 2 小時自動換新梯次，玩家與後台 QR Code 同步更新，不需重新整理頁面。</div>
+        <div class="sb-clock"><span>開始時間：<span class="js-session-time">—</span></span><span class="js-session-remaining">剩餘約 120 分鐘</span></div>
       </div>
     </div>
 
@@ -326,7 +332,7 @@ footer{border-top:1px solid var(--line);margin-top:54px;padding:22px 0 8px;color
     <div class="panel">
       <div class="session-info">
         <span class="sid js-session-id">—</span>
-        <span class="stime">梯次開始：<span class="js-session-time">—</span><br/>頁面重新開啟、或按「開啟新梯次」，就會自動產生新的梯次編號與新的 QR Code。</span>
+        <span class="stime">梯次開始：<span class="js-session-time">—</span> · <span class="js-session-remaining">剩餘約 120 分鐘</span><br/>每梯次有效 2 小時，滿 2 小時自動換新梯次並更新 QR Code；也可按「開啟新梯次」提前換。每梯次成績分開存檔。</span>
       </div>
       <div class="qrgrid3">
         <div class="qrtext">
@@ -490,7 +496,7 @@ footer{border-top:1px solid var(--line);margin-top:54px;padding:22px 0 8px;color
     <div class="panel">
       <div class="session-info">
         <span class="sid js-session-id">—</span>
-        <span class="stime">梯次開始：<span class="js-session-time">—</span><br/>頁面重新開啟、或按「開啟新梯次」，就會自動產生新的梯次編號與新的 QR Code。</span>
+        <span class="stime">梯次開始：<span class="js-session-time">—</span> · <span class="js-session-remaining">剩餘約 120 分鐘</span><br/>每梯次有效 2 小時，滿 2 小時自動換新梯次並更新 QR Code；也可按「開啟新梯次」提前換。每梯次成績分開存檔。</span>
       </div>
       <div class="qrgrid">
         <div>
@@ -623,11 +629,15 @@ $("#navAdmin").addEventListener("click", function(){ if(typeof leaveRun==="funct
 
 /* ================= session (梯次) =================
    QR Code 的用途：讓同一梯次的玩家在同一時段掃描同一個 QR Code 進場。
-   - 頁面每次開啟就自動產生一個新的梯次編號，本梯次 QR Code 會編入這個編號；
-     下次重新開啟頁面，梯次與 QR Code 自動更新，成為下一梯次。
-   - 玩家掃描 QR Code 進場時，網址會帶著梯次編號（?s=…），玩完的成績代碼
-     會把梯次編號一起寫進去，後台彙整時自動分梯次歸檔。
-   - 管理者也可以按「開啟新梯次」不重開頁面就換一梯次。 */
+   - 每個梯次有效 2 小時，從梯次建立（開啟頁面產生新梯次、或按「開啟新梯次」）
+     起算；滿 2 小時老師頁自動換新梯次：新編號、玩家 QR 與後台 QR 同步更新、
+     首頁梯次資訊更新，不需重新整理頁面。剩餘 10 分鐘內以醒目顏色提示。
+   - 玩家以 ?s=梯次編號 進入後，該梯次固定在玩家頁面不自動輪替；即使老師端
+     已換新梯次，玩家進行中的遊戲與成績仍送回原梯次。
+   - 後台以 ?admin=梯次編號 鎖定時維持看該梯次，不自動跳到新梯次；未鎖定時
+     跟隨目前梯次，換梯次後自動讀新梯次。
+   - 每梯次成績在後端試算表分工作表個別存檔；新梯次第一筆事件自動建新表。
+   - 管理者也可以按「開啟新梯次」不重開頁面就提前換一梯次。 */
 var LEGACY_SESSION = "LEGACY";
 function genSessionId(){
   var d = new Date();
@@ -648,7 +658,23 @@ function paramFromUrl(name){
 var ENTRY_SESSION = paramFromUrl("s");          // 玩家 QR Code 帶入的梯次（?s=…）
 var ADMIN_ENTRY_SESSION = paramFromUrl("admin");// 後台 QR Code 帶入並鎖定的梯次（?admin=…）
 var CURRENT_SESSION = ENTRY_SESSION || ADMIN_ENTRY_SESSION || genSessionId();
-var SESSION_STARTED_AT = Date.now();
+var SESSION_DURATION_MS = 2 * 60 * 60 * 1000;  // 每梯次有效 2 小時
+var SESSION_WARN_MS = 10 * 60 * 1000;          // 剩餘 10 分鐘內醒目提示
+/* 梯次編號內含建立日期時間（SYYYYMMDD-HHMM-XXXX）；玩家／鎖定後台由 QR 進入時，
+   以此推算該梯次的開始時間與剩餘時間（精確到分鐘）。 */
+function parseSessionStartedAt(id){
+  var m = /^S(\d{4})(\d{2})(\d{2})-(\d{2})(\d{2})-/.exec(id || "");
+  if(!m) return null;
+  var d = new Date(+m[1], +m[2]-1, +m[3], +m[4], +m[5], 0, 0);
+  if(d.getFullYear()!==+m[1] || d.getMonth()!==+m[2]-1 || d.getDate()!==+m[3] ||
+     d.getHours()!==+m[4] || d.getMinutes()!==+m[5]) return null;
+  return d.getTime();
+}
+var SESSION_STARTED_AT = (ENTRY_SESSION || ADMIN_ENTRY_SESSION)
+  ? (parseSessionStartedAt(CURRENT_SESSION) || Date.now())
+  : Date.now();
+/* 玩家（?s=）與鎖定後台（?admin=）頁面固定梯次，不自動輪替；只有老師頁輪替。 */
+function isSessionLocked(){ return !!(ENTRY_SESSION || ADMIN_ENTRY_SESSION); }
 function sessionLabel(id){
   if(!id || id===LEGACY_SESSION) return "舊版代碼（未分梯次）";
   return id;
@@ -756,34 +782,83 @@ function postBackendEvent(ev){
 function updateSessionDisplays(){
   document.querySelectorAll(".js-session-id").forEach(function(el){ el.textContent = CURRENT_SESSION; });
   document.querySelectorAll(".js-session-time").forEach(function(el){
-    el.textContent = new Date(SESSION_STARTED_AT).toLocaleString("zh-TW");
+    el.textContent = new Date(SESSION_STARTED_AT).toLocaleString("zh-TW",
+      {year:"numeric", month:"numeric", day:"numeric", hour:"2-digit", minute:"2-digit"});
+  });
+  document.querySelectorAll("[data-newsession]").forEach(function(b){
+    b.style.display = isSessionLocked() ? "none" : "";
   });
   var bt = $("#sessionBannerText");
   if(bt){
     bt.innerHTML = ADMIN_ENTRY_SESSION
-      ? "你已由後台 QR Code 進入，後台鎖定這一梯次：登入後只會看到這一梯次玩家的即時進度與名次，不會與其他梯次匯總。"
+      ? "你已由後台 QR Code 進入，後台鎖定這一梯次：登入後只會看到這一梯次玩家的即時進度與名次，不會與其他梯次匯總；即使滿 2 小時老師端已換新梯次，這裡仍維持看這一梯次，不自動跳到新梯次。"
       : ENTRY_SESSION
-      ? "你已由玩家 QR Code 加入這一梯次。你的進度與成績會即時送到這一梯次的後台，成績代碼也會標上這個梯次編號。"
-      : "本頁開啟時已自動建立這個梯次。把玩家 QR Code 投影給這一時段的玩家掃描進場，老師自己掃後台 QR Code 登入看即時進度；下次重新開啟頁面，就會自動換成新的梯次，數據分開記錄。";
+      ? "你已由玩家 QR Code 加入這一梯次，本頁固定這個梯次。你的進度與成績會即時送到這一梯次的後台，成績代碼也會標上這個梯次編號；即使老師端已換新梯次，你進行中的遊戲與成績仍送回這一梯次。"
+      : "本頁開啟時已自動建立這個梯次，有效 2 小時。把玩家 QR Code 投影給這一時段的玩家掃描進場，老師自己掃後台 QR Code 登入看即時進度；滿 2 小時自動換新梯次（玩家與後台 QR 同步更新，不需重新整理），每梯次成績分開存檔。";
   }
   var ph = $("#entryUrlHome"); if(ph) ph.textContent = currentEntryUrl();
   var pa = $("#entryUrlAdminQR"); if(pa) pa.textContent = currentAdminUrl();
   var pd = $("#entryUrlAdmin"); if(pd) pd.textContent = currentEntryUrl();
   if(typeof updateLiveSessionLabel==="function") updateLiveSessionLabel();
   renderAllQR();
+  updateSessionClock();
 }
-function renewSession(){
-  ENTRY_SESSION = null;
+/* 梯次倒數：首頁目前梯次區顯示開始時間與剩餘時間（分鐘）；
+   剩餘 10 分鐘內醒目提示；老師頁滿 2 小時自動換新梯次，
+   玩家／鎖定後台頁面固定原梯次、不輪替。 */
+function updateSessionClock(){
+  var remMs = SESSION_STARTED_AT + SESSION_DURATION_MS - Date.now();
+  var locked = isSessionLocked();
+  if(!locked && remMs <= 0){ renewSession(true); return; }
+  var mins = Math.max(0, Math.ceil(remMs / 60000));
+  var warn = !locked && remMs <= SESSION_WARN_MS;
+  var txt;
+  if(ENTRY_SESSION){
+    txt = remMs <= 0
+      ? "本梯次已滿 2 小時 · 本頁固定此梯次，成績仍送回此梯次"
+      : "剩餘約 " + mins + " 分鐘 · 本頁固定此梯次，不自動換梯次";
+  } else if(ADMIN_ENTRY_SESSION){
+    txt = remMs <= 0
+      ? "本梯次已滿 2 小時 · 後台仍鎖定此梯次，不自動跳到新梯次"
+      : "剩餘約 " + mins + " 分鐘 · 後台鎖定此梯次，不自動跳到新梯次";
+  } else {
+    txt = warn
+      ? "⚠ 剩餘約 " + mins + " 分鐘，即將自動換新梯次"
+      : "剩餘約 " + mins + " 分鐘 · 滿 2 小時自動換新梯次";
+  }
+  document.querySelectorAll(".js-session-remaining").forEach(function(el){
+    el.textContent = txt;
+    el.classList.toggle("warn", warn);
+  });
+  var banner = document.querySelector(".session-banner");
+  if(banner) banner.classList.toggle("warn", warn);
+}
+function renewSession(auto){
+  if(ENTRY_SESSION){
+    if(!auto) toast("你已加入梯次 " + ENTRY_SESSION + "，本頁固定此梯次，成績會送回這一梯次");
+    return;
+  }
+  if(ADMIN_ENTRY_SESSION){
+    if(!auto) toast("後台已鎖定梯次 " + ADMIN_ENTRY_SESSION + "，不自動跳到新梯次；要開新梯次請開啟遊戲首頁");
+    return;
+  }
   CURRENT_SESSION = genSessionId();
   SESSION_STARTED_AT = Date.now();
   updateSessionDisplays();
   if(typeof renderAdmin === "function") renderAdmin();
-  if(typeof fetchLive === "function" && !ADMIN_ENTRY_SESSION) fetchLive(false);
-  toast("已開啟新梯次：" + CURRENT_SESSION);
+  if(typeof fetchLive === "function") fetchLive(false);
+  toast(auto ? "已滿 2 小時，自動換新梯次：" + CURRENT_SESSION
+             : "已開啟新梯次：" + CURRENT_SESSION);
 }
 document.querySelectorAll("[data-newsession]").forEach(function(b){
-  b.addEventListener("click", renewSession);
+  b.addEventListener("click", function(){ renewSession(false); });
 });
+/* 每秒檢查倒數與是否滿 2 小時；分頁切回前景時立即檢查（背景計時器會被節流） */
+setInterval(updateSessionClock, 1000);
+document.addEventListener("visibilitychange", function(){
+  if(!document.hidden) updateSessionClock();
+});
+window.addEventListener("focus", updateSessionClock);
 
 /* ================= QR generator =================
    QR Code 自動產生，不需貼網址。基準網址自動判斷：
@@ -887,9 +962,11 @@ function updateRunUI(){
 function accOf(c, q){ return q ? Math.round(c/q*100) : ""; }
 function startRun(){
   stopGame();
-  setSubmitState("idle", CURRENT_SESSION);
-  RUN = { name: playerName(), idx: 0, stages: [], w: [], ending: false };
-  postBackendEvent({ player: RUN.name, event: "start", stage: 1, elapsedSeconds: 0, status: "playing", note: "開始挑戰" });
+  /* 進行中的遊戲固定在開始時的梯次：即使老師端滿 2 小時換了新梯次，
+     本局的階段／完成／離開事件與成績代碼仍送回原梯次。 */
+  RUN = { name: playerName(), idx: 0, stages: [], w: [], ending: false, session: CURRENT_SESSION };
+  setSubmitState("idle", RUN.session);
+  postBackendEvent({ session: RUN.session, player: RUN.name, event: "start", stage: 1, elapsedSeconds: 0, status: "playing", note: "開始挑戰" });
   startStage(0);
 }
 function startStage(i){
@@ -924,7 +1001,7 @@ function leaveRun(note, keepalive){
   RUN.sentLeave = true;
   var c = RUN.stages.reduce(function(a,st){ return a+(st.c||0); }, 0);
   var q = RUN.stages.reduce(function(a,st){ return a+(st.q||0); }, 0);
-  postBackendEvent({ player: RUN.name, event: "leave", stage: RUN.idx+1,
+  postBackendEvent({ session: RUN.session, player: RUN.name, event: "leave", stage: RUN.idx+1,
     elapsedSeconds: runOffset() + currentStageElapsed(), accuracy: accOf(c, q),
     status: "left", note: note || "中途離開", keepalive: keepalive });
 }
@@ -947,7 +1024,7 @@ function finishGame(rec){
   RUN.stages.push(stage);
   RUN.w = RUN.w.concat(rec.w || []);
   if(rec.f){
-    postBackendEvent({ player: RUN.name, event: "stage", stage: RUN.idx+1, stageSeconds: rec.t,
+    postBackendEvent({ session: RUN.session, player: RUN.name, event: "stage", stage: RUN.idx+1, stageSeconds: rec.t,
       elapsedSeconds: runOffset(), accuracy: accOf(rec.c, rec.q), status: "playing",
       note: MODES[rec.m].name + "完成" });
   }
@@ -960,7 +1037,7 @@ function finalizeRun(completed){
   var stages = RUN.stages.slice();
   var total = Math.round(stages.reduce(function(a,st){ return a+st.t; }, 0) * 10) / 10;
   var rec = {
-    n: RUN.name, m: "run", t: total, st: stages,
+    n: RUN.name, m: "run", t: total, st: stages, s: RUN.session,
     c: stages.reduce(function(a,st){ return a+(st.c||0); }, 0),
     q: stages.reduce(function(a,st){ return a+(st.q||0); }, 0),
     w: RUN.w, f: completed ? 1 : 0, ts: Date.now()
@@ -969,14 +1046,14 @@ function finalizeRun(completed){
   if(spd) rec.lv = spd.lv;
   if(completed && !RUN.sentFinish){
     RUN.sentFinish = true;
-    postBackendEvent({ player: RUN.name, event: "finish", stage: 5,
+    postBackendEvent({ session: RUN.session, player: RUN.name, event: "finish", stage: 5,
       stageSeconds: stages.length ? stages[stages.length-1].t : "",
       elapsedSeconds: total, totalSeconds: total, accuracy: accOf(rec.c, rec.q),
       status: "finished", note: "全部完成" });
   } else if(!completed && !RUN.sentLeave){
-    setSubmitState("idle", CURRENT_SESSION);
+    setSubmitState("idle", RUN.session);
     RUN.sentLeave = true;
-    postBackendEvent({ player: RUN.name, event: "leave", stage: RUN.idx+1,
+    postBackendEvent({ session: RUN.session, player: RUN.name, event: "leave", stage: RUN.idx+1,
       elapsedSeconds: total, totalSeconds: total, accuracy: accOf(rec.c, rec.q),
       status: "left", note: "中途結束挑戰（未完成）" });
   }
@@ -1014,7 +1091,7 @@ function showStageTransition(rec){
 }
 function renderResult(rec){
   clearTimers(); G = null;
-  rec.s = CURRENT_SESSION;
+  rec.s = rec.s || CURRENT_SESSION;
   lastRecord = rec;
   var code = encodeRecord(rec);
   $("#resTime").textContent = fmt(rec.t) + "s";
@@ -1022,8 +1099,8 @@ function renderResult(rec){
   var stageNote = rec.m === "run"
     ? " · 完成 " + (rec.st ? rec.st.length : 0) + " / 5 階段"
     : "";
-  $("#resSub").textContent = "玩家：" + rec.n + stageNote + " · 梯次 " + CURRENT_SESSION + " · " + new Date(rec.ts).toLocaleString("zh-TW");
-  var rs = $("#resSession"); if(rs) rs.textContent = CURRENT_SESSION;
+  $("#resSub").textContent = "玩家：" + rec.n + stageNote + " · 梯次 " + rec.s + " · " + new Date(rec.ts).toLocaleString("zh-TW");
+  var rs = $("#resSession"); if(rs) rs.textContent = rec.s;
   var acc = rec.q ? Math.round(rec.c/rec.q*100) : 0;
   var wrongs = rec.w ? rec.w.length : 0;
   var stats = [
@@ -1475,7 +1552,7 @@ function renderSessionBar(){
       '<label for="sessionFilter" style="font-size:13px;font-weight:800;color:var(--muted);letter-spacing:.08em">分析範圍</label>'+
       '<select class="session-select" id="sessionFilter">'+opts+"</select>"+
       (ADMIN_FILTER!=="ALL" ? '<button class="btn btn-ghost sm" data-sfilter="ALL">↩ 回到全部梯次合併</button>' : "")+
-      '<span style="font-size:13px;color:var(--muted)">目前頁面梯次：<b style="color:var(--yellow)">'+CURRENT_SESSION+'</b>（重新開啟頁面或按「開啟新梯次」就會換成新梯次）</span>'+
+      '<span style="font-size:13px;color:var(--muted)">目前頁面梯次：<b style="color:var(--yellow)">'+CURRENT_SESSION+'</b>'+(isSessionLocked()?"（本頁固定此梯次，不自動換梯次）":"（每梯次有效 2 小時，滿 2 小時自動換新梯次；也可按「開啟新梯次」提前換）")+'</span>'+
     "</div>"+
     '<div class="panel" style="padding:8px 16px;overflow-x:auto"><table class="data"><tr><th>梯次</th><th>人次</th><th>最快玩家（完成者）</th><th>平均總時間（完成者）</th><th>操作</th></tr>'+rows+"</table></div>"+
     '<p class="hint">研究留存建議：每一梯次結束後，按該梯次的「匯出 CSV」把檔案分開存檔；之後要跨梯次綜合觀察時，再把各梯次的代碼一起貼上彙整、切到「全部梯次合併」即可。</p>';
@@ -1668,8 +1745,8 @@ function updateLiveSessionLabel(){
   var el = $("#liveSessionLabel");
   if(!el) return;
   el.innerHTML = ADMIN_ENTRY_SESSION
-    ? '鎖定梯次：<b style="color:var(--yellow)">' + esc(ADMIN_ENTRY_SESSION) + '</b>（由後台 QR Code 進入，只看這一梯次，不與其他梯次匯總）'
-    : '目前梯次：<b style="color:var(--yellow)">' + esc(CURRENT_SESSION) + '</b>（開啟新梯次後自動切換到新梯次）';
+    ? '鎖定梯次：<b style="color:var(--yellow)">' + esc(ADMIN_ENTRY_SESSION) + '</b>（由後台 QR Code 進入，只看這一梯次，不與其他梯次匯總；滿 2 小時也不自動跳到新梯次）'
+    : '目前梯次：<b style="color:var(--yellow)">' + esc(CURRENT_SESSION) + '</b>（跟隨目前梯次；滿 2 小時自動換新梯次後，自動切換讀取新梯次）';
 }
 function liveMsg(t){ var el = $("#liveMsg"); if(el) el.textContent = t; }
 function setLiveButtons(){
@@ -1693,15 +1770,18 @@ function resumeLivePolling(){
 function fetchLive(isLogin){
   if(!LIVE.key || LIVE.fetching) return;
   LIVE.fetching = true;
-  if(isLogin) liveMsg("登入中，讀取梯次 " + liveSession() + " 的即時紀錄…");
-  var url = BACKEND_URL + "?key=" + encodeURIComponent(LIVE.key) + "&session=" + encodeURIComponent(liveSession());
+  var reqSession = liveSession();
+  if(isLogin) liveMsg("登入中，讀取梯次 " + reqSession + " 的即時紀錄…");
+  var url = BACKEND_URL + "?key=" + encodeURIComponent(LIVE.key) + "&session=" + encodeURIComponent(reqSession);
   fetch(url).then(function(r){ return r.json(); }).then(function(data){
     LIVE.fetching = false;
+    /* 讀取途中梯次已輪替（未鎖定）：丟棄舊梯次回應，立即改讀新梯次 */
+    if(reqSession !== liveSession()){ fetchLive(isLogin); return; }
     if(data && data.ok){
       LIVE.loggedIn = true;
       setLiveButtons();
       renderLive(data.rows || []);
-      liveMsg("已登入 · 梯次 " + liveSession() + " · 每 5 秒自動更新 · 最後更新 " + new Date().toLocaleTimeString("zh-TW"));
+      liveMsg("已登入 · 梯次 " + reqSession + " · 每 5 秒自動更新 · 最後更新 " + new Date().toLocaleTimeString("zh-TW"));
       startLivePolling();
     } else if(data && data.error === "unauthorized"){
       LIVE.loggedIn = false; LIVE.key = ""; pauseLivePolling(); setLiveButtons();

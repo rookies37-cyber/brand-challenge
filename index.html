@@ -534,10 +534,11 @@ footer{border-top:1px solid var(--line);margin-top:54px;padding:22px 0 8px;color
     <div id="resLevels"></div>
     <div class="codebox">
       <h3>🎫 你的成績代碼</h3>
-      <p class="hint" style="margin:4px 0 0">把這組代碼交給管理者（或自己留存），代碼已包含你的總時間與五個階段成績，管理者貼進後台就能彙整進名次排序。代碼裡已包含你這一梯次的編號：<b style="color:var(--yellow)" id="resSession">—</b>，後台會自動把你歸到這一梯次。完成時成績已自動送到這一梯次的後台；若老師後台沒看到，再按「送出成績到後台」補送一次。</p>
+      <p class="hint" style="margin:4px 0 0">把這組代碼交給管理者（或自己留存），代碼已包含你的總時間與五個階段成績，管理者貼進後台就能彙整進名次排序。代碼裡已包含你這一梯次的編號：<b style="color:var(--yellow)" id="resSession">—</b>，後台會自動把你歸到這一梯次。完成時成績已自動送到這一梯次的後台；若老師後台沒看到，再按「送出成績到後台」補送一次。想留紀念也可以按「存成績圖到手機」，把暱稱、總時間與五階段分析存成一張圖片。</p>
       <div class="code" id="resCode">—</div>
       <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
         <button class="btn btn-y" id="btnSubmitScore">📤 送出成績到後台</button>
+        <button class="btn btn-c" id="btnSaveImage">📸 存成績圖到手機</button>
         <button class="btn btn-ghost" id="btnCopyCode">📋 複製成績代碼</button>
         <button class="btn btn-ghost" id="btnAgain">↻ 再挑戰一次（五階段）</button>
         <button class="btn btn-ghost" id="btnResHome">🏠 回首頁</button>
@@ -638,7 +639,7 @@ footer{border-top:1px solid var(--line);margin-top:54px;padding:22px 0 8px;color
     <div class="sec-title"><span class="no">HOW</span><h2>成績怎麼彙整？</h2></div>
     <div class="panel">
       <p style="margin:0;line-height:2;color:var(--muted);font-size:15px">
-        1️⃣ 管理者投影本梯次 QR Code，玩家在同一時段掃描進場 → 2️⃣ 玩家輸入暱稱，點任一張玩法說明卡就直接開始，依序連續玩完五個階段 → 3️⃣ 全部完成後畫面會顯示總時間與各階段成績，並產生一組帶有<b style="color:var(--yellow)">梯次編號</b>的成績代碼，玩家把代碼交給管理者 → 4️⃣ 老師點頁面上方的<b style="color:var(--pink)">「管理者後台」</b>、輸入管理密碼，就能即時看到這一梯次各玩家的挑戰進度、總時間與名次排序（每 5 秒自動更新）；登入後的<b style="color:var(--cyan)">「梯次總覽」</b>可切換試算表中任一梯次（或全部合併），看各梯次前三名表現與全體使用者優缺點項目分析；成績依梯次分開存入試算表、不匯總。成績代碼也可貼進後台進階區彙整，做各階段平均時間等分析與 CSV 匯出。
+        1️⃣ 管理者投影本梯次 QR Code，玩家在同一時段掃描進場 → 2️⃣ 玩家輸入暱稱，點任一張玩法說明卡就直接開始，依序連續玩完五個階段 → 3️⃣ 全部完成後畫面會顯示總時間與各階段成績，並產生一組帶有<b style="color:var(--yellow)">梯次編號</b>的成績代碼，玩家把代碼交給管理者 → 4️⃣ 老師點頁面上方的<b style="color:var(--pink)">「管理者後台」</b>、輸入管理密碼，就能即時看到這一梯次各玩家的挑戰進度、總時間與名次排序（每 5 秒自動更新）；登入後的<b style="color:var(--cyan)">「梯次總覽」</b>可切換試算表中任一梯次（或全部合併），看各梯次前三名表現與全體使用者優缺點項目分析；成績依梯次分開存入試算表、不匯總。成績代碼也可貼進後台進階區彙整，做各階段平均時間等分析與 CSV 匯出。另外，每位玩家的開始、每階段完成、全部完成與中途離開都會分梯次寫入雲端試算表，備註欄以 JSON 記錄答對／總題數、答錯品牌清單、品牌快手各關秒數、五階段彙總與離開階段，可供後續研究分析。
       </p>
     </div>
     </div>
@@ -845,8 +846,20 @@ function buildAdminUrl(base){
    - finish／leave 用 keepalive，玩家一完成就關頁面也不會取消送出。
    - fetch 失敗自動重試 2 次（間隔 0.8 秒、2 秒）；finish 送出狀態
      即時顯示在成績頁，失敗時按鈕恢復可按、玩家可手動重送，
-     不再靜默失敗。回傳 Promise<boolean> 表示是否送出成功。 */
+     不再靜默失敗。回傳 Promise<boolean> 表示是否送出成功。
+   研究記錄（備註欄 note 為 JSON 字串，不改欄位結構）：每局共用 runId
+   串連 start／stage 1-5／finish／leave。stage 含答對/總題數、答錯次數
+   與答錯品牌清單（target 目標品牌／picked 誤選品牌；記憶配對為翻錯的
+   兩品牌，kind:"mismatch"），品牌快手另含 levelSeconds 五關各關秒數；
+   finish 含五階段各自秒數/答對率彙總與總答對/總題數；leave 含離開時
+   所在階段、已完成階段數與當下進度。後台即時顯示不解析備註，備註
+   解析失敗也不影響讀取；試算表備註欄可直接供後續研究分析。
+   關頁面時若 finish 還在排隊未送出，pagehide 以 sendBeacon 補送
+   （備註標 resentOnPageHide:true，研究彙整時與原 finish 去重）；
+   leave 在佇列忙碌時不排隊、直接 keepalive 送出，避免關頁遺失。 */
 var backendQueue = Promise.resolve();
+var backendPending = 0;   // 排隊中＋送出中的事件數
+var pendingFinal = null;  // 最近一筆 finish payload（關頁補送用）
 var lastSubmitState = { state: "idle", session: "" }; // idle|sending|sent|failed
 function setSubmitState(state, session){
   lastSubmitState = { state: state, session: session || CURRENT_SESSION };
@@ -887,7 +900,8 @@ function postBackendEvent(ev){
     note: ev.note || ""
   };
   var isFinal = ev.event === "finish";
-  if(isFinal) setSubmitState("sending", payload.session);
+  var track = isFinal || !!ev.trackSubmit;
+  if(track) setSubmitState("sending", payload.session);
   function attempt(n){
     var p;
     try{
@@ -904,13 +918,42 @@ function postBackendEvent(ev){
         .then(function(){ return attempt(n + 1); });
     });
   }
-  var run = backendQueue.then(function(){ return attempt(0); });
-  backendQueue = run.then(function(){}, function(){});
+  backendPending++;
+  var run;
+  if(ev.keepalive && backendPending > 1){
+    /* 關頁面離開且佇列忙碌：不等排隊，直接 keepalive 送出以免遺失 */
+    run = attempt(0);
+  } else {
+    run = backendQueue.then(function(){ return attempt(0); });
+    backendQueue = run.then(function(){}, function(){});
+  }
+  run.then(function(){ backendPending--; }, function(){ backendPending--; });
   if(isFinal){
+    var pf = { payload: payload, sent: false };
+    pendingFinal = pf;
+    run.then(function(ok){ if(ok) pf.sent = true; });
+  }
+  if(track){
     run.then(function(ok){ setSubmitState(ok ? "sent" : "failed", payload.session); });
   }
   return run;
 }
+/* 玩家一完成就關頁面、finish 還在排隊時，以 sendBeacon 補送同一筆
+   （備註標 resentOnPageHide:true）；已送出成功則不重複送。 */
+window.addEventListener("pagehide", function(){
+  if(!BACKEND_URL || !pendingFinal || pendingFinal.sent || !navigator.sendBeacon) return;
+  try{
+    var p = {}, k;
+    for(k in pendingFinal.payload) p[k] = pendingFinal.payload[k];
+    try{
+      var n = JSON.parse(p.note || "{}");
+      n.resentOnPageHide = true;
+      p.note = JSON.stringify(n);
+    }catch(e){}
+    navigator.sendBeacon(BACKEND_URL, new Blob([JSON.stringify(p)], { type: "text/plain" }));
+    pendingFinal.sent = true;
+  }catch(e){}
+});
 function updateSessionDisplays(){
   document.querySelectorAll(".js-session-id").forEach(function(el){ el.textContent = CURRENT_SESSION; });
   document.querySelectorAll(".js-session-time").forEach(function(el){
@@ -1082,13 +1125,64 @@ function updateRunUI(){
   });
 }
 function accOf(c, q){ return q ? Math.round(c/q*100) : ""; }
+/* ---------- 研究記錄：備註欄 JSON 細節 ----------
+   wrongs 每筆為 {target 目標品牌, targetId, picked 誤選品牌, pickedId}；
+   記憶配對沒有目標品牌，target/picked 為翻錯的兩品牌並標 kind:"mismatch"。 */
+var lastResultNote = "";  // 本局 finish/leave 備註 JSON（成績頁手動補送沿用）
+function brandLabel(id){
+  var b = byId[id];
+  return b ? b.zh + " " + b.en : String(id || "");
+}
+function wrongDetails(w, mode){
+  return (w || []).map(function(pair){
+    var t = pair && pair[0], pk = pair && pair[1];
+    var d = { target: brandLabel(t), targetId: t || "", picked: brandLabel(pk), pickedId: pk || "" };
+    if(mode === "memory") d.kind = "mismatch";
+    return d;
+  });
+}
+function stageDetail(stageNo, mode, t, c, q, w, lv, completed){
+  var d = {
+    stage: stageNo, mode: mode, modeName: MODES[mode] ? MODES[mode].name : mode,
+    completed: !!completed,
+    seconds: Math.round(t * 10) / 10,
+    correct: c || 0, total: q || 0,
+    accuracy: q ? Math.round(c / q * 100) : null,
+    wrongCount: (w || []).length,
+    wrongs: wrongDetails(w, mode)
+  };
+  if(lv && lv.length){
+    d.levelSeconds = lv.slice();
+    d.levelNames = SPEED_LEVELS.map(function(x){ return x.name; });
+  }
+  return d;
+}
+/* 離開當下進行中階段的進度（已完成階段另見 stages 彙總） */
+function currentStageProgress(){
+  if(!G) return null;
+  var p = { mode: G.mode, modeName: MODES[G.mode].name,
+            wrongCount: (G.w || []).length, wrongs: wrongDetails(G.w, G.mode) };
+  if(G.mode === "speed"){
+    p.levelsDone = G.lv.length; p.levelSeconds = G.lv.slice(); p.cleanLevels = G.clean;
+  } else if(G.mode === "memory"){
+    p.matchedPairs = G.matched; p.attempts = G.attempts; p.cleanPairs = G.cleanPairs;
+  } else {
+    p.answered = G.idx; p.clean = G.clean;
+  }
+  return p;
+}
 function startRun(){
   stopGame();
   /* 進行中的遊戲固定在開始時的梯次：即使老師端滿 2 小時換了新梯次，
      本局的階段／完成／離開事件與成績代碼仍送回原梯次。 */
-  RUN = { name: playerName(), idx: 0, stages: [], w: [], ending: false, session: CURRENT_SESSION };
+  RUN = { name: playerName(), idx: 0, stages: [], details: [], w: [], ending: false,
+          session: CURRENT_SESSION,
+          runId: Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8) };
+  lastResultNote = "";
   setSubmitState("idle", RUN.session);
-  postBackendEvent({ session: RUN.session, player: RUN.name, event: "start", stage: 1, elapsedSeconds: 0, status: "playing", note: "開始挑戰" });
+  postBackendEvent({ session: RUN.session, player: RUN.name, event: "start", stage: 1, elapsedSeconds: 0, status: "playing",
+    note: JSON.stringify({ type: "start", runId: RUN.runId, msg: "開始挑戰",
+                           stage: 1, mode: STAGE_ORDER[0], modeName: MODES[STAGE_ORDER[0]].name }) });
   startStage(0);
 }
 function startStage(i){
@@ -1128,9 +1222,22 @@ function leaveRun(note, keepalive){
   RUN.sentLeave = true;
   var c = RUN.stages.reduce(function(a,st){ return a+(st.c||0); }, 0);
   var q = RUN.stages.reduce(function(a,st){ return a+(st.q||0); }, 0);
-  postBackendEvent({ session: RUN.session, player: RUN.name, event: "leave", stage: RUN.idx+1,
-    elapsedSeconds: runOffset() + currentStageElapsed(), accuracy: accOf(c, q),
-    status: "left", note: note || "中途離開", keepalive: keepalive });
+  var completedStages = RUN.details.filter(function(d){ return d.completed; }).length;
+  var atStage = Math.min(5, completedStages + 1);
+  var elapsed = Math.round((runOffset() + currentStageElapsed()) * 10) / 10;
+  var detail = {
+    type: "leave", runId: RUN.runId, reason: note || "中途離開",
+    atStage: atStage, mode: STAGE_ORDER[atStage-1], modeName: MODES[STAGE_ORDER[atStage-1]].name,
+    completedStages: completedStages,
+    correct: c, total: q, completedCorrect: c, completedTotal: q,
+    accuracy: q ? Math.round(c / q * 100) : null,
+    elapsedSeconds: elapsed, stages: RUN.details.slice()
+  };
+  var prog = currentStageProgress();
+  if(prog) detail.currentStage = prog;
+  postBackendEvent({ session: RUN.session, player: RUN.name, event: "leave", stage: atStage,
+    elapsedSeconds: elapsed, totalSeconds: elapsed, accuracy: accOf(c, q),
+    status: "left", note: JSON.stringify(detail), keepalive: keepalive });
 }
 window.addEventListener("pagehide", function(){ leaveRun("中途離開（關閉頁面）", true); });
 $("#btnQuit").addEventListener("click", function(){ leaveRun("中途離開（回首頁）"); stopGame(); showView("home"); });
@@ -1150,10 +1257,12 @@ function finishGame(rec){
   if(rec.lv && rec.lv.length) stage.lv = rec.lv;
   RUN.stages.push(stage);
   RUN.w = RUN.w.concat(rec.w || []);
+  var detail = stageDetail(RUN.idx+1, rec.m, rec.t, rec.c, rec.q, rec.w, rec.lv, !!rec.f);
+  RUN.details.push(detail);
   if(rec.f){
     postBackendEvent({ session: RUN.session, player: RUN.name, event: "stage", stage: RUN.idx+1, stageSeconds: rec.t,
       elapsedSeconds: runOffset(), accuracy: accOf(rec.c, rec.q), status: "playing",
-      note: MODES[rec.m].name + "完成" });
+      note: JSON.stringify(Object.assign({ type: "stage", runId: RUN.runId }, detail)) });
   }
   var isLast = RUN.idx >= STAGE_ORDER.length - 1;
   if(!isLast && rec.f && !RUN.ending){ showStageTransition(rec); return; }
@@ -1171,18 +1280,44 @@ function finalizeRun(completed){
   };
   var spd = stages.filter(function(st){ return st.m==="speed" && st.lv; })[0];
   if(spd) rec.lv = spd.lv;
-  if(completed && !RUN.sentFinish){
-    RUN.sentFinish = true;
-    postBackendEvent({ session: RUN.session, player: RUN.name, event: "finish", stage: 5,
-      stageSeconds: stages.length ? stages[stages.length-1].t : "",
-      elapsedSeconds: total, totalSeconds: total, accuracy: accOf(rec.c, rec.q),
-      status: "finished", note: "全部完成" });
-  } else if(!completed && !RUN.sentLeave){
-    setSubmitState("idle", RUN.session);
-    RUN.sentLeave = true;
-    postBackendEvent({ session: RUN.session, player: RUN.name, event: "leave", stage: RUN.idx+1,
-      elapsedSeconds: total, totalSeconds: total, accuracy: accOf(rec.c, rec.q),
-      status: "left", note: "中途結束挑戰（未完成）" });
+  var details = RUN.details.slice();
+  if(completed){
+    var finishNote = {
+      type: "finish", runId: RUN.runId, totalSeconds: total,
+      correct: rec.c, total: rec.q,
+      accuracy: rec.q ? Math.round(rec.c / rec.q * 100) : null,
+      wrongCount: RUN.w.length, stages: details
+    };
+    lastResultNote = JSON.stringify(finishNote);
+    if(!RUN.sentFinish){
+      RUN.sentFinish = true;
+      postBackendEvent({ session: RUN.session, player: RUN.name, event: "finish", stage: 5,
+        stageSeconds: stages.length ? stages[stages.length-1].t : "",
+        elapsedSeconds: total, totalSeconds: total, accuracy: accOf(rec.c, rec.q),
+        status: "finished", note: lastResultNote });
+    }
+  } else {
+    var completedStages = details.filter(function(d){ return d.completed; }).length;
+    var atStage = Math.min(5, completedStages + 1);
+    var doneDetails = details.filter(function(d){ return d.completed; });
+    var leaveNote = {
+      type: "leave", runId: RUN.runId, reason: "中途結束挑戰（未完成）",
+      atStage: atStage, mode: STAGE_ORDER[atStage-1], modeName: MODES[STAGE_ORDER[atStage-1]].name,
+      completedStages: completedStages,
+      correct: rec.c, total: rec.q,
+      completedCorrect: doneDetails.reduce(function(a,d){ return a + d.correct; }, 0),
+      completedTotal: doneDetails.reduce(function(a,d){ return a + d.total; }, 0),
+      accuracy: rec.q ? Math.round(rec.c / rec.q * 100) : null,
+      elapsedSeconds: total, stages: details
+    };
+    lastResultNote = JSON.stringify(leaveNote);
+    if(!RUN.sentLeave){
+      setSubmitState("idle", RUN.session);
+      RUN.sentLeave = true;
+      postBackendEvent({ session: RUN.session, player: RUN.name, event: "leave", stage: atStage,
+        elapsedSeconds: total, totalSeconds: total, accuracy: accOf(rec.c, rec.q),
+        status: "left", note: lastResultNote });
+    }
   }
   RUN = null;
   renderResult(rec);
@@ -1279,6 +1414,256 @@ $("#btnCopyCode").addEventListener("click", function(){
     document.body.removeChild(ta);
   }
 });
+
+/* ================= 成績圖卡（canvas 繪製，存到手機） =================
+   不依賴外部截圖函式庫：直接以 canvas 繪製深色成績分析圖卡
+   （暱稱、總時間、五階段秒數與答對率、完成日期、梯次編號），
+   輸出 PNG；手機優先 Web Share 分享／存到相簿，不支援時下載檔案。
+   繪製與轉檔都在點擊當下同步完成，保留使用者手勢讓分享面板能開啟。 */
+var STAGE_COLORS = ["#ffd400", "#22d3ee", "#ff3860", "#ff8a3d", "#3ddc84"];
+function rr(ctx, x, y, w, h, r){
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+function drawScoreCard(rec){
+  var W = 1080, H = 1440, PAD = 72, CW = W - PAD * 2;
+  var canvas = document.createElement("canvas");
+  canvas.width = W; canvas.height = H;
+  var ctx = canvas.getContext("2d");
+  var FONT = '"Noto Sans TC", system-ui, sans-serif';
+  /* 背景：深色漸層＋上方微光，與頁面風格一致 */
+  var bg = ctx.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, "#101527"); bg.addColorStop(0.45, "#0b0e18"); bg.addColorStop(1, "#07090f");
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+  var glow = ctx.createRadialGradient(W / 2, -80, 60, W / 2, -80, 760);
+  glow.addColorStop(0, "rgba(34,211,238,.20)"); glow.addColorStop(1, "rgba(34,211,238,0)");
+  ctx.fillStyle = glow; ctx.fillRect(0, 0, W, 680);
+  /* 五階段色條 */
+  var segW = (CW - 4 * 12) / 5;
+  STAGE_COLORS.forEach(function(c, i){
+    ctx.fillStyle = c;
+    rr(ctx, PAD + i * (segW + 12), 56, segW, 10, 5); ctx.fill();
+  });
+  /* 標題 */
+  ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+  try{ ctx.letterSpacing = "10px"; }catch(e){}
+  ctx.fillStyle = "#22d3ee";
+  ctx.font = '800 27px Archivo, ' + FONT;
+  ctx.fillText("BRAND CHALLENGE", PAD, 128);
+  try{ ctx.letterSpacing = "0px"; }catch(e){}
+  ctx.font = "900 88px " + FONT;
+  ctx.fillStyle = "#f4f6fb";
+  ctx.fillText("品牌挑戰", PAD, 218);
+  var tw = ctx.measureText("品牌挑戰").width;
+  ctx.fillStyle = "#ffd400";
+  ctx.fillText("賽", PAD + tw, 218);
+  /* 玩家暱稱＋完成狀態徽章 */
+  var name = String(rec.n || "匿名玩家");
+  var nameSize = 58;
+  ctx.font = "900 " + nameSize + "px " + FONT;
+  while(ctx.measureText(name).width > 600 && nameSize > 30){
+    nameSize -= 4;
+    ctx.font = "900 " + nameSize + "px " + FONT;
+  }
+  ctx.fillStyle = "#f4f6fb";
+  ctx.fillText(name, PAD, 308);
+  var doneCount = 0;
+  var noteStages = null;
+  try{
+    var parsed = JSON.parse(lastResultNote || "{}");
+    if(parsed && parsed.stages) noteStages = parsed.stages;
+  }catch(e){}
+  var entries = STAGE_ORDER.map(function(mode, i){
+    var st = rec.st ? rec.st.filter(function(x){ return x.m === mode; })[0] : null;
+    var entryIdx = st ? rec.st.indexOf(st) : -1;
+    var completed = false;
+    if(st){
+      if(noteStages && noteStages[entryIdx]) completed = !!noteStages[entryIdx].completed;
+      else completed = !!rec.f || entryIdx < rec.st.length - 1;
+    }
+    if(completed) doneCount++;
+    return { mode: mode, st: st, completed: completed };
+  });
+  var badgeTxt = rec.f ? "✔ 完成五階段" : "完成 " + doneCount + " / 5 階段";
+  ctx.font = "800 30px " + FONT;
+  var bw = ctx.measureText(badgeTxt).width + 44;
+  ctx.fillStyle = rec.f ? "rgba(61,220,132,.16)" : "rgba(255,212,0,.14)";
+  rr(ctx, W - PAD - bw, 258, bw, 56, 28); ctx.fill();
+  ctx.strokeStyle = rec.f ? "#3ddc84" : "#ffd400"; ctx.lineWidth = 2;
+  rr(ctx, W - PAD - bw, 258, bw, 56, 28); ctx.stroke();
+  ctx.fillStyle = rec.f ? "#3ddc84" : "#ffd400";
+  ctx.textAlign = "center";
+  ctx.fillText(badgeTxt, W - PAD - bw / 2, 297);
+  /* 分隔線 */
+  ctx.strokeStyle = "#262b3d"; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(PAD, 344); ctx.lineTo(W - PAD, 344); ctx.stroke();
+  /* 總時間 */
+  try{ ctx.letterSpacing = "12px"; }catch(e){}
+  ctx.fillStyle = "#9aa3b8";
+  ctx.font = "700 30px " + FONT;
+  ctx.fillText("總時間 TOTAL TIME", W / 2, 402);
+  try{ ctx.letterSpacing = "0px"; }catch(e){}
+  var totalTxt = fmt(rec.t);
+  ctx.font = '170px "Archivo Black", Archivo, ' + FONT;
+  var numW = ctx.measureText(totalTxt).width;
+  ctx.font = "900 54px " + FONT;
+  var unitW = ctx.measureText(" 秒").width;
+  var startX = (W - numW - unitW) / 2;
+  ctx.textAlign = "left";
+  ctx.font = '170px "Archivo Black", Archivo, ' + FONT;
+  ctx.fillStyle = "#ffd400";
+  ctx.fillText(totalTxt, startX, 566);
+  ctx.font = "900 54px " + FONT;
+  ctx.fillStyle = "#f4f6fb";
+  ctx.fillText(" 秒", startX + numW, 566);
+  /* 統計三格：答對率／一次答對／點錯次數 */
+  var acc = rec.q ? Math.round(rec.c / rec.q * 100) : 0;
+  var stats = [
+    { v: acc + "%", k: "答對率", c: "#22d3ee" },
+    { v: rec.c + " / " + rec.q, k: "一次答對", c: "#3ddc84" },
+    { v: String(rec.w ? rec.w.length : 0) + " 次", k: "點錯次數", c: "#ff3860" }
+  ];
+  var boxW = (CW - 2 * 24) / 3, boxY = 622, boxH = 148;
+  stats.forEach(function(s, i){
+    var x = PAD + i * (boxW + 24);
+    ctx.fillStyle = "#11141f";
+    rr(ctx, x, boxY, boxW, boxH, 20); ctx.fill();
+    ctx.strokeStyle = "#262b3d"; ctx.lineWidth = 2;
+    rr(ctx, x, boxY, boxW, boxH, 20); ctx.stroke();
+    ctx.textAlign = "center";
+    ctx.fillStyle = s.c;
+    ctx.font = '800 56px Archivo, ' + FONT;
+    ctx.fillText(s.v, x + boxW / 2, boxY + 72);
+    ctx.fillStyle = "#9aa3b8";
+    ctx.font = "700 29px " + FONT;
+    ctx.fillText(s.k, x + boxW / 2, boxY + 118);
+  });
+  /* 五階段成績 */
+  ctx.textAlign = "left";
+  ctx.fillStyle = "#f4f6fb";
+  ctx.font = "900 38px " + FONT;
+  ctx.fillText("五階段成績", PAD, 848);
+  ctx.fillStyle = "#9aa3b8";
+  ctx.font = "700 26px " + FONT;
+  ctx.textAlign = "right";
+  ctx.fillText("答對率", 788, 848);
+  ctx.fillText("秒數", W - PAD, 848);
+  var maxT = 0;
+  entries.forEach(function(e){ if(e.st && e.st.t > maxT) maxT = e.st.t; });
+  var rowY = 884, rowH = 68;
+  entries.forEach(function(e, i){
+    var y = rowY + i * rowH;
+    ctx.fillStyle = STAGE_COLORS[i];
+    rr(ctx, PAD, y - 30, 10, 42, 5); ctx.fill();
+    ctx.textAlign = "left";
+    ctx.font = "800 34px " + FONT;
+    ctx.fillStyle = e.st ? "#f4f6fb" : "#5b6378";
+    ctx.fillText("第 " + (i + 1) + " 階段 · " + MODES[e.mode].name, PAD + 30, y);
+    ctx.textAlign = "right";
+    if(e.st){
+      var sacc = e.st.q ? Math.round(e.st.c / e.st.q * 100) : 0;
+      ctx.font = '800 34px Archivo, ' + FONT;
+      ctx.fillStyle = "#9aa3b8";
+      ctx.fillText(sacc + "%", 788, y);
+      ctx.fillStyle = e.completed ? "#f4f6fb" : "#ffd400";
+      ctx.fillText(fmt(e.st.t) + " 秒", W - PAD, y);
+      /* 時間長條（相對最慢階段） */
+      var barX = PAD + 30, barW = 560;
+      ctx.fillStyle = "#1c2133";
+      rr(ctx, barX, y + 14, barW, 9, 4.5); ctx.fill();
+      if(maxT > 0){
+        ctx.fillStyle = STAGE_COLORS[i];
+        rr(ctx, barX, y + 14, Math.max(14, barW * e.st.t / maxT), 9, 4.5); ctx.fill();
+      }
+      if(!e.completed){
+        ctx.textAlign = "left";
+        ctx.font = "700 24px " + FONT;
+        ctx.fillStyle = "#ffd400";
+        ctx.fillText("未完成", barX + barW + 22, y + 23);
+      }
+    } else {
+      ctx.font = "700 30px " + FONT;
+      ctx.fillStyle = "#5b6378";
+      ctx.fillText("未進行", W - PAD, y);
+    }
+  });
+  /* 分析小結：最快／最慢的已完成階段 */
+  var doneEntries = entries.filter(function(e){ return e.st && e.completed; });
+  ctx.textAlign = "center";
+  if(doneEntries.length >= 2){
+    var fastest = doneEntries.slice().sort(function(a, b){ return a.st.t - b.st.t; })[0];
+    var slowest = doneEntries.slice().sort(function(a, b){ return b.st.t - a.st.t; })[0];
+    ctx.font = "700 31px " + FONT;
+    ctx.fillStyle = "#9aa3b8";
+    ctx.fillText("⚡ 最快：" + MODES[fastest.mode].name + " " + fmt(fastest.st.t) + " 秒　·　🐢 最慢：" +
+                 MODES[slowest.mode].name + " " + fmt(slowest.st.t) + " 秒", W / 2, 1286);
+  }
+  /* 頁尾：完成日期＋梯次編號 */
+  var dateTxt = new Date(rec.ts || Date.now()).toLocaleString("zh-TW",
+    { year: "numeric", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" });
+  ctx.fillStyle = "#9aa3b8";
+  ctx.font = "700 29px " + FONT;
+  ctx.fillText("完成日期：" + dateTxt + "　·　梯次：" + (rec.s || CURRENT_SESSION), W / 2, 1352);
+  try{ ctx.letterSpacing = "6px"; }catch(e){}
+  ctx.fillStyle = "#5b6378";
+  ctx.font = '600 24px Archivo, ' + FONT;
+  ctx.fillText("BRAND CHALLENGE · 30 BRANDS · 5 STAGES", W / 2, 1400);
+  try{ ctx.letterSpacing = "0px"; }catch(e){}
+  return canvas;
+}
+function dataUrlToBlob(dataUrl){
+  var parts = dataUrl.split(",");
+  var mime = (parts[0].match(/:(.*?);/) || [])[1] || "image/png";
+  var bin = atob(parts[1]);
+  var arr = new Uint8Array(bin.length);
+  for(var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+  return new Blob([arr], { type: mime });
+}
+$("#btnSaveImage").addEventListener("click", function(){
+  if(!lastRecord){ toast("還沒有成績可以存圖，先完成一場挑戰"); return; }
+  var rec = lastRecord;
+  var blob;
+  try{
+    blob = dataUrlToBlob(drawScoreCard(rec).toDataURL("image/png"));
+  }catch(e){
+    toast("成績圖產生失敗，請再試一次");
+    return;
+  }
+  var safeName = String(rec.n || "player").replace(/[\\\/:*?"<>|\s]+/g, "_");
+  var filename = "品牌挑戰賽成績-" + safeName + ".png";
+  function download(){
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+    toast("成績圖已下載 ✔ 可在手機的下載／檔案裡找到");
+  }
+  var file = null;
+  try{ file = new File([blob], filename, { type: "image/png" }); }catch(e){}
+  if(file && navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share){
+    navigator.share({
+      files: [file],
+      title: "品牌挑戰賽成績",
+      text: rec.n + " 在品牌挑戰賽的成績：總時間 " + fmt(rec.t) + " 秒"
+    }).then(function(){
+      toast("已開啟分享，可存到相簿或傳給朋友 ✔");
+    }).catch(function(err){
+      if(err && err.name === "AbortError") return;  // 使用者取消分享
+      download();
+    });
+  } else {
+    download();
+  }
+});
+
 $("#btnSubmitScore").addEventListener("click", function(){
   if(!BACKEND_URL || !lastRecord){
     toast("後台尚未設定，請把成績代碼交給管理者");
@@ -1286,17 +1671,29 @@ $("#btnSubmitScore").addEventListener("click", function(){
   }
   if(lastSubmitState.state === "sending") return;
   var rec = lastRecord;
+  /* 沿用本局 finish/leave 備註 JSON（標 manualResubmit）；未完成者以
+     leave 事件補送，避免後台把未完成誤判為已完成。 */
+  var note = lastResultNote, stageNo = rec.f ? 5 : Math.max(1, rec.st ? rec.st.length : 1);
+  try{
+    var n = JSON.parse(note);
+    n.manualResubmit = true;
+    if(n.atStage) stageNo = n.atStage;
+    note = JSON.stringify(n);
+  }catch(e){
+    note = "成績頁手動補送" + (rec.f ? "" : "（未完成）");
+  }
   postBackendEvent({
     session: rec.s || CURRENT_SESSION,
     player: rec.n,
-    event: "finish",
-    stage: 5,
+    event: rec.f ? "finish" : "leave",
+    stage: stageNo,
     stageSeconds: rec.st && rec.st.length ? rec.st[rec.st.length-1].t : "",
     elapsedSeconds: rec.t,
     accuracy: rec.q ? Math.round(rec.c/rec.q*100) : "",
     totalSeconds: rec.t,
     status: rec.f ? "finished" : "left",
-    note: "成績頁手動補送" + (rec.f ? "" : "（未完成）")
+    note: note,
+    trackSubmit: true
   }).then(function(ok){
     toast(ok ? "成績已送出到後台 ✔" : "送出失敗，請檢查網路後重試");
   });
@@ -1997,8 +2394,8 @@ function aggregateLive(rows){
     var latest = evs[evs.length-1].r;
     if(total == null && latest.event === "finish") total = elapsed;
     var state, curStage;
-    if(latest.event === "finish" || latest.status === "finished"){ state = "finished"; curStage = 5; }
-    else if(latest.event === "leave" || latest.status === "left"){ state = "left"; curStage = parseInt(latest.stage, 10) || Math.min(5, maxDone+1); }
+    if(latest.event === "leave" || latest.status === "left"){ state = "left"; curStage = parseInt(latest.stage, 10) || Math.min(5, maxDone+1); }
+    else if(latest.event === "finish" || latest.status === "finished"){ state = "finished"; curStage = 5; }
     else { state = "playing"; curStage = latest.event === "start" ? (parseInt(latest.stage, 10) || 1) : Math.min(5, maxDone+1); }
     return { player: p, state: state, curStage: curStage, stageSecs: stageSecs, stageAcc: stageAcc, maxDone: maxDone,
              total: total, elapsed: elapsed, accuracy: acc, lastTime: latest.time };

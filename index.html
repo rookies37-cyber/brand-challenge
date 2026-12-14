@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <link rel="icon" href="data:," />
-<title>高科品牌挑戰賽 NKUST Brand Challenge</title>
+<title>品牌挑戰賽 Brand Challenge</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Noto+Sans+TC:wght@400;500;700;900&family=Archivo:wght@600;800&display=swap" rel="stylesheet" />
@@ -15,74 +15,120 @@
   --bg:#07090f; --bg2:#0b0e18; --panel:#11141f; --panel2:#171b2a; --line:#262b3d;
   --ink:#f4f6fb; --muted:#9aa3b8;
   --yellow:#ffd400; --pink:#ff3860; --cyan:#22d3ee; --green:#3ddc84; --orange:#ff8a3d;
-  --radius:16px;
+  --radius:18px;
+  --shadow:0 18px 40px rgba(0,0,0,.28);
   color-scheme: dark;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+body{margin:0;background:radial-gradient(960px 520px at 50% -120px,#151b30 0,var(--bg) 62%) fixed,var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 button,[role="button"],select,input,textarea{font-family:inherit}
 button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
 img{user-select:none;-webkit-user-drag:none}
 .wrap{max-width:1120px;margin:0 auto;padding:0 18px 64px}
 
 /* ---------- top bar ---------- */
-.topbar{position:sticky;top:0;z-index:60;background:rgba(7,9,15,.92);backdrop-filter:blur(10px);border-bottom:3px solid var(--yellow)}
-.topbar-in{max-width:1120px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.topbar{position:sticky;top:0;z-index:60;background:rgba(7,9,15,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1120px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .brandmark{display:flex;align-items:center;gap:12px;margin-right:auto}
-.brandmark .flag{background:var(--yellow);color:#0a0a0a;font-weight:900;padding:6px 10px;border-radius:8px;font-size:15px;letter-spacing:.06em;line-height:1.1;text-align:center}
-.brandmark .flag small{display:block;font-family:"Archivo",sans-serif;font-size:10px;letter-spacing:.28em}
+.brandmark .flag{width:42px;height:42px;flex:none;display:flex;align-items:center;justify-content:center;background:var(--yellow);color:#0a0a0a;border-radius:12px;font-family:"Archivo Black",sans-serif;font-size:24px;line-height:1}
 .brandmark .t1{font-weight:900;font-size:19px;line-height:1.15}
-.brandmark .t2{font-family:"Archivo",sans-serif;font-size:10.5px;letter-spacing:.3em;color:var(--muted)}
-.navbtn{background:var(--panel2);color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:9px 18px;font-weight:800;font-size:14px;cursor:pointer;min-height:44px}
-.navbtn:hover{border-color:var(--yellow);color:var(--yellow)}
-.navbtn.admin{background:var(--pink);border-color:var(--pink);color:#fff}
-.navbtn.admin:hover{background:#ff5277;color:#fff}
+.brandmark .t2{font-family:"Archivo",sans-serif;font-size:10px;letter-spacing:.26em;color:var(--muted)}
+.navbtn{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:800;font-size:14px;cursor:pointer;min-height:44px}
+.navbtn:hover{border-color:#3a415c}
+.navbtn.admin{border-color:transparent;color:var(--muted);font-weight:700}
+.navbtn.admin:hover{border-color:var(--line);color:var(--pink)}
 
 /* ---------- hero ---------- */
-.hero{padding:38px 0 8px}
-.hero .kick{font-family:"Archivo",sans-serif;letter-spacing:.34em;font-size:12px;color:var(--cyan);font-weight:800}
-.hero h1{font-size:clamp(44px,9vw,92px);line-height:.98;margin:10px 0 6px;font-weight:900;letter-spacing:.01em}
+.hero{padding:54px 0 6px;text-align:center}
+.hero .kick{font-family:"Archivo",sans-serif;letter-spacing:.32em;font-size:12px;color:var(--cyan);font-weight:800}
+.hero h1{font-size:clamp(50px,8.5vw,88px);line-height:1.02;margin:14px 0 10px;font-weight:900;letter-spacing:.01em}
 .hero h1 .y{color:var(--yellow)}
 .hero h1 .p{color:var(--pink)}
-.hero .en{font-family:"Archivo Black",sans-serif;font-size:clamp(15px,3.4vw,26px);letter-spacing:.14em;color:var(--ink)}
+.hero .en{font-family:"Archivo Black",sans-serif;font-size:clamp(14px,3vw,22px);letter-spacing:.16em;color:var(--ink)}
 .hero .en span{color:var(--muted)}
-.hero p.lede{color:var(--muted);font-size:16.5px;line-height:1.75;max-width:640px;margin:16px 0 0}
+.stagebars{display:flex;gap:6px;justify-content:center;max-width:340px;margin:20px auto 0}
+.stagebars span{flex:1;height:6px;border-radius:99px}
+.stagebars span:nth-child(1){background:var(--yellow)}
+.stagebars span:nth-child(2){background:var(--cyan)}
+.stagebars span:nth-child(3){background:var(--pink)}
+.stagebars span:nth-child(4){background:var(--orange)}
+.stagebars span:nth-child(5){background:var(--green)}
+.hero p.lede{color:var(--muted);font-size:16.5px;line-height:1.8;max-width:700px;margin:20px auto 0}
 .hero p.lede b{color:var(--ink)}
-.strip{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
-.strip span{border:1.5px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;color:var(--muted)}
+.strip{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:22px}
+.strip span{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;color:var(--muted)}
 .strip span b{color:var(--yellow);font-family:"Archivo",sans-serif}
 
-/* ---------- name + modes ---------- */
-.panel{background:var(--panel);border:1.5px solid var(--line);border-radius:var(--radius);padding:20px}
-.namebar{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-top:26px}
-.namebar label{font-size:13px;font-weight:800;color:var(--muted);display:block;margin-bottom:7px;letter-spacing:.08em}
-.namebar input{flex:1;min-width:210px;background:var(--bg2);border:1.5px solid var(--line);border-radius:12px;color:var(--ink);font-size:17px;font-weight:700;padding:11px 14px;min-height:48px}
-.namebar input:focus{outline:2px solid var(--yellow);border-color:transparent}
-.sec-title{display:flex;align-items:baseline;gap:12px;margin:36px 0 16px}
-.sec-title h2{font-size:26px;font-weight:900;margin:0}
+/* ---------- entry (QR + nickname + start) ---------- */
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow)}
+.entry{display:grid;grid-template-columns:320px 1fr;padding:0;overflow:hidden;margin-top:36px;text-align:left}
+.entry-qr{padding:30px 26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;background:linear-gradient(180deg,rgba(255,212,0,.07),rgba(34,211,238,.04));border-right:1px solid var(--line)}
+.entry .qrlabel{margin:0}
+.entry .qrbox{width:248px;height:248px;border-radius:18px;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.entry-main{padding:32px 34px;display:flex;flex-direction:column;justify-content:center}
+.entry-main h2{margin:0 0 8px;font-size:26px;font-weight:900}
+.entry-main .sub{color:var(--muted);line-height:1.75;margin:0;font-size:15px}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 24px}
+.steps span{border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:700;color:var(--muted)}
+.steps b{color:var(--yellow);font-family:"Archivo",sans-serif;margin-right:6px}
+.field-label{font-size:13px;font-weight:800;color:var(--muted);display:block;margin-bottom:8px;letter-spacing:.06em}
+.name-row{display:flex;gap:10px;flex-wrap:wrap}
+.name-row input{flex:1;min-width:200px;background:var(--bg2);border:1.5px solid var(--line);border-radius:14px;color:var(--ink);font-size:17px;font-weight:700;padding:12px 16px;min-height:54px}
+.name-row input:focus{outline:2px solid var(--yellow);border-color:transparent}
+.name-row .btn{min-height:54px}
+.btn-start{width:100%;margin-top:14px;min-height:58px;font-size:18px}
+.entry-note{margin:14px 0 0;font-size:13px;color:var(--muted);line-height:1.7;text-align:center}
+@media(max-width:760px){
+  .entry{grid-template-columns:1fr}
+  .entry-qr{border-right:none;border-bottom:1px solid var(--line);padding:28px 20px}
+  .entry .qrbox{width:min(248px,78vw);height:min(248px,78vw)}
+  .entry-main{padding:26px 22px 28px}
+}
+
+/* ---------- stage cards ---------- */
+.sec-title{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:46px 0 18px}
+.sec-title h2{font-size:28px;font-weight:900;margin:0}
 .sec-title .no{font-family:"Archivo Black",sans-serif;color:var(--pink);font-size:15px}
 .sec-title p{color:var(--muted);margin:0;font-size:14px}
-.modes{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
-.mode{background:var(--panel);border:1.5px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden;cursor:pointer;transition:border-color .15s,transform .08s}
-.mode:hover{border-color:var(--ac,var(--yellow))}
-.mode:active{transform:translateY(1px)}
-.mode::before{content:"";position:absolute;inset:0 auto 0 0;width:6px;background:var(--ac,var(--yellow))}
-.mode .mno{font-family:"Archivo Black",sans-serif;font-size:13px;color:var(--ac,var(--yellow));letter-spacing:.2em}
-.mode h3{margin:0;font-size:21px;font-weight:900}
-.mode p{margin:0;color:var(--muted);font-size:14px;line-height:1.7;flex:1}
-.mode .meta{display:flex;gap:14px;font-size:12.5px;color:var(--muted);font-weight:700}
+.modes{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.mode{grid-column:span 2;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px 22px 16px;display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden;cursor:pointer;box-shadow:var(--shadow);transition:border-color .15s,transform .15s}
+.mode:nth-child(4),.mode:nth-child(5){grid-column:span 3}
+.mode:hover{border-color:var(--ac,var(--yellow));transform:translateY(-3px)}
+.mode:active{transform:translateY(0)}
+.mode::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:var(--ac,var(--yellow))}
+.mode .mno{align-self:flex-start;background:color-mix(in srgb,var(--ac,var(--yellow)) 16%,transparent);color:var(--ac,var(--yellow));border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:900;letter-spacing:.1em}
+.mode h3{margin:0;font-size:22px;font-weight:900}
+.mode p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.75;flex:1}
+.mode .meta{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);font-weight:700}
 .mode .meta b{color:var(--ink);font-family:"Archivo",sans-serif}
-.btn{border:none;border-radius:12px;padding:12px 20px;font-weight:900;font-size:15.5px;cursor:pointer;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.go-btn{background:none;border:none;border-top:1px solid var(--line);width:100%;text-align:left;color:var(--ac,var(--yellow));font-weight:900;font-size:15px;cursor:pointer;padding:14px 0 4px;min-height:44px}
+.go-btn:hover{text-decoration:underline}
+@media(max-width:900px){
+  .modes{grid-template-columns:1fr 1fr}
+  .mode,.mode:nth-child(4),.mode:nth-child(5){grid-column:auto}
+  .mode:last-child{grid-column:1/-1}
+}
+@media(max-width:600px){
+  .modes{grid-template-columns:1fr}
+  .mode:last-child{grid-column:auto}
+  .hero{padding-top:38px}
+  .brandmark .t2{display:none}
+  .topbar-in{gap:8px;padding:10px 14px}
+  .navbtn{padding:8px 11px;font-size:13px}
+  .sec-title h2{font-size:24px}
+}
+.btn{border:none;border-radius:14px;padding:12px 20px;font-weight:900;font-size:15.5px;cursor:pointer;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
 .btn:active{transform:translateY(1px)}
-.btn-y{background:var(--yellow);color:#111}
+.btn:focus-visible,.go-btn:focus-visible,.navbtn:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.btn-y{background:var(--yellow);color:#111;box-shadow:0 10px 26px rgba(255,212,0,.18)}
 .btn-y:hover{background:#ffe14d}
 .btn-p{background:var(--pink);color:#fff}
-.btn-ghost{background:var(--panel2);color:var(--ink);border:1.5px solid var(--line)}
+.btn-ghost{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
 .btn-ghost:hover{border-color:var(--yellow);color:var(--yellow)}
 .btn-c{background:var(--cyan);color:#06222a}
 .btn:disabled{opacity:.45;cursor:not-allowed}
-.btn.sm{min-height:40px;padding:8px 14px;font-size:13.5px;border-radius:10px}
+.btn.sm{min-height:40px;padding:8px 14px;font-size:13.5px;border-radius:11px}
 
 /* ---------- QR ---------- */
 .qrgrid{display:grid;grid-template-columns:1fr 240px;gap:22px;align-items:start}
@@ -295,14 +341,14 @@ footer{border-top:1px solid var(--line);margin-top:54px;padding:22px 0 8px;color
 <header class="topbar">
   <div class="topbar-in">
     <div class="brandmark">
-      <div class="flag">高科<small>NKUST</small></div>
+      <div class="flag" aria-hidden="true">!</div>
       <div>
         <div class="t1">品牌挑戰賽</div>
         <div class="t2">BRAND CHALLENGE</div>
       </div>
     </div>
-    <button class="navbtn" id="navHome">🏠 玩家首頁</button>
-    <button class="navbtn admin" id="navAdmin">📊 管理者後台</button>
+    <button class="navbtn" id="navHome">玩家首頁</button>
+    <button class="navbtn admin" id="navAdmin">管理者後台</button>
   </div>
 </header>
 
@@ -311,73 +357,72 @@ footer{border-top:1px solid var(--line);margin-top:54px;padding:22px 0 8px;color
   <!-- ============ HOME ============ -->
   <section class="view on" id="view-home">
     <div class="hero">
-      <div class="kick">NKUST · NATIONAL KAOHSIUNG UNIVERSITY OF SCIENCE AND TECHNOLOGY</div>
-      <h1>高科<span class="y">品牌</span><br/>挑戰賽<span class="p">!</span></h1>
-      <div class="en">BRAND CHALLENGE <span>— 30 BRANDS · 5 STAGES IN A ROW · HOW FAST ARE YOUR EYES?</span></div>
-      <p class="lede">30 個真實品牌（20 個汽車品牌＋10 個常見品牌：IKEA、Apple、星巴克、Nike 等）、<b>五個階段連續闖關、一次玩完</b>：品牌快手 → 品牌記憶配對 → 看 Logo 猜品牌 → 色彩猜品牌 → 局部 Logo 猜品牌，每階段結束自動進入下一階段。全部完成後會拿到一組包含<b>總時間與各階段成績</b>的成績代碼，交給管理者就能進名次排序比快慢。每一梯次有專屬的<b>玩家 QR Code</b>：玩家掃玩家 QR 進場，進度與成績會即時送到這一梯次的後台；老師點頁面上方的<b>「管理者後台」</b>、輸入管理密碼，就能即時看到這一梯次各玩家的進度與名次。每梯次有效 <b>2 小時</b>，滿 2 小時自動換新梯次並更新 QR Code；成績依梯次分開存入試算表、個別存檔，不匯總在一起。</p>
+      <div class="kick">30 BRANDS · 5 STAGES IN A ROW</div>
+      <h1><span class="y">品牌</span>挑戰賽<span class="p">!</span></h1>
+      <div class="en">BRAND CHALLENGE <span>— HOW FAST ARE YOUR EYES?</span></div>
+      <div class="stagebars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+      <p class="lede">30 個真實品牌（20 個汽車品牌＋10 個常見品牌：IKEA、Apple、星巴克、Nike 等），<b>五個階段連續闖關、一次玩完</b>：品牌快手 → 品牌記憶配對 → 看 Logo 猜品牌 → 色彩猜品牌 → 局部 Logo 猜品牌。玩家掃描下方 QR Code 進場、輸入暱稱即可開始，進度與成績即時送到後台，依總時間排名。</p>
       <div class="strip">
         <span>品牌 <b>30</b> 個</span><span>連續闖關 <b>5</b> 階段</span><span>品牌快手 <b>5</b> 關</span><span>快手點錯罰 <b>+1</b> 秒</span>
       </div>
     </div>
 
-    <div class="sec-title"><span class="no">QR</span><h2>本梯次玩家 QR Code</h2><p>玩家掃描進場；換梯次就換一組。老師請點上方「管理者後台」查看資料</p></div>
-    <div class="panel">
-      <div class="qrgrid">
-        <div class="qrtext">
-          <p class="hint">把<b style="color:var(--ink)">玩家 QR Code</b>投影出來，讓這一梯次的玩家在同一時段一起掃描進場；玩家開始、完成每階段、全部完成或中途離開時，進度都會自動送到這一梯次的後台。老師要看資料時，點頁面上方的<b style="color:var(--pink)">「管理者後台」</b>，輸入管理密碼即可即時看這一梯次的進度與名次。試算表依梯次分工作表儲存，不匯總在一起。</p>
+    <div class="panel entry">
+      <div class="entry-qr">
+        <div class="qrlabel">玩家 QR Code<span>投影給這一梯次玩家掃描進場<br/>換梯次時自動更新</span></div>
+        <div class="qrbox" id="qrBoxHome"><div class="empty">QR Code 載入中…</div></div>
+        <button class="btn btn-ghost sm" data-qrdown="Home">下載玩家 QR 圖片</button>
+      </div>
+      <div class="entry-main">
+        <h2>掃碼進場，開始挑戰</h2>
+        <p class="sub">把玩家 QR Code 投影出來，讓這一梯次的玩家在同一時段一起掃描進場；開始、完成每階段與全部完成時，進度都會自動送到這一梯次的後台。</p>
+        <div class="steps"><span><b>1</b>掃描 QR Code</span><span><b>2</b>輸入暱稱</span><span><b>3</b>連續闖五關</span></div>
+        <label class="field-label" for="playerName">玩家暱稱（會出現在成績代碼與名次排序上）</label>
+        <div class="name-row">
+          <input id="playerName" type="text" maxlength="16" placeholder="例如：小明、A17、石頭腦袋" autocomplete="off" />
+          <button class="btn btn-ghost" id="randomName">隨機暱稱</button>
         </div>
-        <div class="qrcard">
-          <div class="qrlabel">玩家 QR Code<span>投影給這一梯次玩家掃描進場</span></div>
-          <div class="qrbox" id="qrBoxHome"><div class="empty">QR Code 載入中…</div></div>
-          <button class="btn btn-ghost sm" data-qrdown="Home">下載玩家 QR 圖片</button>
-        </div>
+        <button class="btn btn-y btn-start" id="btnStartRun">開始連續闖關 →</button>
+        <p class="entry-note">老師查看資料：點頁面上方的「管理者後台」，輸入管理密碼即可看即時進度與名次。</p>
       </div>
     </div>
 
-    <div class="panel namebar" style="flex-direction:row">
-      <div style="flex:1;min-width:210px">
-        <label for="playerName">玩家暱稱（會出現在成績代碼與名次排序上）</label>
-        <input id="playerName" type="text" maxlength="16" placeholder="例如：小明、A17、石頭腦袋" autocomplete="off" />
-      </div>
-      <button class="btn btn-ghost" id="randomName">🎲 隨機暱稱</button>
-    </div>
-
-    <div class="sec-title"><span class="no">PLAY</span><h2>玩法說明 · 連續闖關</h2><p>點任一張說明卡就直接開始，依序玩完五個階段</p></div>
+    <div class="sec-title"><h2>玩法說明 · 連續闖關</h2><p>依序玩完五個階段，點任一張卡也可以直接開始</p></div>
     <div class="modes">
       <article class="mode" style="--ac:var(--yellow)">
         <div class="mno">第 1 階段 / 共 5 階段</div>
-        <h3>⚡ 品牌快手</h3>
+        <h3>品牌快手</h3>
         <p>一關一關闖：先看線索 5 秒，再從 30 個品牌裡點出目標。第 1 關剪影、第 2 關標語、第 3 關字母重組、第 4 關圖形、第 5 關色塊，越後面越燒腦。</p>
         <div class="meta"><span>關卡 <b>5</b></span><span>計時 <b>每關</b></span><span>點錯 <b>+1 秒</b></span></div>
-        <button class="btn btn-y" data-start="speed">開始連續闖關 →</button>
+        <button class="go-btn" data-start="speed">開始連續闖關 →</button>
       </article>
       <article class="mode" style="--ac:var(--cyan)">
         <div class="mno">第 2 階段 / 共 5 階段</div>
-        <h3>🃏 品牌記憶配對</h3>
+        <h3>品牌記憶配對</h3>
         <p>16 張牌、8 組相同 Logo，翻牌配對全靠記憶。翻越少次、時間越短越厲害。</p>
         <div class="meta"><span>牌數 <b>16</b></span><span>配對 <b>8 組</b></span><span>計時 <b>總時</b></span></div>
-        <button class="btn btn-c" data-start="memory">開始連續闖關 →</button>
+        <button class="go-btn" data-start="memory">開始連續闖關 →</button>
       </article>
       <article class="mode" style="--ac:var(--pink)">
         <div class="mno">第 3 階段 / 共 5 階段</div>
-        <h3>👀 看 Logo 猜品牌</h3>
+        <h3>看 Logo 猜品牌</h3>
         <p>秀出一個 Logo，四選一猜它是誰。10 題快問快答，看你對品牌圖形的熟悉度。</p>
         <div class="meta"><span>題數 <b>10</b></span><span>選項 <b>4 選 1</b></span><span>計時 <b>總時</b></span></div>
-        <button class="btn btn-p" data-start="quiz">開始連續闖關 →</button>
+        <button class="go-btn" data-start="quiz">開始連續闖關 →</button>
       </article>
       <article class="mode" style="--ac:var(--orange)">
         <div class="mno">第 4 階段 / 共 5 階段</div>
-        <h3>🎨 色彩猜品牌</h3>
+        <h3>色彩猜品牌</h3>
         <p>Logo 先拿掉，只剩品牌標準色塊。光靠顏色，你認得出幾個品牌？10 題見真章。</p>
         <div class="meta"><span>題數 <b>10</b></span><span>選項 <b>4 選 1</b></span><span>計時 <b>總時</b></span></div>
-        <button class="btn btn-y" data-start="color">開始連續闖關 →</button>
+        <button class="go-btn" data-start="color">開始連續闖關 →</button>
       </article>
       <article class="mode" style="--ac:var(--green)">
         <div class="mno">第 5 階段 / 共 5 階段</div>
-        <h3>🔍 局部 Logo 猜品牌</h3>
+        <h3>局部 Logo 猜品牌</h3>
         <p>Logo 只露出一角、放大給你看。一個圓環、一道閃電，都可能是關鍵線索。10 題。</p>
         <div class="meta"><span>題數 <b>10</b></span><span>選項 <b>4 選 1</b></span><span>計時 <b>總時</b></span></div>
-        <button class="btn btn-c" data-start="partial">開始連續闖關 →</button>
+        <button class="go-btn" data-start="partial">開始連續闖關 →</button>
       </article>
     </div>
 
@@ -495,7 +540,7 @@ footer{border-top:1px solid var(--line);margin-top:54px;padding:22px 0 8px;color
   </section>
 
   <footer>
-    <span>高科 NKUST · 品牌挑戰賽 — 跨領域互動設計課堂活動</span>
+    <span>品牌挑戰賽 — 跨領域互動設計課堂活動</span>
     <span>30 個品牌（汽車＋常見品牌） · 五階段連續闖關 · 依梯次彙整名次與分析</span>
   </footer>
 </div>
@@ -960,6 +1005,11 @@ function startGame(mode){
 /* 首頁五張玩法說明卡：點任一張（含卡內按鈕）都直接開始連續闖關 */
 document.querySelectorAll(".mode").forEach(function(card){
   card.addEventListener("click", function(){ startRun(); });
+});
+var startBtn = $("#btnStartRun");
+if(startBtn) startBtn.addEventListener("click", function(){ startRun(); });
+$("#playerName").addEventListener("keydown", function(e){
+  if(e.key === "Enter"){ e.preventDefault(); startRun(); }
 });
 function currentStageElapsed(){
   if(!G) return 0;

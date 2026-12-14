@@ -193,6 +193,68 @@ table.data.live-table .stage-times{min-width:96px;font-size:12px}
   .prog-row{grid-template-columns:minmax(52px,92px) 1fr auto;gap:7px}
   .pod .pname{font-size:14px}
 }
+/* ---------- 梯次總覽視覺化（登入後，試算表資料） ---------- */
+.ov-controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.ov-controls label{font-size:13px;font-weight:800;color:var(--muted);letter-spacing:.08em}
+.ov-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ov-tab{background:var(--panel2);color:var(--muted);border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:800;font-size:13px;cursor:pointer;min-height:40px;font-family:"Archivo","Noto Sans TC",sans-serif;letter-spacing:.02em;max-width:100%;overflow-wrap:anywhere}
+.ov-tab:hover{border-color:var(--cyan);color:var(--ink)}
+.ov-tab.on{background:var(--cyan);border-color:var(--cyan);color:#06222a}
+.ov-tab:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+.ov-scope{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;margin:16px 0 12px}
+.ov-scope .ov-scope-name{font-size:18px;font-weight:900;overflow-wrap:anywhere}
+.ov-scope .ov-scope-sub{color:var(--muted);font-size:13px;font-weight:700}
+.ov-kpis .v{font-size:21px;line-height:1.3;overflow-wrap:anywhere}
+.ov-box{margin-top:14px}
+.ov-box h4{margin:0 0 6px;font-size:16px;font-weight:900}
+.ov-box .ov-sub{color:var(--muted);font-size:13px;line-height:1.7;margin:0 0 12px}
+.top3-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+@media(max-width:820px){.top3-grid{grid-template-columns:1fr}}
+.top3-card{background:var(--panel2);border:1.5px solid var(--line);border-radius:14px;padding:16px;min-width:0}
+.top3-card.r1{border-color:var(--yellow)}
+.top3-card.r2{border-color:#aeb8c8}
+.top3-card.r3{border-color:#c97b3d}
+.top3-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.top3-head .medal{font-size:22px;line-height:1}
+.top3-head .tname{font-weight:900;font-size:17px;overflow-wrap:anywhere;min-width:0}
+.top3-total{font-family:"Archivo Black",sans-serif;font-size:30px;color:var(--yellow);line-height:1.15;margin-top:8px}
+.top3-total em{font-style:normal;font-size:13px;color:var(--muted);font-family:"Noto Sans TC",sans-serif;font-weight:700}
+.top3-acc{color:var(--muted);font-size:13.5px;font-weight:700;margin-top:2px}
+.top3-acc b{color:var(--green);font-family:"Archivo",sans-serif}
+.top3-card .stack-track{margin-top:12px}
+.top3-stages{margin-top:10px;display:flex;flex-direction:column;gap:5px}
+.top3-stages .ts-row{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);font-weight:700}
+.top3-stages .ts-row i{width:11px;height:11px;border-radius:3px;flex:none}
+.top3-stages .ts-row .ts-name{flex:1;min-width:0}
+.top3-stages .ts-row .ts-val{font-family:"Archivo",sans-serif;font-weight:800;color:var(--ink);white-space:nowrap}
+.top3-stages .ts-row .ts-acc{white-space:nowrap;min-width:52px;text-align:right}
+.ana-stage{padding:11px 0;border-bottom:1px solid var(--line)}
+.ana-stage:last-child{border-bottom:none;padding-bottom:2px}
+.ana-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.ana-name{font-weight:900;font-size:15px}
+.ana-name i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+.ana-val{margin-left:auto;color:var(--muted);font-size:13px;font-weight:700;text-align:right}
+.ana-val b{color:var(--ink);font-family:"Archivo",sans-serif}
+.badge.strong{background:rgba(61,220,132,.14);color:var(--green);border:1px solid var(--green)}
+.badge.weak{background:rgba(255,56,96,.12);color:var(--pink);border:1px solid var(--pink)}
+.ana-track{background:var(--bg2);border:1px solid var(--line);border-radius:999px;height:18px;overflow:hidden;margin-top:8px}
+.ana-fill{height:100%;border-radius:999px;min-width:0}
+.ana-acc-track{background:var(--bg2);border:1px solid var(--line);border-radius:999px;height:9px;overflow:hidden;margin-top:5px}
+.ana-acc-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--cyan),var(--green));min-width:0}
+.ov-grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.ov-grid2 .ov-box{margin-top:0}
+@media(max-width:820px){.ov-grid2{grid-template-columns:1fr}}
+.hist{display:flex;align-items:stretch;gap:8px;min-height:190px;margin-top:6px}
+.hist-col{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px}
+.hist-count{font-family:"Archivo",sans-serif;font-weight:800;font-size:14px}
+.hist-barwrap{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center;border-bottom:2px solid var(--line)}
+.hist-bar{width:min(52px,100%);background:linear-gradient(180deg,var(--cyan),#0e7d99);border-radius:8px 8px 0 0;min-height:0}
+.hist-col.peak .hist-bar{background:linear-gradient(180deg,var(--yellow),var(--orange))}
+.hist-label{color:var(--muted);font-size:11.5px;font-weight:700;text-align:center;line-height:1.45;overflow-wrap:anywhere}
+.ov-summary{margin:0;padding-left:20px;line-height:1.95;color:var(--muted);font-size:14.5px}
+.ov-summary b{color:var(--ink)}
+.ov-summary .good{color:var(--green);font-weight:900}
+.ov-summary .bad{color:var(--pink);font-weight:900}
 #submitStatus{font-weight:800}
 #submitStatus.ok{color:var(--green)}
 #submitStatus.err{color:var(--pink)}
@@ -494,11 +556,27 @@ footer{border-top:1px solid var(--line);margin-top:54px;padding:22px 0 8px;color
       <div id="liveBody" style="margin-top:14px"><div class="empty-note">尚未登入。輸入管理密碼後，這裡會即時顯示這一梯次各玩家的進度與名次。</div></div>
     </div>
 
+    <div class="panel" id="overviewPanel" style="display:none;margin-bottom:20px;border-color:var(--cyan)">
+      <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+        <h3 style="margin:0;font-size:20px;font-weight:900">📊 梯次總覽</h3>
+        <span style="flex:1"></span>
+        <button class="btn btn-ghost sm" id="btnOvRefresh">↻ 重新整理梯次與資料</button>
+      </div>
+      <p class="hint" style="margin-top:8px">試算表中所有梯次都在這裡：切換任一梯次（或全部梯次合併），看該梯次前三名表現，以及全體使用者在五個階段的優缺點項目分析。</p>
+      <div class="ov-controls">
+        <label for="ovSessionSelect">分析梯次</label>
+        <select class="session-select" id="ovSessionSelect" aria-label="選擇要分析的梯次"></select>
+      </div>
+      <div class="ov-tabs" id="ovTabs" aria-label="梯次切換頁籤"></div>
+      <p class="hint" id="ovMsg" aria-live="polite"></p>
+      <div id="ovBody"><div class="empty-note">梯次清單載入中…</div></div>
+    </div>
+
     <div id="howPanel" style="display:none">
     <div class="sec-title"><span class="no">HOW</span><h2>成績怎麼彙整？</h2></div>
     <div class="panel">
       <p style="margin:0;line-height:2;color:var(--muted);font-size:15px">
-        1️⃣ 管理者投影本梯次 QR Code，玩家在同一時段掃描進場 → 2️⃣ 玩家輸入暱稱，點任一張玩法說明卡就直接開始，依序連續玩完五個階段 → 3️⃣ 全部完成後畫面會顯示總時間與各階段成績，並產生一組帶有<b style="color:var(--yellow)">梯次編號</b>的成績代碼，玩家把代碼交給管理者 → 4️⃣ 老師點頁面上方的<b style="color:var(--pink)">「管理者後台」</b>、輸入管理密碼，就能即時看到這一梯次各玩家的挑戰進度、總時間與名次排序（每 5 秒自動更新）；成績依梯次分開存入試算表、不匯總。成績代碼也可貼進後台彙整，做各階段平均時間等分析與 CSV 匯出。
+        1️⃣ 管理者投影本梯次 QR Code，玩家在同一時段掃描進場 → 2️⃣ 玩家輸入暱稱，點任一張玩法說明卡就直接開始，依序連續玩完五個階段 → 3️⃣ 全部完成後畫面會顯示總時間與各階段成績，並產生一組帶有<b style="color:var(--yellow)">梯次編號</b>的成績代碼，玩家把代碼交給管理者 → 4️⃣ 老師點頁面上方的<b style="color:var(--pink)">「管理者後台」</b>、輸入管理密碼，就能即時看到這一梯次各玩家的挑戰進度、總時間與名次排序（每 5 秒自動更新）；登入後的<b style="color:var(--cyan)">「梯次總覽」</b>可切換試算表中任一梯次（或全部合併），看各梯次前三名表現與全體使用者優缺點項目分析；成績依梯次分開存入試算表、不匯總。成績代碼也可貼進後台彙整，做各階段平均時間等分析與 CSV 匯出。
       </p>
     </div>
     </div>
@@ -1568,7 +1646,7 @@ function renderSessionBar(){
       "<button class='btn btn-ghost sm' data-sexport='"+g.id+"'"+(n?"":" disabled")+">匯出 CSV</button></td></tr>";
   }).join("");
   bar.innerHTML =
-    '<div class="sec-title" style="margin-top:6px"><span class="no">SESSIONS</span><h2 style="font-size:20px">梯次總覽</h2><p>每個梯次分開記錄，可單獨看、單獨匯出，也可合併比較</p></div>'+
+    '<div class="sec-title" style="margin-top:6px"><span class="no">SESSIONS</span><h2 style="font-size:20px">梯次總覽（成績代碼彙整）</h2><p>貼上代碼彙整的梯次，每個梯次分開記錄，可單獨看、單獨匯出，也可合併比較；試算表梯次請看上方登入後的「梯次總覽」</p></div>'+
     '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px">'+
       '<label for="sessionFilter" style="font-size:13px;font-weight:800;color:var(--muted);letter-spacing:.08em">分析範圍</label>'+
       '<select class="session-select" id="sessionFilter">'+opts+"</select>"+
@@ -1778,6 +1856,10 @@ function setLiveButtons(){
   var hp = $("#howPanel"); if(hp) hp.style.display = LIVE.loggedIn ? "" : "none";
   var si = $("#liveSessionInfo"); if(si) si.style.display = LIVE.loggedIn ? "" : "none";
   var ns = $("#btnNewSessionLive"); if(ns) ns.style.display = (LIVE.loggedIn && !isSessionLocked()) ? "" : "none";
+  /* 梯次總覽只在登入後顯示；登出／密碼失效時隱藏並清除已載入資料 */
+  var op = $("#overviewPanel");
+  if(op) op.style.display = LIVE.loggedIn ? "" : "none";
+  if(!LIVE.loggedIn && typeof resetOverview === "function") resetOverview();
 }
 var _nsb = $("#btnNewSessionLive"); if(_nsb) _nsb.addEventListener("click", function(){ renewSession(false); });
 function startLivePolling(){
@@ -1808,6 +1890,7 @@ function fetchLive(isLogin){
       renderLive(data.rows || []);
       liveMsg("已登入 · 梯次 " + reqSession + " · 每 5 秒自動更新 · 最後更新 " + new Date().toLocaleTimeString("zh-TW"));
       startLivePolling();
+      if(typeof onLiveLoginSuccess === "function") onLiveLoginSuccess(isLogin);
     } else if(data && data.error === "unauthorized"){
       LIVE.loggedIn = false; LIVE.key = ""; pauseLivePolling(); setLiveButtons();
       liveMsg("⚠ 密碼錯誤，請確認管理密碼後重新輸入。");
@@ -1841,12 +1924,14 @@ function aggregateLive(rows){
     var lastStart = -1;
     evs.forEach(function(e, i){ if(e.r.event === "start") lastStart = i; });
     if(lastStart > 0) evs = evs.slice(lastStart);
-    var stageSecs = [null,null,null,null,null], maxDone = 0, total = null, elapsed = null, acc = null;
+    var stageSecs = [null,null,null,null,null], stageAcc = [null,null,null,null,null],
+        maxDone = 0, total = null, elapsed = null, acc = null;
     evs.forEach(function(e){
       var r = e.r, st = parseInt(r.stage, 10), ss = liveNum(r.stageSeconds),
           el = liveNum(r.elapsedSeconds), ts = liveNum(r.totalSeconds), ac = liveNum(r.accuracy);
       if(r.event === "stage" && st >= 1 && st <= 5){
         if(ss != null) stageSecs[st-1] = ss;
+        if(ac != null) stageAcc[st-1] = ac;
         if(st > maxDone) maxDone = st;
       }
       if(r.event === "finish"){
@@ -1862,7 +1947,7 @@ function aggregateLive(rows){
     if(latest.event === "finish" || latest.status === "finished"){ state = "finished"; curStage = 5; }
     else if(latest.event === "leave" || latest.status === "left"){ state = "left"; curStage = parseInt(latest.stage, 10) || Math.min(5, maxDone+1); }
     else { state = "playing"; curStage = latest.event === "start" ? (parseInt(latest.stage, 10) || 1) : Math.min(5, maxDone+1); }
-    return { player: p, state: state, curStage: curStage, stageSecs: stageSecs, maxDone: maxDone,
+    return { player: p, state: state, curStage: curStage, stageSecs: stageSecs, stageAcc: stageAcc, maxDone: maxDone,
              total: total, elapsed: elapsed, accuracy: acc, lastTime: latest.time };
   });
   var group = { finished: 0, playing: 1, left: 2 };
@@ -1987,6 +2072,421 @@ function renderLive(rows){
     '<p class="hint">名次依已完成玩家的總時間由快到慢排序；挑戰中與已離開玩家的總時間為累計到最近一次事件（完成階段／離開）的秒數。五階段用時依序為品牌快手／記憶配對／看 Logo／色彩／局部。</p>';
   box.innerHTML = html;
 }
+/* ================= 梯次總覽視覺化（登入後讀取試算表所有梯次） =================
+   - GET ?key=管理密碼 取得梯次清單（後端回 {ok:true, sessions:[梯次編號…]}，
+     解析時也相容物件清單／rows 內含 session 等格式）。
+   - 切換梯次以 GET ?key=&session=梯次編號 讀該梯次 rows；
+     「全部梯次合併」逐梯次讀取後合併（同暱稱在不同梯次分開計算）。
+   - 顯示前三名（頒獎台＋總時間＋五階段秒數堆疊條與條列＋答對率）與
+     全體優缺點分析（五階段平均耗時／答對率、完成率、平均／最快／最慢
+     總時間、總時間分布、文字小結）。未登入不顯示，前台不出現。 */
+var OV = { sessions: [], selected: null, cache: {}, loadedList: false,
+           dataLoaded: false, loadingList: false, lastListAt: 0, reqId: 0 };
+function ovMsg(t){ var el = $("#ovMsg"); if(el) el.textContent = t; }
+function ovScopeLabel(sel){
+  return sel === "ALL"
+    ? "全部梯次合併（" + OV.sessions.length + " 個梯次）"
+    : "梯次 " + sel + (sel === liveSession() ? "（目前梯次）" : "");
+}
+function resetOverview(){
+  OV.sessions = []; OV.selected = null; OV.cache = {};
+  OV.loadedList = false; OV.dataLoaded = false; OV.loadingList = false;
+  OV.lastListAt = 0; OV.reqId++;
+  var sel = $("#ovSessionSelect"); if(sel) sel.innerHTML = "";
+  var tabs = $("#ovTabs"); if(tabs) tabs.innerHTML = "";
+  ovMsg("");
+  var body = $("#ovBody");
+  if(body) body.innerHTML = '<div class="empty-note">登入後，這裡會列出試算表中所有梯次，可逐一切換看前三名與全體優缺點分析。</div>';
+}
+function onLiveLoginSuccess(isLogin){
+  var panel = $("#overviewPanel");
+  if(panel) panel.style.display = "";
+  if(isLogin || !OV.loadedList) loadOverviewSessions(true, true);
+  else if(Date.now() - OV.lastListAt > 60000) loadOverviewSessions(false, false);
+}
+function parseOvSessions(data){
+  var sessions = [], seen = {}, rowsBy = null;
+  function add(id, count){
+    id = String(id == null ? "" : id).trim();
+    if(!id || seen[id]) return;
+    if(["設定", "settings", "Settings", "config", "Config"].indexOf(id) >= 0) return;
+    seen[id] = true;
+    sessions.push({ id: id, count: (count == null || isNaN(count)) ? null : count });
+  }
+  var list = null;
+  if(Array.isArray(data)) list = data;
+  else if(data) list = data.sessions || data.sheets || data.sessionList || data.list || null;
+  if(list) list.forEach(function(item){
+    if(typeof item === "string"){ add(item, null); return; }
+    if(!item || typeof item !== "object") return;
+    var id = item.id || item.session || item.name || item.sheet || item.sheetName || item.title || item.value;
+    var count = null;
+    if(Array.isArray(item.rows)){
+      count = item.rows.length;
+      if(id){ rowsBy = rowsBy || {}; rowsBy[String(id)] = item.rows; }
+    } else {
+      var c = item.count != null ? item.count
+        : item.players != null ? item.players
+        : item.total != null ? item.total : item.rows;
+      if(c != null) count = parseInt(c, 10);
+    }
+    add(id, count);
+  });
+  if(data && Array.isArray(data.rows) && data.rows.length && data.rows[0] && data.rows[0].session){
+    rowsBy = rowsBy || {};
+    data.rows.forEach(function(r){
+      var s = String(r.session || "");
+      if(!s) return;
+      if(!rowsBy[s]) rowsBy[s] = [];
+      rowsBy[s].push(r);
+    });
+    Object.keys(rowsBy).forEach(function(s){ add(s, rowsBy[s].length); });
+  }
+  sessions.sort(function(a, b){
+    var ta = parseSessionStartedAt(a.id) || 0, tb = parseSessionStartedAt(b.id) || 0;
+    if(ta !== tb) return tb - ta;
+    return a.id < b.id ? 1 : (a.id > b.id ? -1 : 0);
+  });
+  return { sessions: sessions, rowsBy: rowsBy };
+}
+function loadOverviewSessions(force, reloadData){
+  if(!LIVE.key || !LIVE.loggedIn || OV.loadingList) return;
+  OV.loadingList = true;
+  OV.lastListAt = Date.now();
+  var prev = OV.selected;
+  if(reloadData || !OV.loadedList) ovMsg("梯次清單載入中…");
+  fetch(BACKEND_URL + "?key=" + encodeURIComponent(LIVE.key))
+    .then(function(r){ return r.json(); })
+    .then(function(data){
+      OV.loadingList = false;
+      if(!LIVE.loggedIn) return;
+      if(!data || !data.ok){
+        ovMsg("⚠ 梯次清單載入失敗" + (data && data.error ? "（" + data.error + "）" : "") + "，請按「重新整理梯次與資料」再試。");
+        if(!OV.loadedList) $("#ovBody").innerHTML = '<div class="empty-note">梯次清單載入失敗，請檢查網路後按「重新整理梯次與資料」。</div>';
+        return;
+      }
+      var parsed = parseOvSessions(data);
+      var fallback = false;
+      if(!parsed.sessions.length){
+        parsed.sessions = [{ id: liveSession(), count: null }];
+        fallback = true;
+      }
+      OV.sessions = parsed.sessions;
+      if(parsed.rowsBy) Object.keys(parsed.rowsBy).forEach(function(id){ OV.cache[id] = parsed.rowsBy[id]; });
+      OV.loadedList = true;
+      var ids = OV.sessions.map(function(s){ return s.id; });
+      if(prev && (prev === "ALL" || ids.indexOf(prev) >= 0)) OV.selected = prev;
+      else OV.selected = ids.indexOf(liveSession()) >= 0 ? liveSession() : (ids[0] || "ALL");
+      renderOvControls();
+      ovMsg("共 " + OV.sessions.length + " 個梯次" +
+        (fallback ? "（後端未回傳清單，先顯示目前梯次）" : "") +
+        " · 清單更新 " + new Date().toLocaleTimeString("zh-TW") + " · 切換梯次即讀取該梯次資料");
+      if(reloadData || prev !== OV.selected || !OV.dataLoaded) loadOverviewData();
+    })
+    .catch(function(){
+      OV.loadingList = false;
+      if(!LIVE.loggedIn) return;
+      ovMsg("⚠ 梯次清單連線失敗，請檢查網路後按「重新整理梯次與資料」。");
+      if(!OV.loadedList) $("#ovBody").innerHTML = '<div class="empty-note">梯次清單連線失敗，請檢查網路後按「重新整理梯次與資料」。</div>';
+    });
+}
+function renderOvControls(){
+  var sel = $("#ovSessionSelect"), tabs = $("#ovTabs");
+  if(!sel || !tabs) return;
+  sel.innerHTML = '<option value="ALL"' + (OV.selected === "ALL" ? " selected" : "") + ">全部梯次合併（" + OV.sessions.length + " 個梯次）</option>" +
+    OV.sessions.map(function(s){
+      return '<option value="' + esc(s.id) + '"' + (OV.selected === s.id ? " selected" : "") + ">" +
+        esc(s.id) + (s.id === liveSession() ? "（目前梯次）" : "") +
+        (s.count != null ? " · " + s.count + " 筆" : "") + "</option>";
+    }).join("");
+  tabs.innerHTML = '<button type="button" class="ov-tab' + (OV.selected === "ALL" ? " on" : "") +
+      '" data-ov="ALL" aria-pressed="' + (OV.selected === "ALL") + '">全部梯次合併</button>' +
+    OV.sessions.map(function(s){
+      var on = OV.selected === s.id;
+      return '<button type="button" class="ov-tab' + (on ? " on" : "") + '" data-ov="' + esc(s.id) +
+        '" aria-pressed="' + on + '">' + esc(s.id) + (s.id === liveSession() ? "（目前）" : "") + "</button>";
+    }).join("");
+  sel.onchange = function(){ selectOvSession(sel.value); };
+  tabs.querySelectorAll("[data-ov]").forEach(function(b){
+    b.addEventListener("click", function(){ selectOvSession(b.getAttribute("data-ov")); });
+  });
+}
+function selectOvSession(id){
+  if(id === OV.selected && OV.dataLoaded){ renderOvControls(); return; }
+  OV.selected = id;
+  renderOvControls();
+  loadOverviewData();
+}
+function ovFetchRows(id){
+  if(OV.cache[id]) return Promise.resolve(OV.cache[id]);
+  var url = BACKEND_URL + "?key=" + encodeURIComponent(LIVE.key) + "&session=" + encodeURIComponent(id);
+  return fetch(url).then(function(r){ return r.json(); }).then(function(data){
+    if(!data || !data.ok) throw new Error(data && data.error ? data.error : "load failed");
+    var rows = data.rows || [];
+    OV.cache[id] = rows;
+    return rows;
+  });
+}
+function loadOverviewData(){
+  if(!LIVE.key || !LIVE.loggedIn) return;
+  var sel = OV.selected || "ALL";
+  var req = ++OV.reqId;
+  OV.dataLoaded = false;
+  $("#ovBody").innerHTML = '<div class="empty-note">⏳ 載入' + esc(ovScopeLabel(sel)) + '資料中…</div>';
+  ovMsg("載入中：" + ovScopeLabel(sel) + "…");
+  var ids = sel === "ALL" ? OV.sessions.map(function(s){ return s.id; }) : [sel];
+  if(!ids.length) ids = [liveSession()];
+  Promise.all(ids.map(function(id){
+    return ovFetchRows(id)
+      .then(function(rows){ return { id: id, rows: rows }; })
+      .catch(function(e){ return { id: id, rows: null, error: e }; });
+  })).then(function(results){
+    if(req !== OV.reqId || !LIVE.loggedIn) return;
+    var failed = results.filter(function(r){ return !r.rows; }).map(function(r){ return r.id; });
+    if(sel !== "ALL" && failed.length){
+      $("#ovBody").innerHTML = '<div class="empty-note">⚠ 梯次 ' + esc(sel) + ' 資料載入失敗，請檢查網路後按「重新整理梯次與資料」再試，或切換其他梯次。</div>';
+      ovMsg("⚠ 梯次 " + sel + " 資料載入失敗。");
+      return;
+    }
+    var players = [];
+    results.forEach(function(res){
+      if(!res.rows) return;
+      aggregateLive(res.rows).forEach(function(x){ x.session = res.id; players.push(x); });
+    });
+    OV.dataLoaded = true;
+    renderOverview(players, sel, failed);
+    ovMsg(ovScopeLabel(sel) + " · 資料更新 " + new Date().toLocaleTimeString("zh-TW") +
+      (failed.length ? " · ⚠ " + failed.join("、") + " 載入失敗，未計入" : "") +
+      " · 按「重新整理」取得最新資料");
+  });
+}
+function ovPlayerAcc(x){
+  if(x.state === "finished" && x.accuracy != null) return x.accuracy;
+  var vals = (x.stageAcc || []).filter(function(v){ return v != null; });
+  if(vals.length === 5) return vals.reduce(function(a, b){ return a + b; }, 0) / 5;
+  return null;
+}
+function renderOverview(players, sel, failed){
+  var box = $("#ovBody");
+  if(!box) return;
+  var scopeHead = '<div class="ov-scope"><span class="ov-scope-name">' + esc(ovScopeLabel(sel)) + '</span>' +
+    '<span class="ov-scope-sub">共 ' + players.length + ' 位玩家' +
+    (failed && failed.length ? " · ⚠ " + esc(failed.join("、")) + " 載入失敗未計入" : "") + "</span></div>";
+  if(!players.length){
+    box.innerHTML = scopeHead + '<div class="empty-note">' +
+      (sel === "ALL"
+        ? "所有梯次目前都還沒有玩家資料。<br/>玩家掃描玩家 QR Code 開始挑戰後，這裡就會出現前三名與全體優缺點分析。"
+        : "梯次 " + esc(sel) + " 目前還沒有玩家資料。<br/>這一梯次的玩家開始挑戰後，按「重新整理梯次與資料」即可看到分析；也可以切換其他梯次查看。") +
+      "</div>";
+    return;
+  }
+  var finishedAll = players.filter(function(x){ return x.state === "finished"; });
+  var finished = finishedAll.filter(function(x){ return x.total != null; })
+    .sort(function(a, b){ return a.total - b.total; });
+  var nPlaying = players.filter(function(x){ return x.state === "playing"; }).length;
+  var nLeft = players.filter(function(x){ return x.state === "left"; }).length;
+  var completion = Math.round(finishedAll.length / players.length * 100);
+  var totals = finished.map(function(x){ return x.total; });
+  var avgTotal = totals.length ? totals.reduce(function(a, b){ return a + b; }, 0) / totals.length : null;
+  var median = null;
+  if(totals.length){
+    var mid = Math.floor(totals.length / 2);
+    median = totals.length % 2 ? totals[mid] : (totals[mid - 1] + totals[mid]) / 2;
+  }
+  var fastest = finished[0] || null, slowest = finished[finished.length - 1] || null;
+  var accVals = finished.map(ovPlayerAcc).filter(function(v){ return v != null; });
+  var accAvg = accVals.length ? accVals.reduce(function(a, b){ return a + b; }, 0) / accVals.length : null;
+
+  var kpis = [
+    { v: players.length + "<em> 人</em>", k: "全體玩家", cls: "hl" },
+    { v: completion + "<em> %</em>", k: "完成率（" + finishedAll.length + " / " + players.length + " 完成" +
+        (nPlaying ? " · " + nPlaying + " 挑戰中" : "") + (nLeft ? " · " + nLeft + " 已離開" : "") + "）" },
+    { v: avgTotal != null ? fmt(avgTotal) + "<em> 秒</em>" : "—", k: "平均總時間（已完成）" },
+    { v: fastest ? esc(fastest.player) + "<em> · " + fmt(fastest.total) + " 秒</em>" : "—", k: "⚡ 最快玩家", cls: "hl" },
+    { v: slowest ? esc(slowest.player) + "<em> · " + fmt(slowest.total) + " 秒</em>" : "—", k: "🐢 最慢玩家（已完成）", cls: "pk" },
+    { v: accAvg != null ? Math.round(accAvg) + "<em> %</em>" : "—", k: "平均答對率（已完成）" }
+  ];
+  var html = scopeHead + '<div class="kpis ov-kpis">' + kpis.map(function(k){
+    return '<div class="kpi ' + (k.cls || "") + '"><div class="v">' + k.v + '</div><div class="k">' + k.k + "</div></div>";
+  }).join("") + "</div>";
+
+  /* ----- 前三名表現 ----- */
+  html += '<div class="panel ov-box"><h4>🏆 前三名表現</h4>' +
+    '<p class="ov-sub">依已完成玩家的總時間排名；每張卡顯示總時間、答對率、五階段秒數堆疊條與各階段秒數／答對率。</p>';
+  if(!finished.length){
+    html += '<div class="empty-note">尚無完成玩家。玩家玩完五個階段後，這裡會出現前三名頒獎台與各階段表現。</div>';
+  } else {
+    var top3 = finished.slice(0, 3);
+    var medals = ["🥇", "🥈", "🥉"];
+    var podOrder = [1, 0, 2].filter(function(i){ return top3[i]; });
+    html += '<div class="podium">' + podOrder.map(function(i){
+      var x = top3[i];
+      return '<div class="pod p' + (i + 1) + '"><div class="medal">' + medals[i] + '</div>' +
+        '<div class="pname" title="' + esc(x.player) + '">' + esc(x.player) + '</div>' +
+        '<div class="ptime">' + fmt(x.total) + ' 秒</div>' +
+        '<div class="block">' + (i + 1) + '</div></div>';
+    }).join("") + "</div>";
+    html += '<div class="top3-grid">' + top3.map(function(x, i){
+      var acc = ovPlayerAcc(x);
+      var sum = x.stageSecs.reduce(function(a, t){ return a + (t || 0); }, 0) || x.total || 1;
+      var segs = x.stageSecs.map(function(t, j){
+        if(t == null) return "";
+        return '<span class="stack-seg" title="第 ' + (j + 1) + ' 階段 ' + STAGE_SHORT[j] + '：' + fmt(t) +
+          ' 秒" style="width:' + (t / sum * 100).toFixed(1) + '%;background:' + STAGE_COLORS[j] + '"></span>';
+      }).join("");
+      var stageRows = x.stageSecs.map(function(t, j){
+        var sa = x.stageAcc ? x.stageAcc[j] : null;
+        return '<div class="ts-row"><i style="background:' + STAGE_COLORS[j] + '"></i>' +
+          '<span class="ts-name">第 ' + (j + 1) + ' 階段 · ' + STAGE_SHORT[j] + '</span>' +
+          '<span class="ts-val">' + (t == null ? "—" : fmt(t) + " 秒") + '</span>' +
+          '<span class="ts-acc">' + (sa == null ? "答對率 —" : "答對率 " + Math.round(sa) + "%") + "</span></div>";
+      }).join("");
+      return '<div class="top3-card r' + (i + 1) + '">' +
+        '<div class="top3-head"><span class="medal">' + medals[i] + '</span>' +
+        '<span class="tname">' + esc(x.player) + "</span>" +
+        (sel === "ALL" ? '<span class="session-tag">' + esc(x.session) + "</span>" : "") + "</div>" +
+        '<div class="top3-total">' + fmt(x.total) + "<em> 秒 · 第 " + (i + 1) + " 名</em></div>" +
+        '<div class="top3-acc">整體答對率 <b>' + (acc == null ? "—" : Math.round(acc) + "%") + "</b></div>" +
+        '<div class="stack-track">' + segs + "</div>" +
+        '<div class="top3-stages">' + stageRows + "</div></div>";
+    }).join("") + "</div>";
+    if(finished.length < 3)
+      html += '<p class="hint">目前只有 ' + finished.length + ' 位玩家完成，先顯示已完成者的表現。</p>';
+  }
+  html += "</div>";
+
+  /* ----- 全體優缺點：五階段平均耗時與答對率 ----- */
+  var stStats = STAGE_ORDER.map(function(){ return { sum: 0, cnt: 0, accSum: 0, accCnt: 0 }; });
+  players.forEach(function(x){
+    x.stageSecs.forEach(function(t, j){ if(t != null){ stStats[j].sum += t; stStats[j].cnt++; } });
+    (x.stageAcc || []).forEach(function(a, j){ if(a != null){ stStats[j].accSum += a; stStats[j].accCnt++; } });
+  });
+  stStats.forEach(function(s){
+    s.avg = s.cnt ? s.sum / s.cnt : null;
+    s.acc = s.accCnt ? s.accSum / s.accCnt : null;
+  });
+  var validIdx = stStats.map(function(s, j){ return s.cnt ? j : -1; }).filter(function(j){ return j >= 0; });
+  var fastIdx = -1, slowIdx = -1, accHiIdx = -1, accLoIdx = -1;
+  validIdx.forEach(function(j){
+    if(fastIdx < 0 || stStats[j].avg < stStats[fastIdx].avg) fastIdx = j;
+    if(slowIdx < 0 || stStats[j].avg > stStats[slowIdx].avg) slowIdx = j;
+  });
+  stStats.forEach(function(s, j){
+    if(s.acc == null) return;
+    if(accHiIdx < 0 || s.acc > stStats[accHiIdx].acc) accHiIdx = j;
+    if(accLoIdx < 0 || s.acc < stStats[accLoIdx].acc) accLoIdx = j;
+  });
+  var comparable = validIdx.length >= 2 && fastIdx !== slowIdx &&
+    stStats[fastIdx].avg !== stStats[slowIdx].avg;
+  var maxAvg = validIdx.length
+    ? Math.max.apply(null, validIdx.map(function(j){ return stStats[j].avg; })) : 1;
+  html += '<div class="panel ov-box"><h4>🧭 全體使用者優缺點 · 五階段項目分析</h4>' +
+    '<p class="ov-sub">粗條＝平均耗時（越長越慢，計入已完成該階段的全體玩家）；細條＝平均答對率。平均最快階段標示為優勢、最慢階段標示為待加強。</p>' +
+    stStats.map(function(s, j){
+      var badge = comparable && j === fastIdx ? '<span class="badge strong">優勢 · 平均最快</span>'
+        : comparable && j === slowIdx ? '<span class="badge weak">待加強 · 平均最慢</span>' : "";
+      var val = s.cnt
+        ? "平均 <b>" + fmt(s.avg) + "</b> 秒 · 答對率 <b>" + (s.acc == null ? "—" : Math.round(s.acc) + "%") + "</b> · n=" + s.cnt
+        : "尚無完成此階段的資料";
+      return '<div class="ana-stage"><div class="ana-head">' +
+        '<span class="ana-name"><i style="background:' + STAGE_COLORS[j] + '"></i>第 ' + (j + 1) +
+        " 階段 · " + MODES[STAGE_ORDER[j]].name + "</span>" + badge +
+        '<span class="ana-val">' + val + "</span></div>" +
+        '<div class="ana-track"><div class="ana-fill" style="width:' +
+          (s.cnt ? Math.max(2, s.avg / maxAvg * 100).toFixed(1) : 0) + "%;background:" + STAGE_COLORS[j] + '"></div></div>' +
+        '<div class="ana-acc-track"><div class="ana-acc-fill" style="width:' +
+          (s.acc == null ? 0 : Math.max(0, Math.min(100, s.acc)).toFixed(1)) + '%"></div></div></div>';
+    }).join("") + "</div>";
+
+  /* ----- 總時間分布 + 文字小結 ----- */
+  var histHtml;
+  if(!totals.length){
+    histHtml = '<div class="empty-note">尚無完成玩家，無法繪製總時間分布。</div>';
+  } else {
+    var mn = totals[0], mx = totals[totals.length - 1], bins = [];
+    if(mn === mx){
+      bins = [{ label: fmt(mn) + " 秒", count: totals.length }];
+    } else {
+      var width = (mx - mn) / 5, counts = [0, 0, 0, 0, 0];
+      totals.forEach(function(t){
+        var bi = Math.min(4, Math.floor((t - mn) / width));
+        counts[bi]++;
+      });
+      var fmtBin = function(v){ return width >= 20 ? String(Math.round(v)) : fmt(v); };
+      bins = counts.map(function(c, i){
+        var lo = mn + width * i, hi = i === 4 ? mx : mn + width * (i + 1);
+        return { label: fmtBin(lo) + "–<br>" + fmtBin(hi) + " 秒", count: c };
+      });
+    }
+    var maxCount = Math.max.apply(null, bins.map(function(b){ return b.count; })) || 1;
+    histHtml = '<div class="hist">' + bins.map(function(b){
+      var h = b.count ? Math.max(6, b.count / maxCount * 100) : 0;
+      return '<div class="hist-col' + (b.count === maxCount && b.count ? " peak" : "") + '">' +
+        '<span class="hist-count">' + b.count + ' 人</span>' +
+        '<div class="hist-barwrap"><div class="hist-bar" style="height:' + h.toFixed(1) + '%"></div></div>' +
+        '<span class="hist-label">' + b.label + "</span></div>";
+    }).join("") + "</div>" +
+      '<p class="hint">只計已完成者共 ' + totals.length + " 人 · 平均 " + fmt(avgTotal) +
+      " 秒 · 中位數 " + fmt(median) + " 秒 · 最快 " + fmt(mn) + " 秒 · 最慢 " + fmt(mx) + " 秒。</p>";
+  }
+  var stageName = function(j){ return "第 " + (j + 1) + " 階段「" + MODES[STAGE_ORDER[j]].name + "」"; };
+  var accTxt = function(j){ return stStats[j].acc == null ? "答對率無資料" : "答對率 " + Math.round(stStats[j].acc) + "%"; };
+  var summary = [];
+  summary.push("全體共 <b>" + players.length + "</b> 位玩家，<b>" + finishedAll.length +
+    "</b> 位完成（完成率 <b>" + completion + "%</b>）" +
+    (totals.length
+      ? "；已完成者平均總時間 <b>" + fmt(avgTotal) + " 秒</b>、中位數 <b>" + fmt(median) +
+        " 秒</b>，最快 <b>" + esc(fastest.player) + "（" + fmt(fastest.total) + " 秒）</b>、最慢 <b>" +
+        esc(slowest.player) + "（" + fmt(slowest.total) + " 秒）</b>，差距 <b>" +
+        fmt(slowest.total - fastest.total) + " 秒</b>。"
+      : "，目前尚無完成者，總時間統計待玩家完成後產生。"));
+  if(comparable){
+    summary.push("以平均耗時來看，<span class=\"good\">最強項目</span>是 <b>" + stageName(fastIdx) +
+      "</b>，平均 <b>" + fmt(stStats[fastIdx].avg) + " 秒</b>（" + accTxt(fastIdx) + "）；" +
+      "<span class=\"bad\">最弱項目</span>是 <b>" + stageName(slowIdx) + "</b>，平均 <b>" +
+      fmt(stStats[slowIdx].avg) + " 秒</b>（" + accTxt(slowIdx) + "），比最快階段平均多 <b>" +
+      fmt(stStats[slowIdx].avg - stStats[fastIdx].avg) + " 秒</b>。");
+  } else if(validIdx.length === 1){
+    summary.push("目前只有 <b>" + stageName(validIdx[0]) + "</b> 有完成資料（平均 <b>" +
+      fmt(stStats[validIdx[0]].avg) + " 秒</b>），資料不足以比較各階段優缺點。");
+  } else if(!validIdx.length){
+    summary.push("目前尚無任何階段的完成資料，無法分析全體優缺點。");
+  }
+  if(accHiIdx >= 0 && accLoIdx >= 0 && accHiIdx !== accLoIdx){
+    var accLine = "答對率最高的是 <b>" + stageName(accHiIdx) + "</b>（<b>" +
+      Math.round(stStats[accHiIdx].acc) + "%</b>），最低的是 <b>" + stageName(accLoIdx) +
+      "</b>（<b>" + Math.round(stStats[accLoIdx].acc) + "%</b>）。";
+    if(comparable && slowIdx === accLoIdx)
+      accLine += "<b>" + stageName(slowIdx) + "</b>同時是最慢且答對率最低，是優先加強項目。";
+    else if(comparable && fastIdx === accHiIdx)
+      accLine += "<b>" + stageName(fastIdx) + "</b>又快又準，是全體最穩定的優勢。";
+    summary.push(accLine);
+  }
+  if(comparable){
+    var weakAcc = stStats[slowIdx].acc;
+    summary.push("建議優先加強 <b>" + stageName(slowIdx) + "</b>：" +
+      (weakAcc != null && weakAcc < 70
+        ? "答對率偏低，先提升正確率、熟悉品牌線索，再追求速度。"
+        : weakAcc != null && weakAcc >= 85
+          ? "正確率不差，重點在縮短反應與操作時間。"
+          : "同時練習速度與正確率，可先求答對再逐步加快。"));
+  }
+  if(nLeft > 0 && completion < 60)
+    summary.push("完成率偏低且有 <b>" + nLeft + "</b> 位玩家中途離開，可留意是否卡在特定階段或時間不足。");
+  html += '<div class="ov-grid2">' +
+    '<div class="panel ov-box"><h4>📈 總時間分布</h4>' +
+    '<p class="ov-sub">已完成玩家總時間的區間分布，最高柱為人數最多的區間。</p>' + histHtml + "</div>" +
+    '<div class="panel ov-box"><h4>📝 全體優缺點小結</h4>' +
+    '<ul class="ov-summary">' + summary.map(function(s){ return "<li>" + s + "</li>"; }).join("") +
+    "</ul></div></div>";
+  box.innerHTML = html;
+}
+$("#btnOvRefresh").addEventListener("click", function(){
+  if(!LIVE.loggedIn || !LIVE.key) return;
+  OV.cache = {};
+  OV.dataLoaded = false;
+  loadOverviewSessions(true, true);
+});
 $("#btnLiveLogin").addEventListener("click", function(){
   var key = $("#livePassword").value.trim();
   if(!key){ liveMsg("⚠ 請先輸入管理密碼。"); $("#livePassword").focus(); return; }

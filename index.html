@@ -20,8 +20,8 @@
   color-scheme: dark;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(960px 520px at 50% -120px,#151b30 0,var(--bg) 62%) fixed,var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;overflow-x:clip;background:radial-gradient(960px 520px at 50% -120px,#151b30 0,var(--bg) 62%) fixed,var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 button,[role="button"],select,input,textarea{font-family:inherit}
 button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
 img{user-select:none;-webkit-user-drag:none}
@@ -80,10 +80,19 @@ img{user-select:none;-webkit-user-drag:none}
 .btn-start{width:100%;margin-top:14px;min-height:58px;font-size:18px}
 .entry-note{margin:14px 0 0;font-size:13px;color:var(--muted);line-height:1.7;text-align:center}
 @media(max-width:760px){
-  .entry{grid-template-columns:1fr}
-  .entry-qr{border-right:none;border-bottom:1px solid var(--line);padding:28px 20px}
-  .entry .qrbox{width:min(248px,78vw);height:min(248px,78vw)}
-  .entry-main{padding:26px 22px 28px}
+  .entry{grid-template-columns:minmax(0,1fr);width:100%;margin-inline:auto}
+  .entry-qr,.entry-main{min-width:0;width:100%}
+  .entry-qr{border-right:none;border-bottom:1px solid var(--line);padding:28px 20px;align-items:center;text-align:center}
+  .entry .qrbox{width:min(248px,100%);height:auto;aspect-ratio:1/1;margin-inline:auto}
+  .entry-qr .btn{margin-inline:auto}
+  .entry-main{padding:26px 22px 28px;text-align:center;align-items:center}
+  .entry-main .sub{max-width:34em;margin-inline:auto}
+  .steps{justify-content:center}
+  .field-label{text-align:center}
+  .name-row{width:100%;justify-content:center}
+  .name-row input{flex:1 1 180px;min-width:0;text-align:center}
+  .name-row .btn{flex:0 1 auto;margin-inline:auto}
+  .btn-start{width:100%}
 }
 
 /* ---------- stage cards ---------- */
@@ -134,6 +143,7 @@ img{user-select:none;-webkit-user-drag:none}
 .qrgrid{display:grid;grid-template-columns:1fr 240px;gap:22px;align-items:start}
 @media(max-width:680px){.qrgrid{grid-template-columns:1fr}}
 .qrbox{background:#fff;border-radius:14px;width:220px;height:220px;display:flex;align-items:center;justify-content:center;margin:0 auto}
+.qrbox img,.qrbox canvas{max-width:100%;height:auto;display:block;margin:auto}
 .qrbox .empty{color:#888;font-size:13px;text-align:center;padding:16px;line-height:1.6}
 .qr-url{width:100%;background:var(--bg2);border:1.5px solid var(--line);border-radius:12px;color:var(--ink);font-size:15px;padding:11px 14px;min-height:48px}
 .qr-url:focus{outline:2px solid var(--cyan);border-color:transparent}

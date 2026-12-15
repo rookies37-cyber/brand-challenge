@@ -177,15 +177,24 @@ table.data.live-table .stage-times{min-width:96px;font-size:12px}
 .pod.p1 .block{height:118px;background:linear-gradient(180deg,#ffe14d,var(--yellow))}
 .pod.p2 .block{height:84px;background:linear-gradient(180deg,#e8edf5,#aeb8c8)}
 .pod.p3 .block{height:62px;background:linear-gradient(180deg,#f0b27a,#c97b3d)}
-.rank-row{display:grid;grid-template-columns:36px minmax(64px,150px) 1fr 78px;gap:10px;align-items:center;padding:5px 0}
+.rank-row{display:grid;grid-template-columns:36px minmax(64px,170px) 1fr 78px 58px;gap:10px;align-items:center;padding:5px 0}
 .rank-row .rno{font-family:"Archivo Black",sans-serif;font-size:15px;text-align:right;color:var(--muted)}
 .rank-row.first .rno{color:var(--yellow)}
-.rank-row .rname{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.rank-row.r2 .rno{color:#aeb8c8}
+.rank-row.r3 .rno{color:#c97b3d}
+.rank-row .rname{font-weight:800;display:flex;align-items:center;gap:6px;min-width:0}
+.rank-row .rn-text{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.rank-row .session-tag{flex:none;padding:1px 8px;font-size:11px}
 .rank-row .rtime{font-family:Archivo,sans-serif;font-weight:800;text-align:right;white-space:nowrap}
+.rank-row .racc{font-family:Archivo,sans-serif;font-weight:800;text-align:right;white-space:nowrap;color:var(--green)}
+.rank-head{padding:0 0 4px;font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.06em}
+.rank-head .rno,.rank-head .rtime,.rank-head .racc{font-family:"Noto Sans TC",sans-serif;font-size:12px;color:var(--muted)}
+.rank-rest-head{margin:20px 0 8px;padding-top:16px;border-top:1px solid var(--line);font-size:15px;font-weight:900}
 .rank-track{background:var(--bg2);border:1px solid var(--line);border-radius:999px;height:18px;overflow:hidden;min-width:0}
 .rank-fill{height:100%;border-radius:999px;background:var(--cyan);min-width:3px}
 .rank-row.first .rank-fill{background:linear-gradient(90deg,var(--yellow),var(--orange))}
-.stack-row{display:grid;grid-template-columns:minmax(64px,150px) 1fr 78px;gap:10px;align-items:center;padding:5px 0}
+.stack-row{display:grid;grid-template-columns:36px minmax(64px,150px) 1fr 78px;gap:10px;align-items:center;padding:5px 0}
+.stack-row .rno{font-family:"Archivo Black",sans-serif;font-size:15px;text-align:right;color:var(--muted)}
 .stack-row .rname{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .stack-row .rtime{font-family:Archivo,sans-serif;font-weight:800;text-align:right;white-space:nowrap}
 .stack-track{display:flex;background:var(--bg2);border:1px solid var(--line);border-radius:999px;height:18px;overflow:hidden;min-width:0}
@@ -198,8 +207,9 @@ table.data.live-table .stage-times{min-width:96px;font-size:12px}
 .prog-track{background:var(--bg2);border:1px solid var(--line);border-radius:999px;height:14px;overflow:hidden;min-width:0}
 .prog-fill{height:100%;background:linear-gradient(90deg,var(--cyan),var(--green));border-radius:999px;min-width:0}
 @media(max-width:560px){
-  .rank-row{grid-template-columns:28px minmax(52px,92px) 1fr 66px;gap:7px}
-  .stack-row{grid-template-columns:minmax(52px,92px) 1fr 66px;gap:7px}
+  .rank-row{grid-template-columns:28px minmax(48px,88px) 1fr 62px 46px;gap:7px}
+  .rank-row .rtime,.rank-row .racc{font-size:13.5px}
+  .stack-row{grid-template-columns:28px minmax(48px,84px) 1fr 62px;gap:7px}
   .prog-row{grid-template-columns:minmax(52px,92px) 1fr auto;gap:7px}
   .pod .pname{font-size:14px}
 }
@@ -569,7 +579,7 @@ footer{border-top:1px solid var(--line);margin-top:54px;padding:22px 0 8px;color
       <button class="btn btn-ghost" id="btnToggleAdvanced" aria-expanded="false" aria-controls="advancedZone" disabled>顯示進階區 ▾</button>
     </div>
 
-    <div class="zone-head"><span class="no">LIVE</span><h3>即時進度區</h3><p>目前梯次資訊、即時進度與 Rank 視覺化、梯次總覽視覺化（梯次切換／前三名／優缺點分析）</p></div>
+    <div class="zone-head"><span class="no">LIVE</span><h3>即時進度區</h3><p>目前梯次資訊、即時進度與 Rank 視覺化、梯次總覽視覺化（梯次切換／前十名／優缺點分析）</p></div>
     <div id="liveZone">
     <div class="panel" id="livePanel" style="margin-bottom:20px;border-color:var(--pink)">
       <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:baseline">
@@ -595,7 +605,7 @@ footer{border-top:1px solid var(--line);margin-top:54px;padding:22px 0 8px;color
         <span style="flex:1"></span>
         <button class="btn btn-ghost sm" id="btnOvRefresh">↻ 重新整理梯次與資料</button>
       </div>
-      <p class="hint" style="margin-top:8px">試算表中所有梯次都在這裡：切換任一梯次（或全部梯次合併），看該梯次前三名表現，以及全體使用者在五個階段的優缺點項目分析。</p>
+      <p class="hint" style="margin-top:8px">試算表中所有梯次都在這裡：切換任一梯次（或全部梯次合併），看該梯次前十名表現，以及全體使用者在五個階段的優缺點項目分析。</p>
       <div class="ov-controls">
         <label for="ovSessionSelect">分析梯次</label>
         <select class="session-select" id="ovSessionSelect" aria-label="選擇要分析的梯次"></select>
@@ -650,7 +660,7 @@ footer{border-top:1px solid var(--line);margin-top:54px;padding:22px 0 8px;color
     <div class="sec-title"><span class="no">HOW</span><h2>成績怎麼彙整？</h2></div>
     <div class="panel">
       <p style="margin:0;line-height:2;color:var(--muted);font-size:15px">
-        1️⃣ 管理者投影本梯次 QR Code，玩家在同一時段掃描進場 → 2️⃣ 玩家輸入暱稱，點任一張玩法說明卡就直接開始，依序連續玩完五個階段 → 3️⃣ 全部完成後畫面會顯示總時間與各階段成績，並產生一組帶有<b style="color:var(--yellow)">梯次編號</b>的成績代碼，玩家把代碼交給管理者 → 4️⃣ 老師點頁面上方的<b style="color:var(--pink)">「管理者後台」</b>、輸入管理密碼，就能即時看到這一梯次各玩家的挑戰進度、總時間與名次排序（每 5 秒自動更新）；登入後的<b style="color:var(--cyan)">「梯次總覽」</b>可切換試算表中任一梯次（或全部合併），看各梯次前三名表現與全體使用者優缺點項目分析；成績依梯次分開存入試算表、不匯總。成績代碼也可貼進後台進階區彙整，做各階段平均時間等分析與 CSV 匯出。另外，每位玩家的開始、每階段完成、全部完成與中途離開都會分梯次寫入雲端試算表，備註欄以 JSON 記錄答對／總題數、答錯品牌清單、品牌快手各關秒數、五階段彙總與離開階段，可供後續研究分析。
+        1️⃣ 管理者投影本梯次 QR Code，玩家在同一時段掃描進場 → 2️⃣ 玩家輸入暱稱，點任一張玩法說明卡就直接開始，依序連續玩完五個階段 → 3️⃣ 全部完成後畫面會顯示總時間與各階段成績，並產生一組帶有<b style="color:var(--yellow)">梯次編號</b>的成績代碼，玩家把代碼交給管理者 → 4️⃣ 老師點頁面上方的<b style="color:var(--pink)">「管理者後台」</b>、輸入管理密碼，就能即時看到這一梯次各玩家的挑戰進度、總時間與名次排序（每 5 秒自動更新）；登入後的<b style="color:var(--cyan)">「梯次總覽」</b>可切換試算表中任一梯次（或全部合併），看各梯次前十名表現與全體使用者優缺點項目分析；成績依梯次分開存入試算表、不匯總。成績代碼也可貼進後台進階區彙整，做各階段平均時間等分析與 CSV 匯出。另外，每位玩家的開始、每階段完成、全部完成與中途離開都會分梯次寫入雲端試算表，備註欄以 JSON 記錄答對／總題數、答錯品牌清單、品牌快手各關秒數、五階段彙總與離開階段，可供後續研究分析。
       </p>
     </div>
     </div>
@@ -2445,18 +2455,42 @@ function aggregateLive(rows){
   });
   return players;
 }
-/* Rank 視覺化：頒獎台（1 置中最高、2 左、3 右）＋完成玩家名次長條
-   ＋五階段堆疊橫條＋挑戰中玩家階段進度條。players 已由 aggregateLive
-   排序（完成者在前、依總時間由快到慢）。 */
+/* Rank 視覺化：前三名頒獎台（1 置中最高、2 左、3 右）＋前十名名次長條
+   （名次、暱稱、總時間、答對率）＋前十名五階段堆疊橫條＋挑戰中玩家
+   階段進度條。players 已由 aggregateLive 排序（完成者在前、依總時間
+   由快到慢）；完成玩家不足十名時顯示實際人數。 */
 var STAGE_SHORT = ["快手", "記憶", "看 Logo", "色彩", "局部"];
 var STAGE_COLORS = ["var(--yellow)", "var(--pink)", "var(--cyan)", "var(--green)", "var(--orange)"];
+/* 名次長條列表（即時 Rank 前十名與梯次總覽第 4–10 名共用）：
+   items 為已依總時間排序的完成玩家，startRank 為第一列的名次（1 起算），
+   accFn(x) 回傳答對率（%）或 null，showSession 時在暱稱旁標梯次。 */
+function rankRowsHtml(items, startRank, accFn, showSession, scaleMax){
+  if(!items.length) return "";
+  var maxTotal = scaleMax || Math.max.apply(null, items.map(function(x){ return x.total; })) || 1;
+  var head = '<div class="rank-row rank-head"><span class="rno">名次</span>' +
+    '<span class="rname">暱稱</span><span></span>' +
+    '<span class="rtime">總時間</span><span class="racc">答對率</span></div>';
+  return head + items.map(function(x, i){
+    var rank = startRank + i;
+    var acc = accFn(x);
+    var pct = Math.max(2, x.total / maxTotal * 100);
+    return '<div class="rank-row' + (rank === 1 ? " first" : rank === 2 ? " r2" : rank === 3 ? " r3" : "") + '">' +
+      '<span class="rno">' + rank + '</span>' +
+      '<span class="rname" title="' + esc(x.player) + '"><span class="rn-text">' + esc(x.player) + '</span>' +
+        (showSession && x.session ? '<span class="session-tag">' + esc(x.session) + '</span>' : '') + '</span>' +
+      '<span class="rank-track"><span class="rank-fill" style="display:block;width:' + pct.toFixed(1) + '%"></span></span>' +
+      '<span class="rtime">' + fmt(x.total) + ' 秒</span>' +
+      '<span class="racc">' + (acc == null ? "—" : Math.round(acc) + "%") + '</span></div>';
+  }).join("");
+}
 function renderRankViz(players){
   var finished = players.filter(function(x){ return x.state === "finished" && x.total != null; });
   var playing = players.filter(function(x){ return x.state === "playing"; });
   var html = '<div class="rankviz">';
   if(!finished.length){
-    html += '<div class="panel"><h4>🏆 Rank 視覺化</h4><div class="empty-note">尚無完成玩家。玩家玩完五階段後，這裡會出現前三名頒獎台、名次長條圖與五階段時間堆疊圖。</div></div>';
+    html += '<div class="panel"><h4>🏆 Rank 視覺化</h4><div class="empty-note">尚無完成玩家。玩家玩完五階段後，這裡會出現前三名頒獎台、前十名名次長條圖與五階段時間堆疊圖。</div></div>';
   } else {
+    var top10 = finished.slice(0, 10);
     /* 頒獎台 */
     var medals = ["🥇", "🥈", "🥉"];
     var podOrder = [1, 0, 2].filter(function(i){ return finished[i]; });
@@ -2468,20 +2502,15 @@ function renderRankViz(players){
           '<div class="ptime">' + fmt(x.total) + ' 秒</div>' +
           '<div class="block">' + (i + 1) + '</div></div>';
       }).join("") + '</div></div>';
-    /* 名次長條圖 */
-    var maxTotal = Math.max.apply(null, finished.map(function(x){ return x.total; })) || 1;
-    html += '<div class="panel"><h4>📊 名次長條圖（總時間，越短越快）</h4>' +
-      finished.map(function(x, i){
-        var pct = Math.max(2, x.total / maxTotal * 100);
-        return '<div class="rank-row' + (i === 0 ? " first" : "") + '">' +
-          '<span class="rno">' + (i + 1) + '</span>' +
-          '<span class="rname" title="' + esc(x.player) + '">' + esc(x.player) + '</span>' +
-          '<span class="rank-track"><span class="rank-fill" style="display:block;width:' + pct.toFixed(1) + '%"></span></span>' +
-          '<span class="rtime">' + fmt(x.total) + ' 秒</span></div>';
-      }).join("") + '</div>';
-    /* 五階段堆疊橫條 */
-    html += '<div class="panel"><h4>🧩 五階段時間堆疊（每段為該階段秒數）</h4>' +
-      finished.map(function(x){
+    /* 前十名名次長條圖（名次、暱稱、總時間、答對率） */
+    html += '<div class="panel"><h4>📊 前十名名次長條圖（總時間，越短越快）</h4>' +
+      rankRowsHtml(top10, 1, function(x){ return x.accuracy; }, false) +
+      (finished.length > 10
+        ? '<p class="hint">共 ' + finished.length + ' 位玩家完成，顯示前十名；完整名次見下方表格。</p>'
+        : "") + '</div>';
+    /* 前十名五階段堆疊橫條 */
+    html += '<div class="panel"><h4>🧩 前十名五階段時間堆疊（每段為該階段秒數）</h4>' +
+      top10.map(function(x, xi){
         var sum = x.stageSecs.reduce(function(a, t){ return a + (t || 0); }, 0) || x.total || 1;
         var segs = x.stageSecs.map(function(t, i){
           if(t == null) return "";
@@ -2489,6 +2518,7 @@ function renderRankViz(players){
           return '<span class="stack-seg" title="第 ' + (i + 1) + ' 階段 ' + STAGE_SHORT[i] + '：' + fmt(t) + ' 秒" style="width:' + pct.toFixed(1) + '%;background:' + STAGE_COLORS[i] + '"></span>';
         }).join("");
         return '<div class="stack-row">' +
+          '<span class="rno">' + (xi + 1) + '</span>' +
           '<span class="rname" title="' + esc(x.player) + '">' + esc(x.player) + '</span>' +
           '<span class="stack-track">' + segs + '</span>' +
           '<span class="rtime">' + fmt(x.total) + ' 秒</span></div>';
@@ -2563,7 +2593,7 @@ function renderLive(rows){
      解析時也相容物件清單／rows 內含 session 等格式）。
    - 切換梯次以 GET ?key=&session=梯次編號 讀該梯次 rows；
      「全部梯次合併」逐梯次讀取後合併（同暱稱在不同梯次分開計算）。
-   - 顯示前三名（頒獎台＋總時間＋五階段秒數堆疊條與條列＋答對率）與
+   - 顯示前十名（前三名頒獎台＋細節卡、第 4–10 名名次列表）與
      全體優缺點分析（五階段平均耗時／答對率、完成率、平均／最快／最慢
      總時間、總時間分布、文字小結）。未登入不顯示，前台不出現。 */
 var OV = { sessions: [], selected: null, cache: {}, loadedList: false,
@@ -2582,7 +2612,7 @@ function resetOverview(){
   var tabs = $("#ovTabs"); if(tabs) tabs.innerHTML = "";
   ovMsg("");
   var body = $("#ovBody");
-  if(body) body.innerHTML = '<div class="empty-note">登入後，這裡會列出試算表中所有梯次，可逐一切換看前三名與全體優缺點分析。</div>';
+  if(body) body.innerHTML = '<div class="empty-note">登入後，這裡會列出試算表中所有梯次，可逐一切換看前十名與全體優缺點分析。</div>';
 }
 function onLiveLoginSuccess(isLogin){
   var panel = $("#overviewPanel");
@@ -2761,7 +2791,7 @@ function renderOverview(players, sel, failed){
   if(!players.length){
     box.innerHTML = scopeHead + '<div class="empty-note">' +
       (sel === "ALL"
-        ? "所有梯次目前都還沒有玩家資料。<br/>玩家掃描玩家 QR Code 開始挑戰後，這裡就會出現前三名與全體優缺點分析。"
+        ? "所有梯次目前都還沒有玩家資料。<br/>玩家掃描玩家 QR Code 開始挑戰後，這裡就會出現前十名與全體優缺點分析。"
         : "梯次 " + esc(sel) + " 目前還沒有玩家資料。<br/>這一梯次的玩家開始挑戰後，按「重新整理梯次與資料」即可看到分析；也可以切換其他梯次查看。") +
       "</div>";
     return;
@@ -2796,11 +2826,11 @@ function renderOverview(players, sel, failed){
     return '<div class="kpi ' + (k.cls || "") + '"><div class="v">' + k.v + '</div><div class="k">' + k.k + "</div></div>";
   }).join("") + "</div>";
 
-  /* ----- 前三名表現 ----- */
-  html += '<div class="panel ov-box"><h4>🏆 前三名表現</h4>' +
-    '<p class="ov-sub">依已完成玩家的總時間排名；每張卡顯示總時間、答對率、五階段秒數堆疊條與各階段秒數／答對率。</p>';
+  /* ----- 前十名表現：前三名頒獎台＋細節卡，第 4–10 名名次列表 ----- */
+  html += '<div class="panel ov-box"><h4>🏆 前十名表現</h4>' +
+    '<p class="ov-sub">依已完成玩家的總時間排名：前三名顯示頒獎台與細節卡（總時間、答對率、五階段秒數堆疊條與各階段秒數／答對率），第 4–10 名列出名次、暱稱、總時間與答對率。</p>';
   if(!finished.length){
-    html += '<div class="empty-note">尚無完成玩家。玩家玩完五個階段後，這裡會出現前三名頒獎台與各階段表現。</div>';
+    html += '<div class="empty-note">尚無完成玩家。玩家玩完五個階段後，這裡會出現前三名頒獎台與前十名表現。</div>';
   } else {
     var top3 = finished.slice(0, 3);
     var medals = ["🥇", "🥈", "🥉"];
@@ -2836,8 +2866,17 @@ function renderOverview(players, sel, failed){
         '<div class="stack-track">' + segs + "</div>" +
         '<div class="top3-stages">' + stageRows + "</div></div>";
     }).join("") + "</div>";
-    if(finished.length < 3)
-      html += '<p class="hint">目前只有 ' + finished.length + ' 位玩家完成，先顯示已完成者的表現。</p>';
+    /* 第 4–10 名：名次長條列表（暱稱、總時間、答對率） */
+    var rest = finished.slice(3, 10);
+    if(rest.length){
+      var top10Max = finished[Math.min(10, finished.length) - 1].total;
+      html += '<div class="rank-rest-head">第 4–' + (3 + rest.length) + ' 名</div>' +
+        rankRowsHtml(rest, 4, ovPlayerAcc, sel === "ALL", top10Max);
+    }
+    if(finished.length > 10)
+      html += '<p class="hint">共 ' + finished.length + ' 位玩家完成，顯示前十名。</p>';
+    else if(finished.length < 10)
+      html += '<p class="hint">目前共 ' + finished.length + ' 位玩家完成，顯示全部 ' + finished.length + ' 名。</p>';
   }
   html += "</div>";
 

@@ -213,6 +213,27 @@ table.data.live-table .stage-times{min-width:96px;font-size:12px}
   .prog-row{grid-template-columns:minmax(52px,92px) 1fr auto;gap:7px}
   .pod .pname{font-size:14px}
 }
+/* 五階段各自前三名排名欄位（即時進度與梯次總覽共用） */
+.stage-rank-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+@media(max-width:1080px){.stage-rank-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:720px){.stage-rank-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:460px){.stage-rank-grid{grid-template-columns:1fr}}
+.stage-rank-col{background:var(--panel2);border:1.5px solid var(--line);border-radius:14px;padding:14px;min-width:0}
+.stage-rank-col h5{margin:0 0 10px;font-size:14.5px;font-weight:900;display:flex;align-items:center;gap:7px}
+.stage-rank-col h5 i{display:inline-block;width:12px;height:12px;border-radius:3px;flex:none}
+.sr-row{display:grid;grid-template-columns:26px 1fr auto;gap:4px 8px;align-items:baseline;padding:7px 0;border-top:1px solid var(--line)}
+.sr-row:first-of-type{border-top:none;padding-top:0}
+.sr-no{font-family:"Archivo Black",sans-serif;font-size:15px;text-align:center;color:var(--muted)}
+.sr-row.r1 .sr-no{color:var(--yellow)}
+.sr-row.r2 .sr-no{color:#aeb8c8}
+.sr-row.r3 .sr-no{color:#c97b3d}
+.sr-name{font-weight:800;min-width:0;display:flex;align-items:center;gap:6px}
+.sr-name .rn-text{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.sr-name .session-tag{flex:none;padding:1px 7px;font-size:10.5px}
+.sr-sec{font-family:Archivo,sans-serif;font-weight:800;white-space:nowrap;text-align:right}
+.sr-acc{grid-column:2/4;color:var(--muted);font-size:12.5px;font-weight:700}
+.sr-acc b{color:var(--green);font-family:Archivo,sans-serif}
+.sr-empty{color:var(--muted);font-size:13px;font-weight:700;line-height:1.7}
 /* ---------- 梯次總覽視覺化（登入後，試算表資料） ---------- */
 .ov-controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
 .ov-controls label{font-size:13px;font-weight:800;color:var(--muted);letter-spacing:.08em}
@@ -579,13 +600,13 @@ footer{border-top:1px solid var(--line);margin-top:54px;padding:22px 0 8px;color
       <button class="btn btn-ghost" id="btnToggleAdvanced" aria-expanded="false" aria-controls="advancedZone" disabled>顯示進階區 ▾</button>
     </div>
 
-    <div class="zone-head"><span class="no">LIVE</span><h3>即時進度區</h3><p>目前梯次資訊、即時進度與 Rank 視覺化、梯次總覽視覺化（梯次切換／前十名／優缺點分析）</p></div>
+    <div class="zone-head"><span class="no">LIVE</span><h3>即時進度區</h3><p>目前梯次資訊、即時進度與 Rank 視覺化、梯次總覽視覺化（梯次切換／總成績前十名／五階段各前三名／優缺點分析）</p></div>
     <div id="liveZone">
     <div class="panel" id="livePanel" style="margin-bottom:20px;border-color:var(--pink)">
       <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:baseline">
         <h3 style="margin:0;font-size:20px;font-weight:900">📡 即時進度</h3>
         <span id="liveSessionInfo" style="display:none"><span style="font-size:13.5px;color:var(--muted)" id="liveSessionLabel">—</span>
-        <span class="js-session-remaining" style="font-size:13.5px">剩餘約 120 分鐘</span></span>
+        <span class="js-session-remaining" style="font-size:13.5px">剩餘約 180 分鐘</span></span>
       </div>
       <p class="hint" style="margin-top:8px">輸入管理密碼登入後，讀取這一梯次在試算表中的即時紀錄（依梯次分開、不匯總），每 5 秒自動更新：各玩家挑戰中第幾階段／已完成／已離開、各階段秒數、總時間與依總時間的名次排序。</p>
       <div class="live-login">
@@ -605,7 +626,7 @@ footer{border-top:1px solid var(--line);margin-top:54px;padding:22px 0 8px;color
         <span style="flex:1"></span>
         <button class="btn btn-ghost sm" id="btnOvRefresh">↻ 重新整理梯次與資料</button>
       </div>
-      <p class="hint" style="margin-top:8px">試算表中所有梯次都在這裡：切換任一梯次（或全部梯次合併），看該梯次前十名表現，以及全體使用者在五個階段的優缺點項目分析。</p>
+      <p class="hint" style="margin-top:8px">試算表中所有梯次都在這裡：切換任一梯次（或全部梯次合併），看該梯次總成績前十名、五階段各自前三名，以及全體使用者在五個階段的優缺點項目分析。</p>
       <div class="ov-controls">
         <label for="ovSessionSelect">分析梯次</label>
         <select class="session-select" id="ovSessionSelect" aria-label="選擇要分析的梯次"></select>
@@ -640,7 +661,7 @@ footer{border-top:1px solid var(--line);margin-top:54px;padding:22px 0 8px;color
     <div class="panel">
       <div class="session-info">
         <span class="sid js-session-id">—</span>
-        <span class="stime">梯次開始：<span class="js-session-time">—</span> · <span class="js-session-remaining">剩餘約 120 分鐘</span><br/>每梯次有效 2 小時，滿 2 小時自動換新梯次並更新 QR Code；也可按「開啟新梯次」提前換。每梯次成績分開存檔。</span>
+        <span class="stime">梯次開始：<span class="js-session-time">—</span> · <span class="js-session-remaining">剩餘約 180 分鐘</span><br/>每梯次有效 3 小時：3 小時內進場遊玩的玩家都在同一個梯次，成績都記錄在該梯次；滿 3 小時自動換新梯次並更新 QR Code，也可按「開啟新梯次」提前換。每梯次成績分開存檔。</span>
       </div>
       <div class="qrgrid">
         <div>
@@ -660,7 +681,7 @@ footer{border-top:1px solid var(--line);margin-top:54px;padding:22px 0 8px;color
     <div class="sec-title"><span class="no">HOW</span><h2>成績怎麼彙整？</h2></div>
     <div class="panel">
       <p style="margin:0;line-height:2;color:var(--muted);font-size:15px">
-        1️⃣ 管理者投影本梯次 QR Code，玩家在同一時段掃描進場 → 2️⃣ 玩家輸入暱稱，點任一張玩法說明卡就直接開始，依序連續玩完五個階段 → 3️⃣ 全部完成後畫面會顯示總時間與各階段成績，並產生一組帶有<b style="color:var(--yellow)">梯次編號</b>的成績代碼，玩家把代碼交給管理者 → 4️⃣ 老師點頁面上方的<b style="color:var(--pink)">「管理者後台」</b>、輸入管理密碼，就能即時看到這一梯次各玩家的挑戰進度、總時間與名次排序（每 5 秒自動更新）；登入後的<b style="color:var(--cyan)">「梯次總覽」</b>可切換試算表中任一梯次（或全部合併），看各梯次前十名表現與全體使用者優缺點項目分析；成績依梯次分開存入試算表、不匯總。成績代碼也可貼進後台進階區彙整，做各階段平均時間等分析與 CSV 匯出。另外，每位玩家的開始、每階段完成、全部完成與中途離開都會分梯次寫入雲端試算表，備註欄以 JSON 記錄答對／總題數、答錯品牌清單、品牌快手各關秒數、五階段彙總與離開階段，可供後續研究分析。
+        1️⃣ 管理者投影本梯次 QR Code，玩家在同一時段掃描進場 → 2️⃣ 玩家輸入暱稱，點任一張玩法說明卡就直接開始，依序連續玩完五個階段 → 3️⃣ 全部完成後畫面會顯示總時間與各階段成績，並產生一組帶有<b style="color:var(--yellow)">梯次編號</b>的成績代碼，玩家把代碼交給管理者 → 4️⃣ 老師點頁面上方的<b style="color:var(--pink)">「管理者後台」</b>、輸入管理密碼，就能即時看到這一梯次各玩家的挑戰進度、總時間與名次排序（每 5 秒自動更新）；登入後的<b style="color:var(--cyan)">「梯次總覽」</b>可切換試算表中任一梯次（或全部合併），看各梯次總成績前十名、五階段各自前三名與全體使用者優缺點項目分析；成績依梯次分開存入試算表、不匯總。成績代碼也可貼進後台進階區彙整，做各階段平均時間等分析與 CSV 匯出。另外，每位玩家的開始、每階段完成、全部完成與中途離開都會分梯次寫入雲端試算表，備註欄以 JSON 記錄答對／總題數、答錯品牌清單、品牌快手各關秒數、五階段彙總與離開階段，可供後續研究分析。
       </p>
     </div>
     </div>
@@ -808,8 +829,8 @@ $("#navAdmin").addEventListener("click", function(){ if(typeof leaveRun==="funct
 
 /* ================= session (梯次) =================
    QR Code 的用途：讓同一梯次的玩家在同一時段掃描同一個 QR Code 進場。
-   - 每個梯次有效 2 小時，從梯次建立（開啟頁面產生新梯次、或按「開啟新梯次」）
-     起算；滿 2 小時老師頁自動換新梯次：新編號、玩家 QR 同步更新、
+   - 每個梯次有效 3 小時，從梯次建立（開啟頁面產生新梯次、或按「開啟新梯次」）
+     起算；滿 3 小時老師頁自動換新梯次：新編號、玩家 QR 同步更新、
      首頁梯次資訊更新，不需重新整理頁面。剩餘 10 分鐘內以醒目顏色提示。
    - 玩家以 ?s=梯次編號 進入後，該梯次固定在玩家頁面不自動輪替；即使老師端
      已換新梯次，玩家進行中的遊戲與成績仍送回原梯次。
@@ -837,7 +858,7 @@ function paramFromUrl(name){
 var ENTRY_SESSION = paramFromUrl("s");          // 玩家 QR Code 帶入的梯次（?s=…）
 var ADMIN_ENTRY_SESSION = paramFromUrl("admin");// 後台連結帶入並鎖定的梯次（?admin=…，舊連結相容）
 var CURRENT_SESSION = ENTRY_SESSION || ADMIN_ENTRY_SESSION || genSessionId();
-var SESSION_DURATION_MS = 2 * 60 * 60 * 1000;  // 每梯次有效 2 小時
+var SESSION_DURATION_MS = 3 * 60 * 60 * 1000;  // 每梯次有效 3 小時
 var SESSION_WARN_MS = 10 * 60 * 1000;          // 剩餘 10 分鐘內醒目提示
 /* 梯次編號內含建立日期時間（SYYYYMMDD-HHMM-XXXX）；玩家／鎖定後台由 QR 進入時，
    以此推算該梯次的開始時間與剩餘時間（精確到分鐘）。 */
@@ -1015,7 +1036,7 @@ function updateSessionDisplays(){
   updateSessionClock();
 }
 /* 梯次倒數：首頁目前梯次區顯示開始時間與剩餘時間（分鐘）；
-   剩餘 10 分鐘內醒目提示；老師頁滿 2 小時自動換新梯次，
+   剩餘 10 分鐘內醒目提示；老師頁滿 3 小時自動換新梯次，
    玩家／鎖定後台頁面固定原梯次、不輪替。 */
 function updateSessionClock(){
   var remMs = SESSION_STARTED_AT + SESSION_DURATION_MS - Date.now();
@@ -1026,16 +1047,16 @@ function updateSessionClock(){
   var txt;
   if(ENTRY_SESSION){
     txt = remMs <= 0
-      ? "本梯次已滿 2 小時 · 本頁固定此梯次，成績仍送回此梯次"
+      ? "本梯次已滿 3 小時 · 本頁固定此梯次，成績仍送回此梯次"
       : "剩餘約 " + mins + " 分鐘 · 本頁固定此梯次，不自動換梯次";
   } else if(ADMIN_ENTRY_SESSION){
     txt = remMs <= 0
-      ? "本梯次已滿 2 小時 · 後台仍鎖定此梯次，不自動跳到新梯次"
+      ? "本梯次已滿 3 小時 · 後台仍鎖定此梯次，不自動跳到新梯次"
       : "剩餘約 " + mins + " 分鐘 · 後台鎖定此梯次，不自動跳到新梯次";
   } else {
     txt = warn
       ? "⚠ 剩餘約 " + mins + " 分鐘，即將自動換新梯次"
-      : "剩餘約 " + mins + " 分鐘 · 滿 2 小時自動換新梯次";
+      : "剩餘約 " + mins + " 分鐘 · 滿 3 小時自動換新梯次";
   }
   document.querySelectorAll(".js-session-remaining").forEach(function(el){
     el.textContent = txt;
@@ -1058,13 +1079,13 @@ function renewSession(auto){
   updateSessionDisplays();
   if(typeof renderAdmin === "function") renderAdmin();
   if(typeof fetchLive === "function") fetchLive(false);
-  toast(auto ? "已滿 2 小時，自動換新梯次：" + CURRENT_SESSION
+  toast(auto ? "已滿 3 小時，自動換新梯次：" + CURRENT_SESSION
              : "已開啟新梯次：" + CURRENT_SESSION);
 }
 document.querySelectorAll("[data-newsession]").forEach(function(b){
   b.addEventListener("click", function(){ renewSession(false); });
 });
-/* 每秒檢查倒數與是否滿 2 小時；分頁切回前景時立即檢查（背景計時器會被節流） */
+/* 每秒檢查倒數與是否滿 3 小時；分頁切回前景時立即檢查（背景計時器會被節流） */
 setInterval(updateSessionClock, 1000);
 document.addEventListener("visibilitychange", function(){
   if(!document.hidden) updateSessionClock();
@@ -1219,7 +1240,7 @@ function currentStageProgress(){
 }
 function startRun(){
   stopGame();
-  /* 進行中的遊戲固定在開始時的梯次：即使老師端滿 2 小時換了新梯次，
+  /* 進行中的遊戲固定在開始時的梯次：即使老師端滿 3 小時換了新梯次，
      本局的階段／完成／離開事件與成績代碼仍送回原梯次。 */
   RUN = { name: playerName(), idx: 0, stages: [], details: [], w: [], ending: false,
           session: CURRENT_SESSION,
@@ -2122,7 +2143,7 @@ function renderSessionBar(){
       '<label for="sessionFilter" style="font-size:13px;font-weight:800;color:var(--muted);letter-spacing:.08em">分析範圍</label>'+
       '<select class="session-select" id="sessionFilter">'+opts+"</select>"+
       (ADMIN_FILTER!=="ALL" ? '<button class="btn btn-ghost sm" data-sfilter="ALL">↩ 回到全部梯次合併</button>' : "")+
-      '<span style="font-size:13px;color:var(--muted)">目前頁面梯次：<b style="color:var(--yellow)">'+CURRENT_SESSION+'</b>'+(isSessionLocked()?"（本頁固定此梯次，不自動換梯次）":"（每梯次有效 2 小時，滿 2 小時自動換新梯次；也可按「開啟新梯次」提前換）")+'</span>'+
+      '<span style="font-size:13px;color:var(--muted)">目前頁面梯次：<b style="color:var(--yellow)">'+CURRENT_SESSION+'</b>'+(isSessionLocked()?"（本頁固定此梯次，不自動換梯次）":"（每梯次有效 3 小時，3 小時內進場的玩家都在同一梯次、成績記在該梯次；滿 3 小時自動換新梯次，也可按「開啟新梯次」提前換）")+'</span>'+
     "</div>"+
     '<div class="panel" style="padding:8px 16px;overflow-x:auto"><table class="data"><tr><th>梯次</th><th>人次</th><th>最快玩家（完成者）</th><th>平均總時間（完成者）</th><th>操作</th></tr>'+rows+"</table></div>"+
     '<p class="hint">研究留存建議：每一梯次結束後，按該梯次的「匯出 CSV」把檔案分開存檔；之後要跨梯次綜合觀察時，再把各梯次的代碼一起貼上彙整、切到「全部梯次合併」即可。</p>';
@@ -2315,8 +2336,8 @@ function updateLiveSessionLabel(){
   var el = $("#liveSessionLabel");
   if(!el) return;
   el.innerHTML = ADMIN_ENTRY_SESSION
-    ? '鎖定梯次：<b style="color:var(--yellow)">' + esc(ADMIN_ENTRY_SESSION) + '</b>（由後台連結進入，只看這一梯次，不與其他梯次匯總；滿 2 小時也不自動跳到新梯次）'
-    : '目前梯次：<b style="color:var(--yellow)">' + esc(CURRENT_SESSION) + '</b>（跟隨目前梯次；滿 2 小時自動換新梯次後，自動切換讀取新梯次）';
+    ? '鎖定梯次：<b style="color:var(--yellow)">' + esc(ADMIN_ENTRY_SESSION) + '</b>（由後台連結進入，只看這一梯次，不與其他梯次匯總；滿 3 小時也不自動跳到新梯次）'
+    : '目前梯次：<b style="color:var(--yellow)">' + esc(CURRENT_SESSION) + '</b>（跟隨目前梯次；滿 3 小時自動換新梯次後，自動切換讀取新梯次）';
 }
 function liveMsg(t){ var el = $("#liveMsg"); if(el) el.textContent = t; }
 /* 後台分區：即時進度區預設顯示；進階區（成績代碼彙整／貼上代碼／
@@ -2483,18 +2504,43 @@ function rankRowsHtml(items, startRank, accFn, showSession, scaleMax){
       '<span class="racc">' + (acc == null ? "—" : Math.round(acc) + "%") + '</span></div>';
   }).join("");
 }
+/* 五階段各自前三名：每階段一個欄位，計入已完成該階段的玩家
+   （不需五階段全完成），依該階段秒數由快到慢，顯示名次、暱稱、
+   階段秒數與該階段答對率；總成績欄位才顯示前十名。
+   showSession 時（全部梯次合併）在暱稱旁標梯次。 */
+function stageRankHtml(players, showSession){
+  var medals = ["🥇", "🥈", "🥉"];
+  var cols = STAGE_ORDER.map(function(mode, j){
+    var done = players.filter(function(x){ return x.stageSecs && x.stageSecs[j] != null; })
+      .sort(function(a, b){ return a.stageSecs[j] - b.stageSecs[j]; })
+      .slice(0, 3);
+    var rows = done.length ? done.map(function(x, i){
+      var sa = x.stageAcc ? x.stageAcc[j] : null;
+      return '<div class="sr-row r' + (i + 1) + '">' +
+        '<span class="sr-no" title="第 ' + (i + 1) + ' 名">' + medals[i] + '</span>' +
+        '<span class="sr-name" title="' + esc(x.player) + '"><span class="rn-text">' + esc(x.player) + '</span>' +
+          (showSession && x.session ? '<span class="session-tag">' + esc(x.session) + '</span>' : '') + '</span>' +
+        '<span class="sr-sec">' + fmt(x.stageSecs[j]) + ' 秒</span>' +
+        '<span class="sr-acc">第 ' + (i + 1) + ' 名 · 答對率 <b>' +
+          (sa == null ? "—" : Math.round(sa) + "%") + '</b></span></div>';
+    }).join("") : '<div class="sr-empty">尚無完成此階段的玩家</div>';
+    return '<div class="stage-rank-col"><h5><i style="background:' + STAGE_COLORS[j] + '"></i>' +
+      '第 ' + (j + 1) + ' 階段 · ' + MODES[mode].name + '</h5>' + rows + '</div>';
+  }).join("");
+  return '<div class="stage-rank-grid">' + cols + '</div>';
+}
 function renderRankViz(players){
   var finished = players.filter(function(x){ return x.state === "finished" && x.total != null; });
   var playing = players.filter(function(x){ return x.state === "playing"; });
   var html = '<div class="rankviz">';
   if(!finished.length){
-    html += '<div class="panel"><h4>🏆 Rank 視覺化</h4><div class="empty-note">尚無完成玩家。玩家玩完五階段後，這裡會出現前三名頒獎台、前十名名次長條圖與五階段時間堆疊圖。</div></div>';
+    html += '<div class="panel"><h4>🏆 總成績 Rank 視覺化（前十名）</h4><div class="empty-note">尚無完成全部五階段的玩家。玩家玩完五階段後，這裡會出現總成績前三名頒獎台與前十名名次長條圖；各階段前三名見下方欄位，完成該階段即列入。</div></div>';
   } else {
     var top10 = finished.slice(0, 10);
     /* 頒獎台 */
     var medals = ["🥇", "🥈", "🥉"];
     var podOrder = [1, 0, 2].filter(function(i){ return finished[i]; });
-    html += '<div class="panel"><h4>🏆 前三名頒獎台</h4><div class="podium">' +
+    html += '<div class="panel"><h4>🏆 總成績前三名頒獎台</h4><div class="podium">' +
       podOrder.map(function(i){
         var x = finished[i];
         return '<div class="pod p' + (i + 1) + '"><div class="medal">' + medals[i] + '</div>' +
@@ -2503,7 +2549,7 @@ function renderRankViz(players){
           '<div class="block">' + (i + 1) + '</div></div>';
       }).join("") + '</div></div>';
     /* 前十名名次長條圖（名次、暱稱、總時間、答對率） */
-    html += '<div class="panel"><h4>📊 前十名名次長條圖（總時間，越短越快）</h4>' +
+    html += '<div class="panel"><h4>📊 總成績前十名名次長條圖（總時間，越短越快）</h4>' +
       rankRowsHtml(top10, 1, function(x){ return x.accuracy; }, false) +
       (finished.length > 10
         ? '<p class="hint">共 ' + finished.length + ' 位玩家完成，顯示前十名；完整名次見下方表格。</p>'
@@ -2527,6 +2573,10 @@ function renderRankViz(players){
         return '<span><i style="background:' + STAGE_COLORS[i] + '"></i>第 ' + (i + 1) + ' 階段 · ' + n + '</span>';
       }).join("") + '</div></div>';
   }
+  /* 五階段各自前三名（每階段一欄；總成績才顯示前十名） */
+  html += '<div class="panel"><h4>🎯 五階段各自前三名</h4>' +
+    '<p class="hint" style="margin:0 0 12px">每階段完成後即列入該階段排名，依該階段秒數由快到慢；總成績欄位才顯示到前十名。</p>' +
+    stageRankHtml(players, false) + '</div>';
   /* 挑戰中進度條 */
   if(playing.length){
     html += '<div class="panel"><h4>⏳ 挑戰中玩家進度</h4>' +
@@ -2827,7 +2877,7 @@ function renderOverview(players, sel, failed){
   }).join("") + "</div>";
 
   /* ----- 前十名表現：前三名頒獎台＋細節卡，第 4–10 名名次列表 ----- */
-  html += '<div class="panel ov-box"><h4>🏆 前十名表現</h4>' +
+  html += '<div class="panel ov-box"><h4>🏆 總成績前十名表現</h4>' +
     '<p class="ov-sub">依已完成玩家的總時間排名：前三名顯示頒獎台與細節卡（總時間、答對率、五階段秒數堆疊條與各階段秒數／答對率），第 4–10 名列出名次、暱稱、總時間與答對率。</p>';
   if(!finished.length){
     html += '<div class="empty-note">尚無完成玩家。玩家玩完五個階段後，這裡會出現前三名頒獎台與前十名表現。</div>';
@@ -2879,6 +2929,11 @@ function renderOverview(players, sel, failed){
       html += '<p class="hint">目前共 ' + finished.length + ' 位玩家完成，顯示全部 ' + finished.length + ' 名。</p>';
   }
   html += "</div>";
+
+  /* ----- 五階段各自前三名（每階段一欄；總成績才顯示前十名） ----- */
+  html += '<div class="panel ov-box"><h4>🎯 五階段各自前三名</h4>' +
+    '<p class="ov-sub">每階段一個排名欄位，計入已完成該階段的玩家，依該階段秒數由快到慢，顯示名次、暱稱、階段秒數與答對率；只有總成績欄位顯示到前十名。</p>' +
+    stageRankHtml(players, sel === "ALL") + "</div>";
 
   /* ----- 全體優缺點：五階段平均耗時與答對率 ----- */
   var stStats = STAGE_ORDER.map(function(){ return { sum: 0, cnt: 0, accSum: 0, accCnt: 0 }; });

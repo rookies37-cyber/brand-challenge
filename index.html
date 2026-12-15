@@ -214,27 +214,34 @@ table.data.live-table .stage-times{min-width:96px;font-size:12px}
   .prog-row{grid-template-columns:minmax(52px,92px) 1fr auto;gap:7px}
   .pod .pname{font-size:14px}
 }
-/* 五階段各自前三名排名欄位（即時進度與梯次總覽共用） */
-.stage-rank-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
-@media(max-width:1080px){.stage-rank-grid{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:720px){.stage-rank-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:460px){.stage-rank-grid{grid-template-columns:1fr}}
-.stage-rank-col{background:var(--panel2);border:1.5px solid var(--line);border-radius:14px;padding:14px;min-width:0}
-.stage-rank-col h5{margin:0 0 10px;font-size:14.5px;font-weight:900;display:flex;align-items:center;gap:7px}
-.stage-rank-col h5 i{display:inline-block;width:12px;height:12px;border-radius:3px;flex:none}
-.sr-row{display:grid;grid-template-columns:26px 1fr auto;gap:4px 8px;align-items:baseline;padding:7px 0;border-top:1px solid var(--line)}
-.sr-row:first-of-type{border-top:none;padding-top:0}
-.sr-no{font-family:"Archivo Black",sans-serif;font-size:15px;text-align:center;color:var(--muted)}
-.sr-row.r1 .sr-no{color:var(--yellow)}
-.sr-row.r2 .sr-no{color:#aeb8c8}
-.sr-row.r3 .sr-no{color:#c97b3d}
-.sr-name{font-weight:800;min-width:0;display:flex;align-items:center;gap:6px}
-.sr-name .rn-text{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.sr-name .session-tag{flex:none;padding:1px 7px;font-size:10.5px}
-.sr-sec{font-family:Archivo,sans-serif;font-weight:800;white-space:nowrap;text-align:right}
-.sr-acc{grid-column:2/4;color:var(--muted);font-size:12.5px;font-weight:700}
-.sr-acc b{color:var(--green);font-family:Archivo,sans-serif}
-.sr-empty{color:var(--muted);font-size:13px;font-weight:700;line-height:1.7}
+/* 五階段各自前三名長條圖（即時進度與梯次總覽共用）：
+   每階段一張較大卡片，前三名各一條橫向長條，長條越長代表越快
+   （以該階段最快者為滿格、依秒數反比縮放）；名字放大、完整換行不截斷。 */
+.stage-rank-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:980px){.stage-rank-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.stage-rank-grid{grid-template-columns:minmax(0,1fr)}}
+.stage-rank-col{background:var(--panel2);border:1.5px solid var(--line);border-radius:16px;padding:20px;min-width:0}
+.stage-rank-col h5{margin:0 0 6px;font-size:18px;font-weight:900;display:flex;align-items:center;gap:9px;line-height:1.35}
+.stage-rank-col h5 i{display:inline-block;width:14px;height:14px;border-radius:4px;flex:none}
+.sr-row{padding:14px 0 4px;border-top:1px solid var(--line)}
+.sr-row:first-of-type{border-top:none;padding-top:8px}
+.sr-head{display:flex;flex-wrap:wrap;align-items:flex-start;gap:4px 10px}
+.sr-medal{font-size:25px;line-height:1.25;flex:none}
+.sr-name{flex:1 1 120px;min-width:0;font-size:20px;font-weight:900;line-height:1.35;overflow-wrap:anywhere}
+.sr-name .session-tag{display:inline-block;vertical-align:2px;margin-left:7px;padding:1px 8px;font-size:11px}
+.sr-rank{display:block;font-size:12.5px;font-weight:800;letter-spacing:.08em;color:var(--muted);margin-top:2px}
+.sr-row.r1 .sr-rank{color:var(--yellow)}
+.sr-row.r2 .sr-rank{color:#aeb8c8}
+.sr-row.r3 .sr-rank{color:#e09a55}
+.sr-meta{margin-left:auto;text-align:right;flex:none}
+.sr-sec{display:block;font-family:Archivo,sans-serif;font-size:20px;font-weight:800;white-space:nowrap;line-height:1.3}
+.sr-acc{display:block;color:var(--muted);font-size:13px;font-weight:700;margin-top:2px;white-space:nowrap}
+.sr-acc b{color:var(--green);font-family:Archivo,sans-serif;font-size:14.5px}
+.sr-track{height:34px;background:var(--bg2);border:1px solid var(--line);border-radius:9px;overflow:hidden;margin:10px 0 8px}
+.sr-fill{height:100%;border-radius:8px;min-width:38px;display:flex;align-items:center;padding:0 12px;font-family:"Archivo Black",sans-serif;font-size:16px;color:#111}
+.sr-row.r2 .sr-fill{opacity:.72}
+.sr-row.r3 .sr-fill{opacity:.5}
+.sr-empty{color:var(--muted);font-size:14.5px;font-weight:700;line-height:1.8;padding:10px 0 4px}
 /* ---------- 梯次總覽視覺化（登入後，試算表資料） ---------- */
 .ov-controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
 .ov-controls label{font-size:13px;font-weight:800;color:var(--muted);letter-spacing:.08em;white-space:nowrap}
@@ -2577,9 +2584,11 @@ function rankRowsHtml(items, startRank, accFn, showSession, scaleMax){
       '<span class="racc">' + (acc == null ? "—" : Math.round(acc) + "%") + '</span></div>';
   }).join("");
 }
-/* 五階段各自前三名：每階段一個欄位，計入已完成該階段的玩家
-   （不需五階段全完成），依該階段秒數由快到慢，顯示名次、暱稱、
-   階段秒數與該階段答對率；總成績欄位才顯示前十名。
+/* 五階段各自前三名長條圖：每階段一張較大卡片，計入已完成該階段的玩家
+   （不需五階段全完成），依該階段秒數由快到慢；前三名各一條橫向長條，
+   以該階段最快者為滿格、長度依秒數反比縮放（越快越長，最短保留
+   可見寬度），清楚顯示名次、暱稱（放大、完整換行不截斷）、階段秒數
+   與該階段答對率；總成績欄位才顯示前十名。
    showSession 時（全部梯次合併）在暱稱旁標梯次。 */
 function stageRankHtml(players, showSession){
   var medals = ["🥇", "🥈", "🥉"];
@@ -2587,15 +2596,25 @@ function stageRankHtml(players, showSession){
     var done = players.filter(function(x){ return x.stageSecs && x.stageSecs[j] != null; })
       .sort(function(a, b){ return a.stageSecs[j] - b.stageSecs[j]; })
       .slice(0, 3);
+    var fastest = done.length ? done[0].stageSecs[j] : 0;
     var rows = done.length ? done.map(function(x, i){
       var sa = x.stageAcc ? x.stageAcc[j] : null;
+      var sec = x.stageSecs[j];
+      var pct = sec > 0 ? Math.max(14, Math.min(100, fastest / sec * 100)) : 100;
       return '<div class="sr-row r' + (i + 1) + '">' +
-        '<span class="sr-no" title="第 ' + (i + 1) + ' 名">' + medals[i] + '</span>' +
-        '<span class="sr-name" title="' + esc(x.player) + '"><span class="rn-text">' + esc(x.player) + '</span>' +
-          (showSession && x.session ? '<span class="session-tag">' + esc(x.session) + '</span>' : '') + '</span>' +
-        '<span class="sr-sec">' + fmt(x.stageSecs[j]) + ' 秒</span>' +
-        '<span class="sr-acc">第 ' + (i + 1) + ' 名 · 答對率 <b>' +
-          (sa == null ? "—" : Math.round(sa) + "%") + '</b></span></div>';
+        '<div class="sr-head">' +
+          '<span class="sr-medal" aria-hidden="true">' + medals[i] + '</span>' +
+          '<span class="sr-name">' + esc(x.player) +
+            (showSession && x.session ? '<span class="session-tag">' + esc(x.session) + '</span>' : '') +
+            '<span class="sr-rank">第 ' + (i + 1) + ' 名</span></span>' +
+          '<span class="sr-meta"><span class="sr-sec">' + fmt(sec) + ' 秒</span>' +
+            '<span class="sr-acc">答對率 <b>' +
+              (sa == null ? "—" : Math.round(sa) + "%") + '</b></span></span>' +
+        '</div>' +
+        '<div class="sr-track" role="img" aria-label="' + esc(x.player) + ' 第 ' + (i + 1) +
+          ' 名，' + fmt(sec) + ' 秒，答對率 ' + (sa == null ? "未知" : Math.round(sa) + "%") + '">' +
+          '<div class="sr-fill" style="width:' + pct.toFixed(1) + '%;background:' + STAGE_COLORS[j] + '">' +
+            (i + 1) + '</div></div></div>';
     }).join("") : '<div class="sr-empty">尚無完成此階段的玩家</div>';
     return '<div class="stage-rank-col"><h5><i style="background:' + STAGE_COLORS[j] + '"></i>' +
       '第 ' + (j + 1) + ' 階段 · ' + MODES[mode].name + '</h5>' + rows + '</div>';
@@ -2647,8 +2666,8 @@ function renderRankViz(players){
       }).join("") + '</div></div>';
   }
   /* 五階段各自前三名（每階段一欄；總成績才顯示前十名） */
-  html += '<div class="panel"><h4>🎯 五階段各自前三名</h4>' +
-    '<p class="hint" style="margin:0 0 12px">每階段完成後即列入該階段排名，依該階段秒數由快到慢；總成績欄位才顯示到前十名。</p>' +
+  html += '<div class="panel"><h4>🎯 五階段各自前三名（長條圖）</h4>' +
+    '<p class="hint" style="margin:0 0 14px">每階段完成後即列入該階段排名，依該階段秒數由快到慢；長條越長代表越快（最快者為滿格）。總成績欄位才顯示到前十名。</p>' +
     stageRankHtml(players, false) + '</div>';
   /* 挑戰中進度條 */
   if(playing.length){
@@ -3022,8 +3041,8 @@ function renderOverview(players, sel, failed){
   html += "</div>";
 
   /* ----- 五階段各自前三名（每階段一欄；總成績才顯示前十名） ----- */
-  html += '<div class="panel ov-box"><h4>🎯 五階段各自前三名</h4>' +
-    '<p class="ov-sub">每階段一個排名欄位，計入已完成該階段的玩家，依該階段秒數由快到慢，顯示名次、暱稱、階段秒數與答對率；只有總成績欄位顯示到前十名。</p>' +
+  html += '<div class="panel ov-box"><h4>🎯 五階段各自前三名（長條圖）</h4>' +
+    '<p class="ov-sub">每階段一張卡片，計入已完成該階段的玩家，依該階段秒數由快到慢；長條越長代表越快（最快者為滿格），顯示名次、暱稱、階段秒數與答對率；只有總成績欄位顯示到前十名。</p>' +
     stageRankHtml(players, sel === "ALL") + "</div>";
 
   /* ----- 全體優缺點：五階段平均耗時與答對率 ----- */

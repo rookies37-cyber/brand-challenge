@@ -600,7 +600,7 @@ footer{border-top:1px solid var(--line);margin-top:54px;padding:22px 0 8px;color
 
   <!-- ============ ADMIN ============ -->
   <section class="view" id="view-admin">
-    <div class="sec-title" style="margin-top:30px"><span class="no">ADMIN</span><h2>管理者後台</h2><p>登入後預設顯示即時進度區；成績代碼彙整、貼上代碼、本梯次 QR Code 等進階內容收在進階區，需要時再開啟</p></div>
+    <div class="sec-title" style="margin-top:30px"><span class="no">ADMIN</span><h2>管理者後台</h2><p>登入後預設顯示即時進度區；梯次總覽、成績代碼彙整、貼上代碼、本梯次 QR Code 等進階內容收在進階區，需要時再開啟</p></div>
 
     <div class="admin-zones-bar">
       <span class="zone-chip">📡 即時進度區<small>預設顯示</small></span>
@@ -609,7 +609,7 @@ footer{border-top:1px solid var(--line);margin-top:54px;padding:22px 0 8px;color
       <button class="btn btn-ghost" id="btnToggleAdvanced" aria-expanded="false" aria-controls="advancedZone" disabled>顯示進階區 ▾</button>
     </div>
 
-    <div class="zone-head"><span class="no">LIVE</span><h3>即時進度區</h3><p>目前梯次資訊、即時進度與 Rank 視覺化、梯次總覽視覺化（梯次切換／總成績前十名／五階段各前三名／優缺點分析）</p></div>
+    <div class="zone-head"><span class="no">LIVE</span><h3>即時進度區</h3><p>目前梯次資訊、即時進度與 Rank 視覺化</p></div>
     <div id="liveZone">
     <div class="panel" id="livePanel" style="margin-bottom:20px;border-color:var(--pink)">
       <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:baseline">
@@ -628,6 +628,11 @@ footer{border-top:1px solid var(--line);margin-top:54px;padding:22px 0 8px;color
       <div id="liveBody" style="margin-top:14px"><div class="empty-note">尚未登入。輸入管理密碼後，這裡會即時顯示這一梯次各玩家的進度與名次。</div></div>
     </div>
 
+    </div><!-- /liveZone -->
+
+    <div id="advancedZone" style="display:none">
+    <div class="zone-head adv"><span class="no">ADVANCED</span><h3>進階區</h3><p>梯次總覽視覺化（梯次切換／總成績前十名／五階段各前三名／優缺點分析）、梯次總覽（成績代碼彙整）、貼上成績代碼、本梯次 QR Code、「成績怎麼彙整」說明與 CSV 匯出；不需要時按上方「隱藏進階區」收合</p></div>
+
     <div class="panel" id="overviewPanel" style="display:none;margin-bottom:20px;border-color:var(--cyan)">
       <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
         <h3 style="margin:0;font-size:20px;font-weight:900">📊 梯次總覽</h3>
@@ -643,11 +648,6 @@ footer{border-top:1px solid var(--line);margin-top:54px;padding:22px 0 8px;color
       <p class="hint" id="ovMsg" aria-live="polite"></p>
       <div id="ovBody"><div class="empty-note">梯次清單載入中…</div></div>
     </div>
-
-    </div><!-- /liveZone -->
-
-    <div id="advancedZone" style="display:none">
-    <div class="zone-head adv"><span class="no">ADVANCED</span><h3>進階區</h3><p>梯次總覽（成績代碼彙整）、貼上成績代碼、本梯次 QR Code、「成績怎麼彙整」說明與 CSV 匯出；不需要時按上方「隱藏進階區」收合</p></div>
 
     <div class="panel">
       <h3 style="margin:0 0 14px;font-size:20px;font-weight:900">🗂 梯次總覽（成績代碼彙整）</h3>
@@ -688,7 +688,7 @@ footer{border-top:1px solid var(--line);margin-top:54px;padding:22px 0 8px;color
     <div class="sec-title"><span class="no">HOW</span><h2>成績怎麼彙整？</h2></div>
     <div class="panel">
       <p style="margin:0;line-height:2;color:var(--muted);font-size:15px">
-        1️⃣ 管理者投影本梯次 QR Code（台北時間每 3 小時一梯次，同一時段 QR 不變、下一梯次才自動更新），玩家在同一時段掃描進場；直接開啟網址輸入暱稱遊玩也歸屬目前梯次 → 2️⃣ 玩家輸入暱稱，點任一張玩法說明卡就直接開始，依序連續玩完五個階段 → 3️⃣ 全部完成後畫面會顯示總時間與各階段成績，並產生一組帶有<b style="color:var(--yellow)">梯次編號</b>的成績代碼，玩家把代碼交給管理者 → 4️⃣ 老師點頁面上方的<b style="color:var(--pink)">「管理者後台」</b>、輸入管理密碼，就能即時看到這一梯次各玩家的挑戰進度、總時間與名次排序（每 5 秒自動更新）；登入後的<b style="color:var(--cyan)">「梯次總覽」</b>可切換最近梯次（頁籤最近 5 個、下拉選單最近 10 個，或全部合併），看各梯次總成績前十名、五階段各自前三名與全體使用者優缺點項目分析；成績依梯次分開存入試算表、不匯總。成績代碼也可貼進後台進階區彙整，做各階段平均時間等分析與 CSV 匯出。另外，每位玩家的開始、每階段完成、全部完成與中途離開都會分梯次寫入雲端試算表，備註欄以 JSON 記錄答對／總題數、答錯品牌清單、品牌快手各關秒數、五階段彙總與離開階段，可供後續研究分析。
+        1️⃣ 管理者投影本梯次 QR Code（台北時間每 3 小時一梯次，同一時段 QR 不變、下一梯次才自動更新），玩家在同一時段掃描進場；直接開啟網址輸入暱稱遊玩也歸屬目前梯次 → 2️⃣ 玩家輸入暱稱，點任一張玩法說明卡就直接開始，依序連續玩完五個階段 → 3️⃣ 全部完成後畫面會顯示總時間與各階段成績，並產生一組帶有<b style="color:var(--yellow)">梯次編號</b>的成績代碼，玩家把代碼交給管理者 → 4️⃣ 老師點頁面上方的<b style="color:var(--pink)">「管理者後台」</b>、輸入管理密碼，就能即時看到這一梯次各玩家的挑戰進度、總時間與名次排序（每 5 秒自動更新）；登入後按「顯示進階區」開啟進階區，其中的<b style="color:var(--cyan)">「梯次總覽」</b>可切換最近梯次（頁籤最近 5 個、下拉選單最近 10 個，或全部合併），看各梯次總成績前十名、五階段各自前三名與全體使用者優缺點項目分析；成績依梯次分開存入試算表、不匯總。成績代碼也可貼進後台進階區彙整，做各階段平均時間等分析與 CSV 匯出。另外，每位玩家的開始、每階段完成、全部完成與中途離開都會分梯次寫入雲端試算表，備註欄以 JSON 記錄答對／總題數、答錯品牌清單、品牌快手各關秒數、五階段彙總與離開階段，可供後續研究分析。
       </p>
     </div>
     </div>
@@ -2217,7 +2217,7 @@ function renderSessionBar(){
       "<button class='btn btn-ghost sm' data-sexport='"+g.id+"'"+(n?"":" disabled")+">匯出 CSV</button></td></tr>";
   }).join("");
   bar.innerHTML =
-    '<div class="sec-title" style="margin-top:6px"><span class="no">SESSIONS</span><h2 style="font-size:20px">梯次總覽（成績代碼彙整）</h2><p>貼上代碼彙整的梯次，每個梯次分開記錄，可單獨看、單獨匯出，也可合併比較；試算表梯次請看上方登入後的「梯次總覽」</p></div>'+
+    '<div class="sec-title" style="margin-top:6px"><span class="no">SESSIONS</span><h2 style="font-size:20px">梯次總覽（成績代碼彙整）</h2><p>貼上代碼彙整的梯次，每個梯次分開記錄，可單獨看、單獨匯出，也可合併比較；試算表梯次請看上方進階區的「梯次總覽」</p></div>'+
     '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px">'+
       '<label for="sessionFilter" style="font-size:13px;font-weight:800;color:var(--muted);letter-spacing:.08em">分析範圍</label>'+
       '<select class="session-select" id="sessionFilter">'+opts+"</select>"+
@@ -2422,7 +2422,7 @@ function updateLiveSessionLabel(){
     + '）· ';
 }
 function liveMsg(t){ var el = $("#liveMsg"); if(el) el.textContent = t; }
-/* 後台分區：即時進度區預設顯示；進階區（成績代碼彙整／貼上代碼／
+/* 後台分區：即時進度區預設顯示；進階區（梯次總覽視覺化／成績代碼彙整／貼上代碼／
    本梯次 QR Code／彙整說明／CSV 匯出）預設隱藏，登入後按上方
    「顯示進階區」才展開，再按收合。未登入時兩區都不顯示資料：
    即時資料與梯次總覽視覺化登入後才載入，進階區未登入不可開啟，
@@ -2444,7 +2444,7 @@ if(_tab) _tab.addEventListener("click", function(){
   if(!LIVE.loggedIn) return;
   ADVANCED_OPEN = !ADVANCED_OPEN;
   applyAdminZones();
-  if(ADVANCED_OPEN){ renderAdmin(); renderAllQR(); }
+  if(ADVANCED_OPEN){ renderAdmin(); renderAllQR(); if(typeof onLiveLoginSuccess === "function") onLiveLoginSuccess(false); }
 });
 function setLiveButtons(){
   var r = $("#btnLiveRefresh"), o = $("#btnLiveLogout"), l = $("#btnLiveLogin");

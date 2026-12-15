@@ -236,7 +236,9 @@ table.data.live-table .stage-times{min-width:96px;font-size:12px}
 .sr-empty{color:var(--muted);font-size:13px;font-weight:700;line-height:1.7}
 /* ---------- 梯次總覽視覺化（登入後，試算表資料） ---------- */
 .ov-controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
-.ov-controls label{font-size:13px;font-weight:800;color:var(--muted);letter-spacing:.08em}
+.ov-controls label{font-size:13px;font-weight:800;color:var(--muted);letter-spacing:.08em;white-space:nowrap}
+.ov-controls .session-select{flex:1 1 220px;min-width:0}
+.ov-controls .session-select.on{border-color:var(--cyan);background:rgba(34,211,238,.10);box-shadow:0 0 0 1px var(--cyan) inset}
 .ov-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .ov-tab{background:var(--panel2);color:var(--muted);border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:800;font-size:13px;cursor:pointer;min-height:40px;font-family:"Archivo","Noto Sans TC",sans-serif;letter-spacing:.02em;max-width:100%;overflow-wrap:anywhere}
 .ov-tab:hover{border-color:var(--cyan);color:var(--ink)}
@@ -626,9 +628,9 @@ footer{border-top:1px solid var(--line);margin-top:54px;padding:22px 0 8px;color
         <span style="flex:1"></span>
         <button class="btn btn-ghost sm" id="btnOvRefresh">↻ 重新整理梯次與資料</button>
       </div>
-      <p class="hint" style="margin-top:8px">試算表中所有梯次都在這裡：切換任一梯次（或全部梯次合併），看該梯次總成績前十名、五階段各自前三名，以及全體使用者在五個階段的優缺點項目分析。</p>
+      <p class="hint" style="margin-top:8px">頁籤只顯示最近 5 個梯次（另保留「全部梯次合併」），其餘梯次收進下拉式選單，下拉選單顯示最近 10 個梯次；超過 10 個的更舊梯次不在選單中顯示，資料仍保留在試算表中。切換梯次（或全部梯次合併），看該梯次總成績前十名、五階段各自前三名，以及全體使用者在五個階段的優缺點項目分析。</p>
       <div class="ov-controls">
-        <label for="ovSessionSelect">分析梯次</label>
+        <label for="ovSessionSelect">分析梯次（最近 10 個）</label>
         <select class="session-select" id="ovSessionSelect" aria-label="選擇要分析的梯次"></select>
       </div>
       <div class="ov-tabs" id="ovTabs" aria-label="梯次切換頁籤"></div>
@@ -681,7 +683,7 @@ footer{border-top:1px solid var(--line);margin-top:54px;padding:22px 0 8px;color
     <div class="sec-title"><span class="no">HOW</span><h2>成績怎麼彙整？</h2></div>
     <div class="panel">
       <p style="margin:0;line-height:2;color:var(--muted);font-size:15px">
-        1️⃣ 管理者投影本梯次 QR Code，玩家在同一時段掃描進場 → 2️⃣ 玩家輸入暱稱，點任一張玩法說明卡就直接開始，依序連續玩完五個階段 → 3️⃣ 全部完成後畫面會顯示總時間與各階段成績，並產生一組帶有<b style="color:var(--yellow)">梯次編號</b>的成績代碼，玩家把代碼交給管理者 → 4️⃣ 老師點頁面上方的<b style="color:var(--pink)">「管理者後台」</b>、輸入管理密碼，就能即時看到這一梯次各玩家的挑戰進度、總時間與名次排序（每 5 秒自動更新）；登入後的<b style="color:var(--cyan)">「梯次總覽」</b>可切換試算表中任一梯次（或全部合併），看各梯次總成績前十名、五階段各自前三名與全體使用者優缺點項目分析；成績依梯次分開存入試算表、不匯總。成績代碼也可貼進後台進階區彙整，做各階段平均時間等分析與 CSV 匯出。另外，每位玩家的開始、每階段完成、全部完成與中途離開都會分梯次寫入雲端試算表，備註欄以 JSON 記錄答對／總題數、答錯品牌清單、品牌快手各關秒數、五階段彙總與離開階段，可供後續研究分析。
+        1️⃣ 管理者投影本梯次 QR Code，玩家在同一時段掃描進場 → 2️⃣ 玩家輸入暱稱，點任一張玩法說明卡就直接開始，依序連續玩完五個階段 → 3️⃣ 全部完成後畫面會顯示總時間與各階段成績，並產生一組帶有<b style="color:var(--yellow)">梯次編號</b>的成績代碼，玩家把代碼交給管理者 → 4️⃣ 老師點頁面上方的<b style="color:var(--pink)">「管理者後台」</b>、輸入管理密碼，就能即時看到這一梯次各玩家的挑戰進度、總時間與名次排序（每 5 秒自動更新）；登入後的<b style="color:var(--cyan)">「梯次總覽」</b>可切換最近梯次（頁籤最近 5 個、下拉選單最近 10 個，或全部合併），看各梯次總成績前十名、五階段各自前三名與全體使用者優缺點項目分析；成績依梯次分開存入試算表、不匯總。成績代碼也可貼進後台進階區彙整，做各階段平均時間等分析與 CSV 匯出。另外，每位玩家的開始、每階段完成、全部完成與中途離開都會分梯次寫入雲端試算表，備註欄以 JSON 記錄答對／總題數、答錯品牌清單、品牌快手各關秒數、五階段彙總與離開階段，可供後續研究分析。
       </p>
     </div>
     </div>
@@ -2638,14 +2640,19 @@ function renderLive(rows){
     '<p class="hint">名次依已完成玩家的總時間由快到慢排序；挑戰中與已離開玩家的總時間為累計到最近一次事件（完成階段／離開）的秒數。五階段用時依序為品牌快手／記憶配對／看 Logo／色彩／局部。</p>';
   box.innerHTML = html;
 }
-/* ================= 梯次總覽視覺化（登入後讀取試算表所有梯次） =================
+/* ================= 梯次總覽視覺化（登入後讀取試算表梯次） =================
    - GET ?key=管理密碼 取得梯次清單（後端回 {ok:true, sessions:[梯次編號…]}，
-     解析時也相容物件清單／rows 內含 session 等格式）。
+     解析時也相容物件清單／rows 內含 session 等格式）；清單依建立時間由新到舊排序。
+   - 切換頁籤只顯示最近 5 個梯次（另保留「全部梯次合併」）；其餘梯次收進
+     下拉式選單，下拉選單最多顯示最近 10 個梯次，超過 10 個的更舊梯次
+     不在選單中顯示（試算表資料保留，「全部梯次合併」仍合併全部梯次）。
    - 切換梯次以 GET ?key=&session=梯次編號 讀該梯次 rows；
      「全部梯次合併」逐梯次讀取後合併（同暱稱在不同梯次分開計算）。
    - 顯示前十名（前三名頒獎台＋細節卡、第 4–10 名名次列表）與
      全體優缺點分析（五階段平均耗時／答對率、完成率、平均／最快／最慢
      總時間、總時間分布、文字小結）。未登入不顯示，前台不出現。 */
+var OV_TAB_LIMIT = 5;    // 頁籤顯示最近梯次數（不含「全部梯次合併」）
+var OV_SELECT_LIMIT = 10; // 下拉選單顯示最近梯次數（不含「全部梯次合併」）
 var OV = { sessions: [], selected: null, cache: {}, loadedList: false,
            dataLoaded: false, loadingList: false, lastListAt: 0, reqId: 0 };
 function ovMsg(t){ var el = $("#ovMsg"); if(el) el.textContent = t; }
@@ -2658,11 +2665,11 @@ function resetOverview(){
   OV.sessions = []; OV.selected = null; OV.cache = {};
   OV.loadedList = false; OV.dataLoaded = false; OV.loadingList = false;
   OV.lastListAt = 0; OV.reqId++;
-  var sel = $("#ovSessionSelect"); if(sel) sel.innerHTML = "";
+  var sel = $("#ovSessionSelect"); if(sel){ sel.innerHTML = ""; sel.classList.remove("on"); }
   var tabs = $("#ovTabs"); if(tabs) tabs.innerHTML = "";
   ovMsg("");
   var body = $("#ovBody");
-  if(body) body.innerHTML = '<div class="empty-note">登入後，這裡會列出試算表中所有梯次，可逐一切換看前十名與全體優缺點分析。</div>';
+  if(body) body.innerHTML = '<div class="empty-note">登入後，這裡會列出試算表最近梯次（頁籤最近 5 個、下拉選單最近 10 個），可切換看前十名與全體優缺點分析。</div>';
 }
 function onLiveLoginSuccess(isLogin){
   var panel = $("#overviewPanel");
@@ -2741,11 +2748,16 @@ function loadOverviewSessions(force, reloadData){
       if(parsed.rowsBy) Object.keys(parsed.rowsBy).forEach(function(id){ OV.cache[id] = parsed.rowsBy[id]; });
       OV.loadedList = true;
       var ids = OV.sessions.map(function(s){ return s.id; });
-      if(prev && (prev === "ALL" || ids.indexOf(prev) >= 0)) OV.selected = prev;
-      else OV.selected = ids.indexOf(liveSession()) >= 0 ? liveSession() : (ids[0] || "ALL");
+      var recentIds = ids.slice(0, OV_SELECT_LIMIT);
+      if(prev && (prev === "ALL" || recentIds.indexOf(prev) >= 0)) OV.selected = prev;
+      else OV.selected = recentIds.indexOf(liveSession()) >= 0 ? liveSession() : (recentIds[0] || "ALL");
       renderOvControls();
       ovMsg("共 " + OV.sessions.length + " 個梯次" +
         (fallback ? "（後端未回傳清單，先顯示目前梯次）" : "") +
+        (OV.sessions.length > OV_TAB_LIMIT
+          ? " · 頁籤顯示最近 " + OV_TAB_LIMIT + " 個、下拉選單最近 " + OV_SELECT_LIMIT + " 個" +
+            (OV.sessions.length > OV_SELECT_LIMIT ? "（更舊梯次保留在試算表）" : "")
+          : "") +
         " · 清單更新 " + new Date().toLocaleTimeString("zh-TW") + " · 切換梯次即讀取該梯次資料");
       if(reloadData || prev !== OV.selected || !OV.dataLoaded) loadOverviewData();
     })
@@ -2759,19 +2771,27 @@ function loadOverviewSessions(force, reloadData){
 function renderOvControls(){
   var sel = $("#ovSessionSelect"), tabs = $("#ovTabs");
   if(!sel || !tabs) return;
+  /* OV.sessions 已由新到舊排序：頁籤取最近 5 個，下拉選單取最近 10 個
+     （「全部梯次合併」不計入這兩個上限，兩處都保留）。 */
+  var tabSessions = OV.sessions.slice(0, OV_TAB_LIMIT);
+  var selectSessions = OV.sessions.slice(0, OV_SELECT_LIMIT);
   sel.innerHTML = '<option value="ALL"' + (OV.selected === "ALL" ? " selected" : "") + ">全部梯次合併（" + OV.sessions.length + " 個梯次）</option>" +
-    OV.sessions.map(function(s){
+    selectSessions.map(function(s){
       return '<option value="' + esc(s.id) + '"' + (OV.selected === s.id ? " selected" : "") + ">" +
         esc(s.id) + (s.id === liveSession() ? "（目前梯次）" : "") +
         (s.count != null ? " · " + s.count + " 筆" : "") + "</option>";
     }).join("");
   tabs.innerHTML = '<button type="button" class="ov-tab' + (OV.selected === "ALL" ? " on" : "") +
       '" data-ov="ALL" aria-pressed="' + (OV.selected === "ALL") + '">全部梯次合併</button>' +
-    OV.sessions.map(function(s){
+    tabSessions.map(function(s){
       var on = OV.selected === s.id;
       return '<button type="button" class="ov-tab' + (on ? " on" : "") + '" data-ov="' + esc(s.id) +
         '" aria-pressed="' + on + '">' + esc(s.id) + (s.id === liveSession() ? "（目前）" : "") + "</button>";
     }).join("");
+  /* 選中的梯次若不在頁籤的最近 5 個內（只在下拉選單中），把下拉選單
+     標亮，讓目前選中狀態一樣清楚；選中頁籤或全部合併時由頁籤標示。 */
+  var inTabs = OV.selected === "ALL" || tabSessions.some(function(s){ return s.id === OV.selected; });
+  sel.classList.toggle("on", !inTabs);
   sel.onchange = function(){ selectOvSession(sel.value); };
   tabs.querySelectorAll("[data-ov]").forEach(function(b){
     b.addEventListener("click", function(){ selectOvSession(b.getAttribute("data-ov")); });

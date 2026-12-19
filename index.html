@@ -380,7 +380,15 @@ tr.unfinished td{opacity:.62}
 .clue-img img{max-width:86%;max-height:82%;object-fit:contain}
 .clue-img.silh{background:var(--yellow)}
 .clue-img.zoom{width:min(300px,78vw);height:min(300px,78vw)}
-.clue-img.zoom img{position:absolute;max-width:none;max-height:none}
+/* 局部 Logo：圖片定位完成前不顯示（避免漸進解碼先露出左上角白邊、
+   或未載入時只剩全白框），改顯示載入狀態；定位好才淡入。 */
+.clue-img.zoom img{position:absolute;max-width:none;max-height:none;opacity:0;transition:opacity .18s ease}
+.clue-img.zoom.ready img{opacity:1}
+.clue-img.zoom.dark{background:#141824}
+.partial-loading{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#5b6478;font-weight:800;font-size:14.5px;text-align:center;padding:16px}
+.clue-img.zoom.dark .partial-loading{color:#c7cede}
+.partial-spinner{width:34px;height:34px;border-radius:50%;border:4px solid #dfe4ee;border-top-color:var(--pink);animation:partialSpin .8s linear infinite}
+@keyframes partialSpin{to{transform:rotate(360deg)}}
 .scramble{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:16px 0 6px}
 .scramble span{background:var(--yellow);color:#111;font-family:"Archivo Black",sans-serif;font-size:clamp(22px,6vw,36px);width:52px;height:60px;display:flex;align-items:center;justify-content:center;border-radius:10px;transform:rotate(-2deg)}
 .scramble span:nth-child(even){transform:rotate(2.5deg);background:var(--cyan)}
@@ -2027,6 +2035,8 @@ function finishMemory(doneAll){
 /* ================= MODES 3-5: 四選一 ================= */
 function startQuiz(name, mode){
   G = { mode:mode, name:name, targets:pick(BRANDS,10), idx:0, clean:0, w:[], startAt:performance.now(), locked:false };
+  /* 第五階段先預載本局 10 張 Logo，避免答題時圖片還沒載入只剩全白框 */
+  if(mode==="partial") G.targets.forEach(function(b){ var im = new Image(); im.src = b.img; });
   startTick(function(){ return (performance.now()-G.startAt)/1000; });
   quizQuestion();
 }
@@ -2040,7 +2050,7 @@ function quizQuestion(){
   } else if(G.mode==="color"){
     clueHtml = '<div class="swatches big">'+target.colors.map(function(c){ return '<i style="background:'+c+'"></i>'; }).join("")+'</div><div class="sub">只看標準色——這是哪個品牌？</div>';
   } else {
-    clueHtml = '<div class="clue-img zoom" id="partialBox"><img id="partialImg" src="'+target.img+'" alt="品牌 Logo 局部"/></div><div class="sub">只露出 Logo 的一小部分——這是哪個品牌？</div>';
+    clueHtml = '<div class="clue-img zoom" id="partialBox"><img id="partialImg" src="'+target.img+'" alt="品牌 Logo 局部"/><div class="partial-loading"><div class="partial-spinner" aria-hidden="true"></div><div>Logo 載入中…</div></div></div><div class="sub">只露出 Logo 的一小部分——這是哪個品牌？</div>';
   }
   var opts = shuffle([target].concat(pick(BRANDS.filter(function(b){ return b.id!==target.id; }),3)));
   $("#gameStage").innerHTML =
@@ -2073,25 +2083,124 @@ function quizQuestion(){
   });
 }
 /* 局部 Logo 定位：以品牌預先指定的焦點為中心放大，倍率依 logo 長寬比
-   調整（寬、窄 logo 的可見面積都約 25–35%），焦點落在特徵上。 */
+   調整（寬、窄 logo 的可見面積都約 25–35%），焦點落在特徵上。
+   顯示前先用 canvas 驗證裁切窗內的可見像素（非透明、非近白）占比：
+   不足 10% 就自動換裁切位置（偏好離原焦點近者），仍不足再逐步放大
+   裁切窗；白色圖形配透明底的 logo 改用深色底襯托。確保不會出現
+   只露空白邊緣的全白畫面。驗證結果依品牌快取，每局只算一次。 */
+var partialCache = {};
+var partialWatchdog = null;
+function analyzePartial(brand, img){
+  if(partialCache[brand.id]) return partialCache[brand.id];
+  var f = PARTIAL_FOCUS[brand.id] || [.5,.5];
+  var aspect = img.naturalWidth / img.naturalHeight;
+  var res = { cx:f[0], cy:f[1], scale:1, dark:false, ink:-1 };
+  try{
+    var W = Math.max(1, Math.min(180, img.naturalWidth));
+    var H = Math.max(1, Math.round(W / aspect));
+    var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+    var ctx = cv.getContext("2d", { willReadFrequently:true });
+    ctx.drawImage(img, 0, 0, W, H);
+    var d = ctx.getImageData(0, 0, W, H).data;
+    var ink = new Uint8Array(W*H), light = new Uint8Array(W*H);
+    var inkN = 0, lightN = 0, i, o;
+    for(i = 0; i < W*H; i++){
+      o = i*4;
+      if(d[o+3] > 40){
+        if(d[o] > 238 && d[o+1] > 238 && d[o+2] > 238){ light[i] = 1; lightN++; }
+        else { ink[i] = 1; inkN++; }
+      }
+    }
+    var mask = ink;
+    if(inkN/(W*H) < 0.02 && lightN/(W*H) > 0.02){ mask = light; res.dark = true; }
+    var ii = new Int32Array((W+1)*(H+1));
+    for(var y = 0; y < H; y++){
+      var rowSum = 0;
+      for(var x = 0; x < W; x++){
+        rowSum += mask[y*W+x];
+        ii[(y+1)*(W+1)+(x+1)] = ii[y*(W+1)+(x+1)] + rowSum;
+      }
+    }
+    function inkFrac(cx, cy, wf, hf){
+      var x0 = Math.max(0, Math.round((cx-wf/2)*W)), x1 = Math.min(W, Math.round((cx+wf/2)*W));
+      var y0 = Math.max(0, Math.round((cy-hf/2)*H)), y1 = Math.min(H, Math.round((cy+hf/2)*H));
+      if(x1 <= x0 || y1 <= y0) return 0;
+      var cnt = ii[y1*(W+1)+x1] - ii[y0*(W+1)+x1] - ii[y1*(W+1)+x0] + ii[y0*(W+1)+x0];
+      return cnt / (wf*W*hf*H);
+    }
+    var wf0 = 1/(1.85*Math.sqrt(aspect)), hf0 = Math.sqrt(aspect)/1.85;
+    var TH = 0.10;
+    res.ink = inkFrac(f[0], f[1], wf0, hf0);
+    if(res.ink < TH){
+      var scales = [1, 0.78, 0.6, 0.45];
+      for(var si = 0; si < scales.length; si++){
+        var wf = wf0*scales[si], hf = hf0*scales[si], best = null;
+        for(var gx = 0; gx <= 50; gx++) for(var gy = 0; gy <= 50; gy++){
+          var cx = gx/50, cy = gy/50, v = inkFrac(cx, cy, wf, hf);
+          var score = v - 0.30*Math.hypot(cx-f[0], cy-f[1]);
+          if(!best || score > best.score) best = { score:score, v:v, cx:cx, cy:cy };
+        }
+        res.cx = best.cx; res.cy = best.cy; res.scale = scales[si]; res.ink = best.v;
+        if(best.v >= TH) break;
+      }
+    }
+  }catch(e){ /* canvas 不可用時保留預設焦點，不擋遊戲 */ }
+  partialCache[brand.id] = res;
+  return res;
+}
+function showPartialRetry(box, brand, slow){
+  var ld = box.querySelector(".partial-loading");
+  if(!ld) return;
+  ld.innerHTML = "<div>" + (slow ? "圖片載入較慢…" : "圖片載入失敗") + '</div><button type="button" class="btn btn-ghost sm" id="partialRetry">重新載入圖片</button>';
+  var btn = ld.querySelector("#partialRetry");
+  if(btn) btn.addEventListener("click", function(){
+    ld.innerHTML = '<div class="partial-spinner" aria-hidden="true"></div><div>Logo 載入中…</div>';
+    var img = $("#partialImg");
+    if(img){ img._partialRetried = false; img.src = brand.img + "?retry=" + Date.now(); }
+  });
+}
 function layoutPartial(brand){
   var box = $("#partialBox"), img = $("#partialImg");
   if(!box || !img) return;
+  img.setAttribute("data-brand", brand.id);
   function apply(){
-    if(!img.naturalWidth) return;
+    if(!img.naturalWidth) return false;
     var W = box.clientWidth, H = box.clientHeight;
+    if(W < 10 || H < 10) return false; /* 框尚未顯示/尺寸為 0 時不定位，等 ResizeObserver 重試 */
+    var a = analyzePartial(brand, img);
     var aspect = img.naturalWidth / img.naturalHeight;
-    var dw = W * 1.85 * Math.sqrt(aspect);
+    var dw = W * 1.85 * Math.sqrt(aspect) / a.scale;
     var dh = dw / aspect;
-    var f = PARTIAL_FOCUS[brand.id] || [.5,.5];
     img.style.width = dw + "px";
     img.style.height = dh + "px";
-    img.style.left = (W/2 - f[0]*dw) + "px";
-    img.style.top = (H/2 - f[1]*dh) + "px";
+    img.style.left = (W/2 - a.cx*dw) + "px";
+    img.style.top = (H/2 - a.cy*dh) + "px";
+    box.classList.toggle("dark", !!a.dark);
+    box.classList.add("ready");
+    var ld = box.querySelector(".partial-loading");
+    if(ld) ld.remove();
+    if(partialWatchdog){ clearTimeout(partialWatchdog); partialWatchdog = null; }
+    return true;
   }
-  if(img.complete && img.naturalWidth) apply();
-  else img.onload = apply;
-  img.setAttribute("data-brand", brand.id);
+  function ready(){ if(!apply()) requestAnimationFrame(function(){ apply(); }); }
+  if(img.complete && img.naturalWidth){
+    ready();
+  } else if(!img._partialBound){
+    img._partialBound = true;
+    img.addEventListener("load", ready);
+    img.addEventListener("error", function(){
+      if(!img._partialRetried){ img._partialRetried = true; img.src = brand.img + "?retry=1"; }
+      else showPartialRetry(box, brand);
+    });
+    if(partialWatchdog) clearTimeout(partialWatchdog);
+    partialWatchdog = setTimeout(function(){
+      if(box.isConnected && !box.classList.contains("ready")) showPartialRetry(box, brand, true);
+    }, 8000);
+  }
+  if(window.ResizeObserver && !box._partialRO){
+    box._partialRO = new ResizeObserver(function(){ if(img.naturalWidth) apply(); });
+    box._partialRO.observe(box);
+  }
 }
 window.addEventListener("resize", function(){
   var img = $("#partialImg");

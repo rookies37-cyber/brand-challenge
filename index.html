@@ -487,6 +487,103 @@ table.data td.num{font-family:"Archivo",sans-serif;font-weight:800;white-space:n
 .modal h3{margin:0 0 8px;font-size:20px}
 .modal p{color:var(--muted);line-height:1.7;font-size:14.5px}
 footer{border-top:1px solid var(--line);margin-top:54px;padding:22px 0 8px;color:var(--muted);font-size:13px;display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between}
+/* ---------- 版面收斂：遊戲區為主、置中一屏，其餘資訊縮小 ----------
+   首頁標題/QR/玩法卡整體縮小；遊玩時頂欄與資訊列壓成細條，
+   遊戲區以 flex 佔滿剩餘高度並垂直置中，題目與答案在一屏內
+   完整可見、不需捲動（格子高度隨螢幕高度自動伸縮）。 */
+.wrap{padding-bottom:40px}
+.topbar-in{padding:8px 18px}
+.brandmark .flag{width:38px;height:38px;font-size:21px;border-radius:11px}
+.brandmark .t1{font-size:17px}
+.navbtn{min-height:40px;padding:7px 14px}
+.hero{padding:30px 0 2px}
+.hero h1{font-size:clamp(42px,7vw,68px);margin:10px 0 8px}
+.hero p.lede{font-size:15px;line-height:1.7;margin-top:14px}
+.stagebars{margin-top:14px}
+.strip{margin-top:14px}
+.strip span{padding:6px 12px;font-size:12.5px}
+.entry{margin-top:22px}
+.entry-qr{padding:22px 20px;gap:10px}
+.entry .qrbox{width:200px;height:200px}
+.entry-main{padding:24px 28px}
+.entry-main h2{font-size:23px}
+.entry-main .sub{font-size:14.5px;line-height:1.65}
+.steps{margin:14px 0 18px}
+.sec-title{margin:32px 0 14px}
+.sec-title h2{font-size:24px}
+.modes{gap:12px}
+.mode{padding:20px 18px 12px;gap:9px}
+.mode h3{font-size:20px}
+.mode p{font-size:14px;line-height:1.65}
+footer{margin-top:36px}
+@media(max-width:760px){
+  .entry-qr{padding:20px 16px}
+  .entry .qrbox{width:min(190px,100%)}
+  .entry-main{padding:20px 18px 22px}
+}
+@media(max-width:600px){.hero{padding-top:22px}}
+
+/* 遊玩中：頂欄縮小、頁尾隱藏，遊戲區固定一屏高 */
+body.playing .topbar-in{padding:6px 14px;gap:8px}
+body.playing .brandmark{gap:8px}
+body.playing .brandmark .flag{width:32px;height:32px;font-size:18px;border-radius:9px}
+body.playing .brandmark .t1{font-size:15px}
+body.playing .brandmark .t2{display:none}
+body.playing .navbtn{min-height:38px;padding:6px 12px;font-size:13px}
+body.playing .wrap{padding:0 12px 6px}
+body.playing footer{display:none}
+#view-game.on{display:flex;flex-direction:column;height:calc(100vh - 57px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));height:calc(100dvh - 57px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.gamehead{margin:8px 0;gap:8px}
+.gamehead h2{font-size:19px}
+.gamehead .tag{padding:4px 10px;font-size:12px}
+.gamehead .tag b{font-size:13px}
+.gamehead .btn.sm{min-height:38px;padding:6px 12px}
+.timer{font-size:19px;min-width:70px}
+.prog{height:6px}
+.runbar{margin-top:5px}
+.runbar span{height:5px}
+.stage{flex:1 1 auto;min-height:0;margin-top:10px;padding:14px 16px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.gamefoot{margin-top:8px;gap:8px}
+.gamefoot .btn.sm{min-height:38px;padding:6px 12px;font-size:13px}
+.penalty{font-size:12.5px}
+/* 題目區壓縮，答案區永遠留在同一屏 */
+.clue{padding:0}
+.clue .clabel{font-size:10.5px;letter-spacing:.24em}
+.clue h3{font-size:clamp(20px,4.6vw,28px);margin:5px 0 3px}
+.clue .sub{font-size:13px}
+.countnum{font-size:min(62px,9dvh);margin:4px 0}
+.clue-img{width:min(290px,74vw);height:min(180px,25dvh);margin:8px auto 6px}
+.clue-img.zoom{width:min(290px,76vw,33dvh);height:min(290px,76vw,33dvh)}
+.scramble{margin:10px 0 4px}
+.scramble span{width:46px;height:min(54px,8dvh);font-size:clamp(20px,5.4vw,32px)}
+.slogan{font-size:clamp(19px,4.4vw,28px);margin:8px auto}
+.swatches{margin:10px 0 4px}
+.swatches i{width:min(80px,12dvh);height:min(80px,12dvh)}
+.swatches.big i{width:min(96px,13.5dvh);height:min(96px,13.5dvh)}
+.grid20{flex:1 1 auto;min-height:0;width:100%;grid-template-rows:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
+.tile{aspect-ratio:auto;height:100%;min-height:0;padding:6px}
+.memgrid{flex:1 1 auto;min-height:0;width:100%;grid-template-rows:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px;max-height:600px}
+.memcard{aspect-ratio:auto;height:100%;min-height:0}
+.opts{grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.opt{padding:10px 14px;font-size:16px;min-height:54px;border-radius:12px}
+.opt small{font-size:11px}
+.feedback{min-height:24px;font-size:14.5px;margin-top:6px}
+@media(max-width:680px){
+  .grid20{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr));gap:7px}
+  .tile{padding:5px;border-radius:11px}
+  .stage{padding:12px}
+  .gamehead h2{font-size:17px}
+  .player-tag{display:none}
+  .timer{min-width:60px;font-size:17px}
+}
+@media(max-height:560px){
+  .clue-img{height:min(140px,20dvh)}
+  .clue-img.zoom{width:min(240px,70vw,27dvh);height:min(240px,70vw,27dvh)}
+  .swatches.big i{width:min(72px,11dvh);height:min(72px,11dvh)}
+  .opt{min-height:46px;padding:8px 12px}
+  .clue .sub{display:none}
+  .feedback{min-height:20px}
+}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -589,7 +686,7 @@ footer{border-top:1px solid var(--line);margin-top:54px;padding:22px 0 8px;color
       <span class="tag" id="runStep" style="border-color:var(--yellow);color:var(--yellow)">第 1 / 5 階段</span>
       <span class="tag" id="gameStep">第 1 / 5 關</span>
       <span class="sp"></span>
-      <span class="tag">玩家 <b id="gamePlayer">—</b></span>
+      <span class="tag player-tag">玩家 <b id="gamePlayer">—</b></span>
       <div class="timer" id="gameTimer">0.0s</div>
     </div>
     <div class="prog"><i id="gameProg"></i></div>
@@ -860,6 +957,8 @@ function fmt(s){ return (Math.round(s*10)/10).toFixed(1); }
 function toast(msg){ var t=$("#toast"); t.textContent=msg; t.classList.add("on"); setTimeout(function(){ t.classList.remove("on"); },2200); }
 function showView(id){
   ["home","game","result","admin"].forEach(function(v){ $("#view-"+v).classList.toggle("on", v===id); });
+  /* 遊玩中切換緊湊版面：遊戲區佔滿一屏置中，非遊戲資訊縮小收斂 */
+  document.body.classList.toggle("playing", id==="game");
   if(id==="admin"){ if(typeof resumeLivePolling==="function") resumeLivePolling(); }
   else if(typeof pauseLivePolling==="function") pauseLivePolling();
   window.scrollTo({top:0});

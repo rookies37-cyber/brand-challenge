@@ -585,6 +585,62 @@ body.playing footer{display:none}
   .feedback{min-height:20px}
 }
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- 每階段上方收整：一條極簡資訊列，玩樂區佔滿剩餘高度 ----------
+   遊玩時隱藏站台頂欄與底部列，階段名＋進度＋答對數＋計時合併成
+   一列小字（進度只留一條細進度條）；題目內的重複標籤/說明拿掉，
+   省下的高度全給題目圖、Logo 格與選項，選項撐滿剩餘空間更好點。 */
+body.playing .topbar{display:none}
+body.playing .wrap{padding:0 8px}
+#view-game.on{height:calc(100vh - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));height:calc(100dvh - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));max-width:980px;margin:0 auto}
+.gamehead{flex-wrap:nowrap;gap:6px;margin:6px 0 5px;min-height:36px}
+.gamehead h2{font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.gamehead .tag{background:none;border:none;padding:0;font-size:12px;font-weight:800;color:var(--muted);white-space:nowrap;flex:none}
+#runStep{color:var(--yellow)}
+#gameStep::before{content:"· "}
+.player-tag{display:none!important}
+.gamehead .btn.sm{min-height:36px;padding:5px 10px;font-size:13px;flex:none;border-radius:10px}
+.timer{font-size:16.5px;min-width:0;flex:none}
+.prog{height:4px;border:none}
+.runbar{display:none}
+.gamefoot{display:none}
+.stage{margin-top:6px;padding:10px;border-radius:14px}
+.clue .clabel{display:none}
+.clue h3{font-size:clamp(22px,6vw,30px);margin:2px 0 6px}
+.clue h3 small{font-size:12.5px;color:var(--pink);font-weight:800;margin-left:8px;white-space:nowrap}
+.clue-img{width:min(380px,90vw);height:min(300px,40dvh);margin:4px auto}
+.clue-img.zoom{width:min(360px,88vw,44dvh);height:min(360px,88vw,44dvh)}
+.swatches{margin:6px 0}
+.swatches i{width:min(96px,14dvh);height:min(96px,14dvh)}
+.swatches.big i{width:min(130px,19dvh);height:min(130px,19dvh)}
+.scramble{margin:8px 0}
+.scramble span{width:56px;height:min(66px,10dvh);font-size:clamp(24px,7vw,40px)}
+.slogan{font-size:clamp(24px,6vw,36px);margin:8px auto}
+.countrow{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:8px}
+.countrow .countnum{font-size:min(54px,8dvh);margin:0}
+.countrow .sub{font-size:14px;color:var(--muted);font-weight:700}
+.grid20{max-width:960px;gap:9px;margin-top:4px}
+.memgrid{max-width:min(680px,100%);max-height:none;gap:9px;margin-top:0}
+.opts{flex:1 1 auto;min-height:0;grid-template-rows:1fr 1fr;gap:12px;margin:10px auto 0;width:100%;max-width:760px}
+.opt{height:100%;min-height:64px;font-size:19px;padding:12px 18px;border-radius:16px}
+.opt small{font-size:12.5px;margin-top:3px}
+.feedback{min-height:22px;margin-top:5px;font-size:15px}
+@media(max-width:680px){
+  .stage{padding:9px}
+  .gamehead h2{font-size:14.5px}
+  .gamehead .tag{font-size:11.5px}
+  .timer{font-size:15.5px}
+  .opt{font-size:18px}
+  .grid20{gap:7px}
+  .memgrid{gap:7px}
+}
+@media(max-height:560px){
+  .clue-img{height:min(180px,30dvh)}
+  .clue-img.zoom{width:min(280px,80vw,36dvh);height:min(280px,80vw,36dvh)}
+  .swatches.big i{width:min(84px,13dvh);height:min(84px,13dvh)}
+  .opt{min-height:52px}
+  .clue .sub{display:block}
+}
 </style>
 </head>
 <body>
@@ -681,21 +737,19 @@ body.playing footer{display:none}
   <!-- ============ GAME ============ -->
   <section class="view" id="view-game">
     <div class="gamehead">
-      <button class="btn btn-ghost sm" id="btnQuit">← 回首頁</button>
+      <button class="btn btn-ghost sm" id="btnQuit" aria-label="回首頁" title="回首頁">←</button>
       <h2 id="gameTitle">品牌快手</h2>
-      <span class="tag" id="runStep" style="border-color:var(--yellow);color:var(--yellow)">第 1 / 5 階段</span>
-      <span class="tag" id="gameStep">第 1 / 5 關</span>
+      <span class="tag" id="runStep">階段 1/5</span>
+      <span class="tag" id="gameStep">1/5關</span>
       <span class="sp"></span>
       <span class="tag player-tag">玩家 <b id="gamePlayer">—</b></span>
       <div class="timer" id="gameTimer">0.0s</div>
+      <button class="btn btn-ghost sm" id="btnEndEarly" title="結束挑戰並產生代碼">結束</button>
     </div>
     <div class="prog"><i id="gameProg"></i></div>
     <div class="runbar" id="runBar" aria-label="五階段闖關進度"><span></span><span></span><span></span><span></span><span></span></div>
     <div class="stage" id="gameStage"></div>
-    <div class="gamefoot">
-      <span class="penalty" id="gameNote"></span>
-      <button class="btn btn-ghost sm" id="btnEndEarly">結束挑戰並產生代碼</button>
-    </div>
+    <div class="gamefoot"><span class="penalty" id="gameNote"></span></div>
   </section>
 
   <!-- ============ RESULT ============ -->
@@ -1405,7 +1459,7 @@ function setStep(txt, progPct){
 }
 function updateRunUI(){
   var idx = RUN ? RUN.idx : 0;
-  $("#runStep").textContent = "第 " + (idx+1) + " / 5 階段";
+  $("#runStep").textContent = "階段 " + (idx+1) + "/5";
   var bar = $("#runBar");
   if(bar) Array.prototype.forEach.call(bar.children, function(el,i){
     el.className = i < idx ? "done" : (i === idx ? "cur" : "");
@@ -1481,7 +1535,7 @@ function startGame(mode){
   clearTimers(); G = null;
   var name = RUN ? RUN.name : playerName();
   $("#gamePlayer").textContent = name;
-  $("#gameTitle").textContent = MODES[mode].icon + " " + MODES[mode].name;
+  $("#gameTitle").textContent = MODES[mode].name;
   $("#gameNote").textContent = "";
   updateRunUI();
   $("#gameTimer").textContent = fmt(runOffset()) + "s";
@@ -1613,12 +1667,12 @@ function finalizeRun(completed){
 function showStageTransition(rec){
   var doneIdx = RUN.idx, nextIdx = doneIdx + 1;
   var nextMode = STAGE_ORDER[nextIdx];
-  $("#runStep").textContent = "第 " + (doneIdx+1) + " / 5 階段完成";
+  $("#runStep").textContent = "階段 " + (doneIdx+1) + "/5 完成";
   var bar = $("#runBar");
   if(bar) Array.prototype.forEach.call(bar.children, function(el,i){
     el.className = i <= doneIdx ? "done" : (i === nextIdx ? "cur" : "");
   });
-  setStep("累計 " + fmt(runOffset()) + " 秒", 100);
+  setStep("完成 ✓", 100);
   $("#gameTimer").textContent = fmt(runOffset()) + "s";
   $("#gameNote").textContent = "";
   $("#gameStage").innerHTML =
@@ -2000,26 +2054,25 @@ function speedElapsedBase(){
 function speedClue(){
   G.gridActive = false;
   var lv = G.idx, target = G.targets[lv];
-  setStep("第 "+(lv+1)+" / 5 關 · "+SPEED_LEVELS[lv].name, lv*20);
+  setStep((lv+1)+"/5關·"+["剪影","標語","字母","圖形","色塊"][lv]+" ✓"+G.clean, lv*20);
   $("#gameTimer").textContent = fmt(runOffset() + speedElapsedBase()) + "s";
   $("#gameNote").textContent = "";
   var clueHtml = "";
   if(lv===0){
-    clueHtml = '<div class="clue-img silh"><img src="'+silOf(target)+'" alt="品牌剪影"/></div><div class="sub">只看剪影——這是哪個品牌？記住它！</div>';
+    clueHtml = '<div class="clue-img silh"><img src="'+silOf(target)+'" alt="品牌剪影"/></div>';
   } else if(lv===1){
-    clueHtml = '<div class="slogan">“'+target.slogan+'”</div><div class="sub">這是哪個品牌的標語？記住它！</div>';
+    clueHtml = '<div class="slogan">“'+target.slogan+'”</div>';
   } else if(lv===2){
     var letters = shuffle(target.en.replace(/[^A-Z]/g,"").split(""));
-    clueHtml = '<div class="scramble">'+letters.map(function(ch){ return "<span>"+ch+"</span>"; }).join("")+'</div><div class="sub">字母被打亂了——拼回來是哪個品牌？記住它！</div>';
+    clueHtml = '<div class="scramble">'+letters.map(function(ch){ return "<span>"+ch+"</span>"; }).join("")+'</div>';
   } else if(lv===3){
-    clueHtml = '<div class="clue-img"><img src="'+target.img+'" alt="品牌圖形"/></div><div class="sub">記住這個圖形，等一下在 20 個 Logo 裡把它找出來！</div>';
+    clueHtml = '<div class="clue-img"><img src="'+target.img+'" alt="品牌圖形"/></div>';
   } else {
-    clueHtml = '<div class="swatches big">'+target.colors.map(function(c){ return '<i style="background:'+c+'"></i>'; }).join("")+'</div><div class="sub">只給你品牌標準色——記住這組顏色！</div>';
+    clueHtml = '<div class="swatches big">'+target.colors.map(function(c){ return '<i style="background:'+c+'"></i>'; }).join("")+'</div>';
   }
   $("#gameStage").innerHTML =
-    '<div class="clue"><div class="clabel">LEVEL '+(lv+1)+' · '+SPEED_LEVELS[lv].en+' · MEMORIZE</div>'+
-    "<h3>記住目標品牌</h3>"+clueHtml+
-    '<div class="countnum" id="countNum">5</div><div class="sub">秒後開始找品牌</div></div>';
+    '<div class="clue">'+clueHtml+
+    '<div class="countrow"><span class="countnum" id="countNum">5</span><span class="sub">秒後開始找，記住它！</span></div></div>';
   var left = 5;
   if(clueInt) clearInterval(clueInt);
   clueInt = setInterval(function(){
@@ -2041,9 +2094,8 @@ function speedGrid(){
   /* 每題只顯示 20 個 Logo：1 個正確答案＋19 個從其餘 59 個品牌隨機抽取的干擾項，每題重新隨機 */
   var tiles = shuffle([target].concat(pick(BRANDS.filter(function(b){ return b.id!==target.id; }),19)));
   $("#gameStage").innerHTML =
-    '<div class="clue" style="padding-top:0"><div class="clabel">LEVEL '+(lv+1)+' · FIND IT</div>'+
-    "<h3>找出「"+target.zh+" "+target.en+"」！</h3>"+
-    '<div class="sub">點錯一次罰 +1 秒</div></div>'+
+    '<div class="clue" style="padding-top:0">'+
+    "<h3>找出「"+target.zh+" "+target.en+"」<small>點錯 +1 秒</small></h3></div>"+
     '<div class="grid20">'+tiles.map(function(b){
       return '<button class="tile" data-id="'+b.id+'" aria-label="'+b.zh+'"><img src="'+b.img+'" alt="'+b.zh+' Logo"/></button>';
     }).join("")+"</div>"+
@@ -2084,10 +2136,10 @@ function startMemory(name){
   var chosen = pick(BRANDS, 8);
   var cards = shuffle(chosen.concat(chosen).map(function(b,i){ return {id:b.id, key:i}; }));
   G = { mode:"memory", name:name, cards:cards, open:[], matched:0, attempts:0, cleanPairs:0, pairWrong:false, w:[], lock:false, startAt:null };
-  setStep("配對 0 / 8 組", 0);
+  setStep("配對 0/8", 0);
   $("#gameTimer").textContent = fmt(runOffset()) + "s";
   $("#gameStage").innerHTML =
-    '<div class="clue" style="padding-top:0"><div class="clabel">MEMORY MATCH</div><h3>翻牌配對相同 Logo</h3><div class="sub">點任意一張牌開始計時 · 共 8 組</div></div>'+
+
     '<div class="memgrid">'+cards.map(function(c,i){
       return '<button class="memcard" data-i="'+i+'"><span class="face back">?</span><span class="face front"><img src="'+byId[c.id].img+'" alt="品牌 Logo"/></span></button>';
     }).join("")+"</div>"+
@@ -2111,7 +2163,7 @@ function memFlip(el){
     if(!G.pairWrong) G.cleanPairs++;
     G.pairWrong=false;
     G.open=[];
-    setStep("配對 "+G.matched+" / 8 組", G.matched*12.5);
+    setStep("配對 "+G.matched+"/8", G.matched*12.5);
     var fb=$("#fb"); fb.className="feedback good"; fb.textContent="✔ 配對成功："+byId[ca.id].zh+"！";
     if(G.matched>=8) setTimeout(function(){ finishMemory(true); }, 500);
   } else {
@@ -2142,18 +2194,18 @@ function startQuiz(name, mode){
 function quizQuestion(){
   var q = G.idx, target = G.targets[q];
   G.qWrong = false; G.locked = false;
-  setStep("第 "+(q+1)+" / 10 題", q*10);
+  setStep((q+1)+"/10 ✓"+G.clean, q*10);
   var clueHtml = "";
   if(G.mode==="quiz"){
-    clueHtml = '<div class="clue-img"><img src="'+target.img+'" alt="品牌 Logo"/></div><div class="sub">這個 Logo 是哪個品牌？</div>';
+    clueHtml = '<div class="clue-img"><img src="'+target.img+'" alt="品牌 Logo"/></div>';
   } else if(G.mode==="color"){
-    clueHtml = '<div class="swatches big">'+target.colors.map(function(c){ return '<i style="background:'+c+'"></i>'; }).join("")+'</div><div class="sub">只看標準色——這是哪個品牌？</div>';
+    clueHtml = '<div class="swatches big">'+target.colors.map(function(c){ return '<i style="background:'+c+'"></i>'; }).join("")+'</div>';
   } else {
-    clueHtml = '<div class="clue-img zoom" id="partialBox"><img id="partialImg" src="'+target.img+'" alt="品牌 Logo 局部"/><div class="partial-loading"><div class="partial-spinner" aria-hidden="true"></div><div>Logo 載入中…</div></div></div><div class="sub">只露出 Logo 的一小部分——這是哪個品牌？</div>';
+    clueHtml = '<div class="clue-img zoom" id="partialBox"><img id="partialImg" src="'+target.img+'" alt="品牌 Logo 局部"/><div class="partial-loading"><div class="partial-spinner" aria-hidden="true"></div><div>Logo 載入中…</div></div></div>';
   }
   var opts = shuffle([target].concat(pick(BRANDS.filter(function(b){ return b.id!==target.id; }),3)));
   $("#gameStage").innerHTML =
-    '<div class="clue"><div class="clabel">QUESTION '+(q+1)+' / 10</div>'+clueHtml+"</div>"+
+    '<div class="clue">'+clueHtml+"</div>"+
     '<div class="opts">'+opts.map(function(b){
       return '<button class="opt" data-id="'+b.id+'">'+b.zh+"<small>"+b.en+"</small></button>";
     }).join("")+"</div>"+
